@@ -1,0 +1,17 @@
+{
+  "pages": 15,
+  "blank_pages": 0,
+  "changed_rendered_pages": [
+    13
+  ],
+  "figure_page": 13,
+  "main_tables_page": 10,
+  "all_original_288_auc_roc_values_ticks_and_palette_checked": true,
+  "panel_spread_and_main_configuration_values_checked": true,
+  "standalone_png_pixels": [
+    4488,
+    5905
+  ],
+  "standalone_png_dpi": 600,
+  "unused_page_body_below_figure_caption_mm": 10.1
+}

@@ -1,0 +1,50 @@
+{
+  "manuscript_version": "DOCL IJAR v8, 2026-11-09",
+  "main_tex_sha256": "bea47beffae2086084a81b61277462df1f4ec95856b36ad3d51c586e336a21a7",
+  "references_bib_sha256": "b714f6d5e7665fe93fa616424f42266f27a7a53f129d79e88ce3309faf56dc50",
+  "manuscript_validation": {
+    "pages": 15,
+    "blank_pages": 0,
+    "changed_rendered_pages": [
+      13
+    ],
+    "figure_page": 13,
+    "main_tables_page": 10,
+    "all_original_288_auc_roc_values_ticks_and_palette_checked": true,
+    "panel_spread_and_main_configuration_values_checked": true,
+    "standalone_png_pixels": [
+      4488,
+      5905
+    ],
+    "standalone_png_dpi": 600,
+    "unused_page_body_below_figure_caption_mm": 10.1,
+    "main_table_cells_verified": 528,
+    "source_validation": "manuscript_v8_original_validation.json"
+  },
+  "original_table_evidence_sha256": "91407b1394facdf32e83c2a72b7591110093d6880c52ecc9657947e6136e3c34",
+  "authoritative_table_statistics_sha256": "d8825dcb4537d5dcd84d911130d3478f66a837db612bd9ce7e802a5326166b00",
+  "original_main_seed_bank_sha256": "80fc84fa30836ffdb8a0557e0e88791929247413bf1d4f43a5505886c6263a9a",
+  "selected_main_seed_bank_rows": 288,
+  "main_seed_bank_units": "percent",
+  "figure_source_sha256": {
+    "DOCL_framework_bold_vectors_20261107_v1.pdf": "3a72df3b9770ae4d5be38ebead4941d95c2d01069f2071c589952259c8132482",
+    "DOCL_ablation_horizontal_new24_v02style_20261108.pdf": "7f28bca17d078070a8ada8cf2ac6f304ebcd5a8da4f64cfb5a86480461c54b59",
+    "DOCL_critical_difference_new24_v02style_20261108.pdf": "a9b703d30f9b7735c84f1433a1b51f887e180c872de19ed567d8b5ad7404969c",
+    "DOCL_new24_parameter_sensitivity_20261109_v8.pdf": "dfd72e077cd234a016dd02f0df0c64f0a9e25ef157481a2f2c0956475839ce85",
+    "DOCL_new24_parameter_sensitivity_20261109_v8.png": "a743b1ec5e8863bf2cf831502030da35b9c623d4077a4d193330909bc7c5e23a"
+  },
+  "original_render_script_sha256": {
+    "render_ablation_and_ranks.py": "eb357e27119b2631077d6e56f316358615b4b8e60b63019526f6e2304021f8a9",
+    "render_fig4.py": "360746c58d1bd8c639e40c22b2768debaea99c35cdf371fbbe861c1460e047a7"
+  },
+  "pdf": "DOCL_IJAR_new24_v02style_20261109_v8.pdf",
+  "pdf_sha256": "6769b6ccfc0fa40f71b5ee191aed586d65f51fbf4616f29f6ad6c3cb00a1270e",
+  "all_methods_seed_bank": {
+    "file": "main_all_methods_seed_bank.csv",
+    "sha256": "47f31759b16512585f51880a90048800e8eb3fc207278207a6a6294f766a6178",
+    "rows": 1584,
+    "units": "percent",
+    "source": "table_statistics.json"
+  },
+  "portable_v8_figure_renderer_sha256": "cc891f9553e5ed3f34174863767d443fe0e6c633cd48bdd5826ed26893efc261"
+}
