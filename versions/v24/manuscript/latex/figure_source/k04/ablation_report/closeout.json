@@ -1,0 +1,13 @@
+{
+  "status": "COMPLETE_AUDITED",
+  "protocol_sha256": "0c78b3673f077f731996e7cbb33797ac51dbe9f6176ef9993c01de8700ca7674",
+  "bank_rows": 864,
+  "complete_dataset_cells": 144,
+  "independent_metric_max_error": 3.3306690738754696e-16,
+  "failures": [],
+  "files_sha256": {
+    "seed_bank.csv": "612574ce84c4bcd7ecc2718a2c604c23125eac073c086bd9ff5911f744e456cf",
+    "per_dataset.csv": "3f090ba4c699c18f8d0fe49f435f624c75550bef9871cd4c793153de3a4a54a2",
+    "summary.json": "c6c6b57af8e4780b22970621201b4ec7df0a0ceda0a48668650102fd27050627"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "datasets": [
+    "old__mnist",
+    "old__pendigits",
+    "old__landsat",
+    "old__optdigits",
+    "old__speech",
+    "old__waveform",
+    "old__magic.gamma",
+    "yuan_nominal__nursery_variant1",
+    "old__fault",
+    "old__letter",
+    "old__vowels",
+    "yuan_mixed__seismic",
+    "yuan_mixed__nhanes_age_364",
+    "yuan_mixed__aids_censoring_521",
+    "yuan_nominal__chess_nowin_227_variant1",
+    "yuan_mixed__german_1_14_variant1",
+    "yuan_nominal__tic_tac_toe_negative_69_variant1",
+    "old__vertebral",
+    "old__glass",
+    "yuan_mixed__arrhythmia_variant1",
+    "yuan_nominal__breast_cancer_variant1",
+    "yuan_mixed__horse_1_12_variant1",
+    "yuan_nominal__monks_0_25_variant1",
+    "yuan_numerical__iris_irisvirginica_11_variant1"
+  ],
+  "config": {
+    "lam": 0.1,
+    "learning_rate": 0.002,
+    "beta": 0.02,
+    "hidden": [
+      1024,
+      512
+    ],
+    "c": 0.25
+  },
+  "lambdas": [
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    1.0,
+    3.0
+  ],
+  "margins": [
+    0.0625,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "fixed_margin": 0.03582575544714928,
+  "controls": [
+    "zero_margin",
+    "fixed_margin",
+    "independent_noise",
+    "gapcurriculum"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "banks": {
+    "A": 2000000,
+    "B": 12000000
+  },
+  "epochs": 100,
+  "warmup": 20,
+  "scoring": "R49",
+  "source_sha256": {
+    "D:\\DOCL\\DOCL_K04_Ablation_Sensitivity_20261112\\run.py": "dee187d24c20d9b7126647b9835f86bc0d3bd1b792f1cea66293c0774689d345",
+    "D:\\DOCL\\DOCL_K04_Ablation_Sensitivity_20261112\\ablation_adapter.py": "0ab1ae23102ab3777fc05060ab243574250e754bbadf49b9d55b8ff55810a6ee",
+    "D:\\DOCL\\DOCL_K04_Ablation_Sensitivity_20261112\\sampling3.py": "894ae180b399f81d43a0c415e096d1998b7b8eee8daaf1d9caac1fcc01701544",
+    "D:\\DOCL\\DOCL_K04_MatchedAblation24_20261112\\run_matched.py": "62b69753c9a877ac6172edf57dcf783889622910eee4fe0b8edfaf30ec5f30df",
+    "D:\\DOCL\\DOCL_Search40_20261112\\campaign.py": "ed18d2a260c36f2b9d09cd3f5de0e63ea7a788a8ed328cd948d9d9ade179a38f",
+    "D:\\DOCL\\DOCL_ReconstructionTransfer24_20261108\\source\\core.py": "5e421d4b2a7cdca5271077b537052f3e1ff9d9c3710f4a9b6fc08fcc83646f01",
+    "D:\\DOCL\\DOCL_ADBench24_AllBaselines_20261110\\run_all24.py": "f1271a758eecb602b4bebad70316c16997e9eb8a7d7168e212c4689388951679",
+    "D:\\DOCL\\DOCL_Top1_ADBench24_20261102\\study.py": "5144a5f0ee869ee5abf33b98c5d61849601de01fb750ef0be84d33a00d1d49af",
+    "D:\\DOCL\\IJAR_Paper_Writing\\11_\u6309v02\u6574\u5408\u65b024_20261108\\work\\manuscript_figure_revision_v22\\editable_source\\evidence.json": "6345c580a1760789dc0b9e1b68779bcede60a801fc0b9f15a55b10668e6805fc",
+    "D:\\DOCL\\DOCL_Search40_20261112\\followup_shared_v3\\protocol.json": "0fa559a223d17702e184e1ff636d20512407d0c37ab20562d2ccaae128abb58b",
+    "D:\\DOCL\\DOCL_Search40_20261112\\followup_shared_v3\\final_report\\closeout.json": "6a49879fb72e53a5049bf0fa9ef9893ba716f295e0eedb507456047d2d207538",
+    "D:\\DOCL\\DOCL_Search40_20261112\\followup_shared_v3\\decisions\\user_restored_previous24_20261112.json": "6dd2a78cd2859cab0fa51030a12cd2d326d51b939e62e665b8e60e73fc1afa81",
+    "D:\\DOCL\\DOCL_K04_MatchedAblation24_20261112\\protocol.json": "36ff879a13da5c03964c7f273d8d76105b62149ddc8615926e8b6eba2d5a49f1",
+    "D:\\DOCL\\DOCL_K04_MatchedAblation24_20261112\\final_report\\closeout.json": "d488e184af3455f8adb53cfaad6870ebab74f96f19edf6da82080a0025370c56"
+  },
+  "reused_models": 144,
+  "fresh_ablation_models": 288,
+  "fresh_sensitivity_models": 3960
+}

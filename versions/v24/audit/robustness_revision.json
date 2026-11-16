@@ -1,0 +1,172 @@
+{
+  "scope": "v24 transductive mixed training presentation only",
+  "request": "Remove DDAE from robustness analysis and compare DOCL only with DDAE-C",
+  "main_tex_before_sha256": "64ac9b33080a783f4579e0ae9d38ad3ae83426ac7809bf865940a4143f007361",
+  "main_tex_after_sha256": "263c118ac2bac898b32d157abe96b366405f335a059db04273aba24663f20e1d",
+  "source_closeout_sha256": "486bb094b91459f5cff469926beca5b2b10872a953232dbdc4b8d354d42aa062",
+  "verified_source_files": 6,
+  "display_methods": [
+    "DDAE-C",
+    "DOCL"
+  ],
+  "retained_results": {
+    "DDAE-C": {
+      "ROC": {
+        "mean_percent": 82.54822582743708,
+        "sample_SD_seed_macro_pp": 0.14489435404962492,
+        "seed_macro_percent": {
+          "42": 82.68906982772829,
+          "43": 82.39959513517906,
+          "44": 82.55601251940391
+        }
+      },
+      "PR": {
+        "mean_percent": 31.87764065493925,
+        "sample_SD_seed_macro_pp": 0.31833182721189385,
+        "seed_macro_percent": {
+          "42": 32.244870364865754,
+          "43": 31.70787886196725,
+          "44": 31.68017273798474
+        }
+      },
+      "AP": {
+        "mean_percent": 32.66081806552397,
+        "sample_SD_seed_macro_pp": 0.3425958249460136,
+        "seed_macro_percent": {
+          "42": 33.05626494186084,
+          "43": 32.47248745797258,
+          "44": 32.45370179673849
+        }
+      }
+    },
+    "DOCL": {
+      "ROC": {
+        "mean_percent": 78.03081142075159,
+        "sample_SD_seed_macro_pp": 0.47695884553429047,
+        "seed_macro_percent": {
+          "42": 77.56521842043013,
+          "43": 78.0088391848552,
+          "44": 78.51837665696945
+        }
+      },
+      "PR": {
+        "mean_percent": 29.603087400897568,
+        "sample_SD_seed_macro_pp": 1.1930126096405833,
+        "seed_macro_percent": {
+          "42": 28.323853313290034,
+          "43": 29.800042950341787,
+          "44": 30.68536593906088
+        }
+      },
+      "AP": {
+        "mean_percent": 30.52163549014663,
+        "sample_SD_seed_macro_pp": 1.2975179321874384,
+        "seed_macro_percent": {
+          "42": 29.14791036141049,
+          "43": 30.690605944749425,
+          "44": 31.72639016427997
+        }
+      }
+    }
+  },
+  "correction": "Previous 0.48 versus 0.76 pp ROC SD was DOCL versus DDAE. The retained DDAE-C SD is 0.14489435404962492 pp.",
+  "old_paragraph": "We train on all unlabeled rows and score the same rows in the earlier 24-dataset cohort (Table~\\ref{tab:mixed}). Each method uses its own training recipe. DOCL leads DDAE in AUC-ROC, AUC-PR, and AP by 2.67, 3.40, and 3.42 pp, respectively, and the macro differences are positive in all six seed and scoring-bank combinations. DDAE-C has the highest averages. DOCL has a smaller across-seed standard deviation in macro AUC-ROC (0.48 vs. 0.76 pp), with larger standard deviations in AUC-PR and AP.",
+  "new_paragraph": "We compare DOCL with DDAE-C by training on all unlabeled rows and scoring the same rows in the earlier 24-dataset cohort (Table~\\ref{tab:mixed}). Each method uses its own training recipe. DDAE-C has higher macro averages for all three metrics. Its across-seed standard deviations are also smaller: 0.14 vs. 0.48 pp for AUC-ROC, 0.32 vs. 1.19 pp for AUC-PR, and 0.34 vs. 1.30 pp for AP.",
+  "old_word_count": 79,
+  "new_word_count": 64,
+  "changes": [
+    "Replaced DDAE comparison paragraph with direct DDAE-C comparison",
+    "Removed DDAE row from Table IV",
+    "Removed DDAE parameter clause from Table IV caption"
+  ],
+  "retained": [
+    "Earlier 24-dataset cohort scope",
+    "Original DDAE-C and DOCL macro numbers",
+    "Matched DDAE ablation elsewhere",
+    "All historical experiment files and all evidence values"
+  ],
+  "not_performed": [
+    "New training",
+    "New scoring",
+    "PDF compilation"
+  ],
+  "seed_bank_summary_recomputed": {
+    "DDAE-C": {
+      "ROC": {
+        "mean_percent": 82.54822582743708,
+        "sample_seed_SD_pp": 0.14489435404962492,
+        "seed_macro_percent": {
+          "42": 82.68906982772829,
+          "43": 82.39959513517906,
+          "44": 82.55601251940391
+        }
+      },
+      "PR": {
+        "mean_percent": 31.87764065493925,
+        "sample_seed_SD_pp": 0.31833182721189385,
+        "seed_macro_percent": {
+          "42": 32.244870364865754,
+          "43": 31.70787886196725,
+          "44": 31.68017273798474
+        }
+      },
+      "AP": {
+        "mean_percent": 32.66081806552397,
+        "sample_seed_SD_pp": 0.3425958249460136,
+        "seed_macro_percent": {
+          "42": 33.05626494186084,
+          "43": 32.47248745797258,
+          "44": 32.45370179673849
+        }
+      }
+    },
+    "DOCL": {
+      "ROC": {
+        "mean_percent": 78.03081142075159,
+        "sample_seed_SD_pp": 0.47695884553429047,
+        "seed_macro_percent": {
+          "42": 77.56521842043013,
+          "43": 78.0088391848552,
+          "44": 78.51837665696945
+        }
+      },
+      "PR": {
+        "mean_percent": 29.603087400897568,
+        "sample_seed_SD_pp": 1.1930126096405833,
+        "seed_macro_percent": {
+          "42": 28.323853313290034,
+          "43": 29.800042950341787,
+          "44": 30.68536593906088
+        }
+      },
+      "AP": {
+        "mean_percent": 30.52163549014663,
+        "sample_seed_SD_pp": 1.297517932187442,
+        "seed_macro_percent": {
+          "42": 29.147910361410485,
+          "43": 30.690605944749425,
+          "44": 31.726390164279973
+        }
+      }
+    }
+  },
+  "verification_scope": "Closeout/protocol/report hashes plus all retained method seed/bank summary means and sample SD from cached metric records, no new model scoring",
+  "further_user_requested_changes": {
+    "scope": "Main text comparator terminology and scoring provenance placement",
+    "main_tex_before_sha256": "263c118ac2bac898b32d157abe96b366405f335a059db04273aba24663f20e1d",
+    "main_tex_after_sha256": "4fc1f331d742f9f896a6c6a87d12d392be1b0ff31e0bb36a1844878d47b9dbe9",
+    "changes": [
+      "Renamed pure reconstruction ablation display label to Reconstruction only",
+      "Defined reconstruction-only control as sharing DOCL architecture and reconstruction-only 100-epoch training",
+      "Removed AnoDDAE name and code footnote from Anomaly Scoring prose, retained Sattarov citation",
+      "Moved the exact pinned scoring URL and revision to Data and code availability",
+      "Added original DDAE_matched identity mapping to README"
+    ],
+    "scientific_identity_retained": true,
+    "reconstruction_control_is_not_DDAE_C": true,
+    "DDAE_C_comparator_strings_unchanged": true,
+    "references_and_formulas_unchanged": true,
+    "source_metric_records_unchanged": true,
+    "code_url": "https://github.com/sattarov/AnoDDAE/blob/bc1c5cc827cd8f6a6aa1ef5e75441bfd5b858ec0/src/model.py#L287-L311"
+  }
+}

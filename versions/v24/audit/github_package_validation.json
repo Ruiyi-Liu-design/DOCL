@@ -1,0 +1,110 @@
+{
+  "approved_pdf_sha256": "f9e69bbaa5e984420a78910e19dacf0114c4ab9786cd79aeb722db04a33e8fb9",
+  "pages": 15,
+  "rebuild_pages": 15,
+  "rebuild_checks": [
+    {
+      "page": 1,
+      "text_equal": true,
+      "pixels_equal": true,
+      "nonblank": true
+    },
+    {
+      "page": 2,
+      "text_equal": true,
+      "pixels_equal": true,
+      "nonblank": true
+    },
+    {
+      "page": 3,
+      "text_equal": true,
+      "pixels_equal": true,
+      "nonblank": true
+    },
+    {
+      "page": 4,
+      "text_equal": true,
+      "pixels_equal": true,
+      "nonblank": true
+    },
+    {
+      "page": 5,
+      "text_equal": true,
+      "pixels_equal": true,
+      "nonblank": true
+    },
+    {
+      "page": 6,
+      "text_equal": true,
+      "pixels_equal": true,
+      "nonblank": true
+    },
+    {
+      "page": 7,
+      "text_equal": true,
+      "pixels_equal": true,
+      "nonblank": true
+    },
+    {
+      "page": 8,
+      "text_equal": true,
+      "pixels_equal": true,
+      "nonblank": true
+    },
+    {
+      "page": 9,
+      "text_equal": true,
+      "pixels_equal": true,
+      "nonblank": true
+    },
+    {
+      "page": 10,
+      "text_equal": true,
+      "pixels_equal": true,
+      "nonblank": true
+    },
+    {
+      "page": 11,
+      "text_equal": true,
+      "pixels_equal": true,
+      "nonblank": true
+    },
+    {
+      "page": 12,
+      "text_equal": true,
+      "pixels_equal": true,
+      "nonblank": true
+    },
+    {
+      "page": 13,
+      "text_equal": true,
+      "pixels_equal": true,
+      "nonblank": true
+    },
+    {
+      "page": 14,
+      "text_equal": true,
+      "pixels_equal": true,
+      "nonblank": true
+    },
+    {
+      "page": 15,
+      "text_equal": true,
+      "pixels_equal": true,
+      "nonblank": true
+    }
+  ],
+  "suspicious_filename_count": 0,
+  "credential_pattern_hit_count": 0,
+  "new_training": false,
+  "approved_pdf_changed": false,
+  "portable_heatmap_renderer": {
+    "complete_cells": 1344,
+    "datasets": 24,
+    "cells_match_k04_report": true,
+    "approved_png_byte_identical": true,
+    "approved_png_sha256": "5a1d64fa68d2cbc18542b92dfa9b2e276486a7909e5c0deebc9bb078b12bc74c",
+    "dependencies": "Python 3.12.10, NumPy 2.5.3, Matplotlib 3.11.2; approved Times New Roman font",
+    "training_or_rescoring": false
+  }
+}

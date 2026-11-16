@@ -1,0 +1,16 @@
+{
+  "status": "COMPLETE_AUDITED",
+  "grid_protocol_sha256": "d91ddf2134466e88df78ee8835879686ab6771d2f2eb9942f1484375f10df232",
+  "expected_models": 4032,
+  "reused": 321,
+  "fresh": 3711,
+  "bank_rows": 8064,
+  "dataset_cells": 1344,
+  "independent_metric_max_error": 5.551115123125783e-16,
+  "files_sha256": {
+    "seed_bank.csv": "f23b480a534e0b6e36eee0aac94014614c5cec6f2ed79aab619b1607b733d192",
+    "per_dataset.csv": "9a3e12bfa55f2bd4329326e4ad843de08983bd76acfbfb04656c84df2a2c519d",
+    "summary.json": "2a9dad9418abd9d5b4a20f456643374ba5c1e195f58b45ae8a44189449f27e1b"
+  },
+  "utc": "2026-11-12T13:07:59.802479+00:00"
+}

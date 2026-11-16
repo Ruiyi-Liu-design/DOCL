@@ -1,0 +1,619 @@
+% Section-by-section working draft. Layout source: v42.
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{newunicodechar}
+\newunicodechar{’}{'}
+\newunicodechar{–}{--}
+\usepackage[a4paper,left=20mm,right=20mm,top=22mm,bottom=22mm]{geometry}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{float,placeins,needspace}
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.86}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.65}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\hyphenation{re-con-struc-tion dif-fu-sion rep-re-sen-ta-tion}
+\journal{International Journal of Approximate Reasoning}
+
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+\begin{document}
+\begin{frontmatter}
+
+% BEGIN TITLE
+\title{Diffusion-Ordered Contrastive Learning for Tabular Anomaly Detection}
+% END TITLE
+\author{}
+
+\begin{abstract}
+% BEGIN ABSTRACT
+One-class anomaly detection learns representations from normal training samples to identify anomalies. Diffusion-scheduled denoising trains an autoencoder to recover clean inputs across multiple noise levels. These levels order the perturbed views of each sample by corruption strength. The reconstruction loss alone leaves their relative distances to the clean representation unconstrained. To use this order during training, we propose Diffusion-Ordered Contrastive Learning (DOCL) for tabular anomaly detection. DOCL uses the same Gaussian noise vector to generate weak and strong views at two ordered diffusion timesteps. A ranking loss encourages the weak view's representation to lie closer to the clean representation than the strong view's, with a margin proportional to the difference in cumulative signal retention. We combine this loss with denoising reconstruction and score anomalies by cumulative reconstruction error. DOCL achieves the highest macro AUC-ROC and AUC-PR among the methods tested on the development pool. A matched ablation on the selected datasets shows that adding the ordering loss improves both metrics on average. By deriving the ranking target from the noise schedule itself, DOCL offers a way to construct self-supervised contrastive objectives from ordered views of the same sample.
+% END ABSTRACT
+\end{abstract}
+
+\begin{keyword}
+% BEGIN KEYWORDS
+Tabular anomaly detection \sep One-class learning \sep Denoising autoencoders \sep Diffusion noise scheduling \sep Contrastive learning
+% END KEYWORDS
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:intro}
+% BEGIN INTRODUCTION
+Tabular anomaly detection is used in financial fraud detection, cybersecurity, and industrial monitoring~\cite{Chandola2009}. Dependencies among heterogeneous features can make anomalous observations hard to distinguish from normal variation. Labeled anomalies are scarce and may cover only a fraction of the events encountered in practice~\cite{Pang2021}. One-class methods address this setting by learning regularities from normal observations and scoring deviations from those regularities.
+
+Reconstruction-based methods, including autoencoders and their variants, learn these regularities by recovering their inputs. Denoising autoencoders learn to reconstruct the original input from a corrupted observation, so the choice of corruption determines what information the model must recover~\cite{Vincent2008}. Diffusion noise schedules extend this approach across multiple noise levels~\cite{Ho2020}. In tabular anomaly detection, a time-conditioned denoiser can reconstruct the input at different corruption levels and aggregate the resulting errors into an anomaly score~\cite{Sattarov2025}.
+
+The same schedule also orders the views of an input. A later timestep retains less of the original signal and increases the coefficient of the noise component. Reconstruction specifies what each view should recover. The clean--corrupted separation term of DDAE-C sets an individual distance margin for each pair~\cite{Sattarov2025}. Both views can satisfy their margins even when the weaker view lies farther from the anchor. The schedule supplies a target for their relative distances. We encourage the weaker view to lie closer to the clean anchor, which provides a contrastive training signal from a single normal sample.
+
+We implement this idea as Diffusion-Ordered Contrastive Learning (DOCL). For each training sample, DOCL uniformly draws two distinct timesteps and uses the same Gaussian noise vector to construct the weak and strong views. A shared encoder maps both views and the uncorrupted input into the latent space. A hinge ranking loss compares their cosine distances to the clean anchor, with a margin proportional to the difference in cumulative signal retention. We optimize the ranking loss jointly with denoising reconstruction and score anomalies by cumulative reconstruction error.
+
+\Needspace{5\baselineskip}
+This work makes three contributions.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\arabic{enumi})}
+\setlength{\itemsep}{2pt}
+\item We show how the order of perturbation strengths in a diffusion noise schedule can serve as self-supervision for contrastive learning between views of the same sample.
+\item We design a cosine-distance ranking objective with shared Gaussian noise and a signal-dependent margin, and integrate it into diffusion-scheduled denoising. Anomaly scoring uses the resulting model's reconstruction error.
+\item We evaluate DOCL against eight detectors on the development pool and the selected subset. A matched ablation measures the contribution of the ranking loss under the main-table settings. Further experiments examine the design choices and performance under transductive mixed training.
+\end{enumerate}
+% END INTRODUCTION
+
+\section{Related Work}
+\label{sec:related}
+% BEGIN RELATED_WORK
+\subsection{Reconstruction and One-Class Representation Learning}
+
+Reconstruction-based detectors learn to recover normal inputs and score observations by their reconstruction error. An autoencoder learns to reproduce its input. A denoising autoencoder recovers the original observation from a corrupted input~\cite{Vincent2008,Vincent2010}, so the corruption determines what information the model must recover.
+
+One-class representation learning can constrain the latent space directly~\cite{Ruff2021}. Deep SVDD, for example, maps normal observations near a hypersphere center~\cite{Ruff2018}. Reconstruction rewards the recovery of input information, whereas a geometric objective specifies how to arrange the representations of normal observations.
+
+\subsection{Self-Supervised and Contrastive Anomaly Detection}
+
+Self-supervised objectives derive training targets from the observations themselves. SimCLR brings representations of two augmented views of an image together~\cite{Chen2020}. NeuTraL AD learns transformations and encourages transformed inputs to remain close to the untransformed input in latent space while distinguishing the transformations~\cite{Qiu2021}. For tabular data, Internal Contrastive Learning uses a within-sample task to model relationships between complementary feature subsets~\cite{Shenkar2022}.
+
+Pairwise contrastive objectives bring similar representations together and penalize dissimilar pairs whose distance falls below a margin~\cite{Hadsell2006}. Triplet-based metric learning compares distances from a common anchor. Its hinge loss encourages the positive example to lie closer to the anchor than the negative example~\cite{Schroff2015}. Rank-N-Contrast orders other samples in a batch by their distance from the anchor in the continuous target space~\cite{Zha2023RNC}.
+
+Diffusion Time Estimation (DTE) estimates a distribution over diffusion time given an input and uses its mean or mode as the anomaly score~\cite{Livernoche2024DTE}. Time-conditioned denoising can aggregate reconstruction residuals across known timesteps~\cite{Sattarov2025}. DDAE-C also brings pairs of uncorrupted training observations together and separates clean--corrupted pairs using timestep-dependent margins~\cite{Sattarov2025}.
+
+D$^3$CL uses noisy latents of the same image at different diffusion timesteps as positive views for InfoNCE~\cite{Dai2026D3CL}. In DOCL, the diffusion schedule provides a relative ranking for two views of one observation. The ranking constrains their distances to the uncorrupted anchor.
+% END RELATED_WORK
+
+\section{Preliminaries}
+\label{sec:prelim}
+% BEGIN PRELIMINARIES
+\subsection{Problem Formulation}
+
+Let $d$ be the number of features and $\mathbb{R}^d$ the space of real-valued feature vectors. We use $\boldsymbol{x}_0\in\mathbb{R}^d$ for an observation before artificial corruption. Let $n_{\mathrm{tr}}$ be the number of normal training observations and $i$ their index, ranging from $1$ to $n_{\mathrm{tr}}$. The $i$th vector is denoted by $\boldsymbol{x}_0^{(i)}$. We write the normal training set as $\mathcal{D}_{\mathrm{tr}}$, defined by
+\begin{equation}
+\mathcal{D}_{\mathrm{tr}}=\{\boldsymbol{x}_0^{(i)}\}_{i=1}^{n_{\mathrm{tr}}}.
+\label{eq:training-set}
+\end{equation}
+
+We fit the denoiser on the standardized normal rows in $\mathcal{D}_{\mathrm{tr}}$ using the preprocessing in Section~\ref{sec:setup}. Its reconstruction defines an anomaly-scoring function $S$ for a test vector $\boldsymbol{x}\in\mathbb{R}^d$. A higher $S(\boldsymbol{x})$ indicates a larger deviation from the learned normal patterns. Let $y$ be the binary label of an observation, with $y=0$ for normal data and $y=1$ for anomalies. Labels identify the normal training rows and are used to evaluate score rankings. The network loss uses the observations as reconstruction targets. Section~\ref{sec:setup} describes how development results inform model configuration and dataset selection.
+
+In the transductive mixed-training experiment, the model trains on all observations, including normal and anomalous samples, and scores those same observations. The model has no access to their labels during training. Throughout the paper, a clean observation is one to which we have applied no artificial corruption. This definition also applies to anomalies in the mixed training set.
+
+\subsection{Diffusion Noise Schedule}
+
+Let $T\geq3$ be the number of entries in a discrete diffusion schedule and $t$ the entry index, ranging from $0$ to $T-1$. Let $\beta_{\min}$ and $\beta_{\max}$ be the lower and upper endpoints of the per-step noise variance, with $0<\beta_{\min}<\beta_{\max}<1$. The variance at index $t$ is denoted by $\beta_t$ and follows the linear schedule
+\begin{equation}
+\beta_t=\beta_{\min}+\frac{t}{T-1}(\beta_{\max}-\beta_{\min}).
+\label{eq:beta}
+\end{equation}
+
+Let $\alpha_t$ denote the signal-retention factor for one step and $\bar\alpha_t$ the cumulative signal-retention coefficient through index $t$. Using $k$ as the product index from $0$ to $t$, we define
+\begin{equation}
+\alpha_t=1-\beta_t,\qquad\bar\alpha_t=\prod_{k=0}^{t}\alpha_k.
+\label{eq:alphabar}
+\end{equation}
+
+The corruption timesteps form the set $\mathcal{T}=\{1,\ldots,T-1\}$. Let $\boldsymbol{I}_d$ be the $d$-dimensional identity matrix and $\mathcal{N}(\boldsymbol{0},\boldsymbol{I}_d)$ the Gaussian distribution with zero mean and covariance $\boldsymbol{I}_d$. For a noise vector $\boldsymbol{\xi}$ drawn from this distribution, let $q_t(\boldsymbol{x}_0;\boldsymbol{\xi})$ denote the perturbed view of $\boldsymbol{x}_0$ at timestep $t\in\mathcal{T}$. It is defined by
+\begin{equation}
+q_t(\boldsymbol{x}_0;\boldsymbol{\xi})=\sqrt{\bar\alpha_t}\,\boldsymbol{x}_0+\sqrt{1-\bar\alpha_t}\,\boldsymbol{\xi}.
+\label{eq:corrupt}
+\end{equation}
+
+For the main reconstruction view, let $\boldsymbol{\epsilon}$ be a draw from $\mathcal{N}(\boldsymbol{0},\boldsymbol{I}_d)$ and $\boldsymbol{x}_t$ the corresponding perturbed input. For the ordered views, let $t_w$ and $t_s$ be two timesteps in $\mathcal{T}$ satisfying $t_w<t_s$. Let $\boldsymbol{\eta}$ be another draw from $\mathcal{N}(\boldsymbol{0},\boldsymbol{I}_d)$, independent of $\boldsymbol{\epsilon}$. We denote the weak and strong views by $\boldsymbol{x}_w$ and $\boldsymbol{x}_s$, respectively, and construct the inputs as
+\begin{equation}
+\boldsymbol{x}_t=q_t(\boldsymbol{x}_0;\boldsymbol{\epsilon}),\qquad \boldsymbol{x}_w=q_{t_w}(\boldsymbol{x}_0;\boldsymbol{\eta}),\qquad \boldsymbol{x}_s=q_{t_s}(\boldsymbol{x}_0;\boldsymbol{\eta}).
+\label{eq:views}
+\end{equation}
+
+With $t_w<t_s$, the weak view retains more signal and has a smaller noise coefficient. Weak and strong refer to these scheduled coefficients. The displacement of a realized view also depends on signal attenuation and the sampled noise. Sharing $\boldsymbol{\eta}$ couples the two views along the same additive noise direction and preserves each view's scheduled marginal distribution.
+% END PRELIMINARIES
+
+\section{Methodology}
+\label{sec:method}
+% BEGIN METHOD
+
+\subsection{Overall Framework}
+\label{sec:framework}
+
+The reconstruction branch recovers the clean input from the main corrupted view. The auxiliary branch encodes a weak and a strong corruption of that input. Its ranking loss encourages the weak representation to lie closer to the clean anchor than the strong representation.
+
+Let $\boldsymbol{\theta}$ and $\boldsymbol{\phi}$ denote the vectors of trainable encoder and decoder parameters, and write the time-conditioned encoder and linear decoder as $E_{\boldsymbol{\theta}}$ and $D_{\boldsymbol{\phi}}$. The main branch encodes $\boldsymbol{x}_t$ into a latent vector $\boldsymbol{z}_t$ and decodes it into a reconstruction $\hat{\boldsymbol{x}}_0$. The auxiliary branch uses the same encoder to obtain the clean, weak, and strong representations, denoted by $\boldsymbol{z}_0$, $\boldsymbol{z}_w$, and $\boldsymbol{z}_s$, from $\boldsymbol{x}_0$, $\boldsymbol{x}_w$, and $\boldsymbol{x}_s$, respectively.
+
+We denote the reconstruction, auxiliary ranking, and combined losses by $\mathcal{L}_{\mathrm{MSE}}$, $\mathcal{L}_{\mathrm{DOCL}}$, and $\mathcal{L}$, respectively. The weight $\lambda\geq0$ scales the auxiliary loss. The weak and strong views lie at cosine distances $d_w$ and $d_s$ from the anchor, and $c\geq0$ scales the target margin $m$. In a minibatch of $B$ observations, the superscript $(i)$ indexes an observation and $m_i$ is its margin. We use $\|\cdot\|_2$ for the Euclidean norm. Training starts with reconstruction alone and then uses the combined loss. Inference uses the reconstruction branch.
+
+Figure~\ref{fig:framework} summarizes the framework. The point $O$ denotes the latent-space origin. The angles $\theta_w$ and $\theta_s$ describe the weak and strong vectors relative to the clean vector, and $\nabla_{\boldsymbol{\theta}}$ and $\nabla_{\boldsymbol{\phi}}$ denote parameter gradients.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/DOCL_framework_bold_vectors_20261107_v1.pdf}
+\caption{DOCL framework during joint training after warm-up. The two branches share one encoder. The weak and strong views share auxiliary noise that is independent of the reconstruction noise. The inequality is the zero-hinge target. The two gradient paths feed one Adam update per minibatch. The diagram omits encoder timestep conditions and depicts latent geometry schematically.}
+\label{fig:framework}
+\end{figure}
+
+\subsection{Denoising Reconstruction}
+\label{sec:reconstruct}
+
+The encoder concatenates the input with a sinusoidal timestep embedding and returns the existing last-hidden activation. Let $h$ denote the dimension of this representation. Thus, $\boldsymbol{z}_t\in\mathbb{R}^{h}$ and $\hat{\boldsymbol{x}}_0\in\mathbb{R}^d$.
+
+For each training observation, sample the main timestep $t$ uniformly from $\mathcal{T}$ and draw reconstruction noise $\boldsymbol{\epsilon}$ independently. Using the corruption map defined in the preceding section, the main branch computes
+
+\begin{equation}
+\boldsymbol{x}_t=q_t(\boldsymbol{x}_0;\boldsymbol{\epsilon}),\qquad \boldsymbol{z}_t=E_{\boldsymbol{\theta}}(\boldsymbol{x}_t,t),\qquad \hat{\boldsymbol{x}}_0=D_{\boldsymbol{\phi}}(\boldsymbol{z}_t).
+\label{eq:reconstruct}
+\end{equation}
+
+The reconstruction loss averages squared residuals over minibatch observations and input features
+
+\begin{equation}
+\mathcal{L}_{\mathrm{MSE}}=\frac{1}{Bd}\sum_{i=1}^{B}\|\hat{\boldsymbol{x}}_0^{(i)}-\boldsymbol{x}_0^{(i)}\|_2^2.
+\label{eq:mse}
+\end{equation}
+
+The reconstruction target is the uncorrupted input. This denoising task remains the main objective when the auxiliary ordering loss is added.
+
+\subsection{Diffusion-Ordered Contrastive Learning}
+\label{sec:docl}
+
+\subsubsection{Ordered Views with Shared Noise}
+
+Let $u$ and $v$ be candidate timestep indices in $\mathcal{T}$. We denote the set of valid ordered pairs by $\mathcal{P}$, defined as
+
+\begin{equation}
+\mathcal{P}=\{(u,v):u,v\in\mathcal{T},\ u<v\}.
+\label{eq:pairs}
+\end{equation}
+
+For each input, draw $(t_w,t_s)$ independently of the main reconstruction timestep. Each of the $\binom{T-1}{2}$ pairs in $\mathcal{P}$ has the same probability. Equation~\eqref{eq:views} uses one auxiliary noise vector $\boldsymbol{\eta}$ to construct $\boldsymbol{x}_w$ and $\boldsymbol{x}_s$. This draw is independent of the reconstruction noise $\boldsymbol{\epsilon}$. The views share the direction of their noise components, and each retains its scheduled marginal distribution.
+
+\subsubsection{Clean Anchor and Cosine Distances}
+
+The shared encoder processes the clean anchor and both perturbed views with their corresponding time conditions
+
+\begin{equation}
+\boldsymbol{z}_0=E_{\boldsymbol{\theta}}(\boldsymbol{x}_0,0),\qquad \boldsymbol{z}_w=E_{\boldsymbol{\theta}}(\boldsymbol{x}_w,t_w),\qquad \boldsymbol{z}_s=E_{\boldsymbol{\theta}}(\boldsymbol{x}_s,t_s).
+\label{eq:embeddings}
+\end{equation}
+
+We pass the uncorrupted input directly to the encoder and use zero as its conditioning index. The schedule entry $\beta_0$ still contributes to $\bar\alpha_t$ in Eq.~\eqref{eq:alphabar}. The encoder recomputes the anchor, and gradients propagate through all three representations.
+
+For a latent vector $\boldsymbol{z}$, let $\tilde{\boldsymbol{z}}$ denote its normalized representation, and let $\delta>0$ be a numerical floor for its norm. We define
+
+\begin{equation}
+\tilde{\boldsymbol{z}}=\frac{\boldsymbol{z}}{\max(\|\boldsymbol{z}\|_2,\delta)}.
+\label{eq:normalize}
+\end{equation}
+
+A superscript $\top$ denotes vector transposition. The anchor-relative cosine distances are
+
+\begin{equation}
+d_w=1-\tilde{\boldsymbol{z}}_0^\top\tilde{\boldsymbol{z}}_w,\qquad d_s=1-\tilde{\boldsymbol{z}}_0^\top\tilde{\boldsymbol{z}}_s.
+\label{eq:distances}
+\end{equation}
+
+Normalization is applied when computing these auxiliary distances. The decoder receives the original hidden representation.
+
+\subsubsection{Signal-Dependent Ordering Margin}
+
+Cumulative signal retention varies nonlinearly with the timestep, so equal timestep gaps can correspond to different signal-retention gaps. We scale the signal-retention gap to define the target margin and ordering relation
+
+\begin{equation}
+m=c(\bar\alpha_{t_w}-\bar\alpha_{t_s}),\qquad d_w+m\leq d_s.
+\label{eq:order}
+\end{equation}
+
+For $c>0$, a larger signal-retention gap gives a larger target distance gap. For a scalar $a$, let $[a]_+=\max(0,a)$ denote its positive part. The auxiliary hinge ranking loss is
+
+\begin{equation}
+\mathcal{L}_{\mathrm{DOCL}}=\frac{1}{B}\sum_{i=1}^{B}[d_w^{(i)}-d_s^{(i)}+m_i]_+.
+\label{eq:docl}
+\end{equation}
+
+The per-observation term is zero when $d_w+m\leq d_s$ and otherwise equals $d_w+m-d_s$. This penalty imposes a soft ordering constraint on the two views during training.
+
+\subsection{Joint Training Objective}
+\label{sec:joint}
+
+Let $N_{\mathrm{ep}}$ be the total number of training epochs, $N_{\mathrm{warm}}$ the reconstruction-only warm-up length, and $e$ the epoch index. Let $\lambda_e$ denote the auxiliary weight at epoch $e$, and $\mathcal{L}^{(e)}$ the corresponding objective. The warm-up is included in the total training budget
+
+\begin{equation}
+\begin{aligned}\mathcal{L}^{(e)}&=\mathcal{L}_{\mathrm{MSE}}+\lambda_e\mathcal{L}_{\mathrm{DOCL}},\\\lambda_e&=\begin{cases}0,&1\leq e\leq N_{\mathrm{warm}},\\\lambda,&N_{\mathrm{warm}}<e\leq N_{\mathrm{ep}}.\end{cases}\end{aligned}
+\label{eq:total}
+\end{equation}
+
+The weight $\lambda$ controls the contribution of the ordering loss, and $c$ sets the scale of the target margin. During joint training, both losses contribute gradients to the encoder. Only the reconstruction loss contributes gradients to the decoder. Each minibatch uses one backward pass and one Adam update~\cite{Kingma2015} for $\boldsymbol{\theta}$ and $\boldsymbol{\phi}$. Algorithm~\ref{alg:train} gives the training steps. Section~\ref{sec:setup} specifies the numerical settings and random streams.
+
+\begin{algorithm}[!htbp]
+\caption{DOCL training}
+\label{alg:train}
+\DontPrintSemicolon
+\KwIn{Normal training set $\mathcal{D}_{\mathrm{tr}}$; schedule coefficients; $\lambda,c,N_{\mathrm{ep}},N_{\mathrm{warm}}$}
+\KwOut{Encoder parameters $\boldsymbol{\theta}$ and decoder parameters $\boldsymbol{\phi}$}
+Configure Adam to optimize $\boldsymbol{\theta}$ and $\boldsymbol{\phi}$\;
+\For{$e=1,\ldots,N_{\mathrm{ep}}$}{
+  \ForEach{minibatch of $B$ training observations}{
+    Draw one main timestep and reconstruction noise vector per observation\;
+    Compute $\boldsymbol{x}_t,\boldsymbol{z}_t,\hat{\boldsymbol{x}}_0$ using Eq.~\eqref{eq:reconstruct}\;
+    Compute $\mathcal{L}_{\mathrm{MSE}}$ using Eq.~\eqref{eq:mse}\;
+    Set $\mathcal{L}\leftarrow\mathcal{L}_{\mathrm{MSE}}$\;
+    \If{$e>N_{\mathrm{warm}}$ and $\lambda>0$}{
+      For each observation, draw $(t_w,t_s)$ uniformly from $\mathcal{P}$ and draw $\boldsymbol{\eta}$ independently of the reconstruction noise\;
+      Construct both views with the shared $\boldsymbol{\eta}$ using Eq.~\eqref{eq:views}\;
+      Encode the clean anchor and both views using Eq.~\eqref{eq:embeddings}\;
+      Compute $\mathcal{L}_{\mathrm{DOCL}}$ using Eq.~\eqref{eq:docl}\;
+      Set $\mathcal{L}\leftarrow\mathcal{L}+\lambda\mathcal{L}_{\mathrm{DOCL}}$\;
+    }
+    Clear gradients, backpropagate $\mathcal{L}$ once, and update $\boldsymbol{\theta},\boldsymbol{\phi}$ with one Adam step\;
+  }
+}
+\end{algorithm}
+
+\subsection{Anomaly Scoring}
+\label{sec:scoring}
+
+We follow the released scoring implementation~\cite{Sattarov2025}. The implementation sums residual norms. Equation~(6) of the reference paper uses squared norms. Let $R_{T-1}$ denote the sum of residual norms over the $T-1$ timesteps in $\mathcal{T}$. For a test observation $\boldsymbol{x}$, let $\boldsymbol{\epsilon}_t$ be an independent draw from $\mathcal{N}(\boldsymbol{0},\boldsymbol{I}_d)$ at timestep $t$, and let $\hat{\boldsymbol{x}}^{[t]}$ be the corresponding reconstruction. The score sums the unsquared Euclidean residual norms
+
+\begin{equation}
+\begin{aligned}\hat{\boldsymbol{x}}^{[t]}&=D_{\boldsymbol{\phi}}(E_{\boldsymbol{\theta}}(q_t(\boldsymbol{x};\boldsymbol{\epsilon}_t),t)),\\S(\boldsymbol{x})&=R_{T-1}(\boldsymbol{x})=\sum_{t\in\mathcal{T}}\|\hat{\boldsymbol{x}}^{[t]}-\boldsymbol{x}\|_2.\end{aligned}
+\label{eq:score}
+\end{equation}
+
+Each reconstruction starts with a fresh corruption of the original $\boldsymbol{x}$. We evaluate each timestep independently. At inference, only the reconstruction branch is used. Larger scores indicate greater cumulative reconstruction error.
+% END METHOD
+
+\Needspace{110pt}
+\section{Experiments}
+\label{sec:experiments}
+% BEGIN EXPERIMENTS
+\renewcommand{\thetable}{\Roman{table}}
+
+\subsection{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{1) Datasets}
+
+Table~\ref{tab:datasets} lists the 24 selected datasets from 52 datasets in ADBench~\cite{Han2022} and Zhong Yuan's Outlier-detection collection. Development results informed both model and dataset selection. The supplementary material identifies the exact inputs, benchmark sources, and recorded label and feature preparation.
+
+
+
+\paragraph{2) Evaluation Metrics}
+
+Our primary metrics are AUC-ROC and AUC-PR, with anomalies treated as positives. We group tied scores before computing both areas by trapezoidal integration. AUC-PR emphasizes precision at different recall levels and complements AUC-ROC on imbalanced data~\cite{Davis2006PR,Saito2015PR}. We also report average precision (AP), which weights precision by increments in recall.
+
+For each dataset and training seed, we compute AUC-ROC, AUC-PR, and AP separately for scoring banks A and B and average the two values for each metric. Each main-table cell reports the mean and sample standard deviation across the three seed-level metric means. Macro averages give each dataset equal weight, and we compute percentage-point differences before rounding. We rank the unrounded dataset means with midranks for ties. Wins count strict first places. Average std is the mean of the dataset-level standard deviations.
+
+\Needspace{3\baselineskip}
+\paragraph{3) Implementation Details}
+
+Let $N$ and $n$ be the total and normal row counts. We pass the full supplied feature matrix $\boldsymbol{X}\in\mathbb{R}^{N\times d}$ to \texttt{StandardScaler} before splitting and use the transformed features in single precision. The scaling statistics include the held-out feature rows. For each seed, NumPy's legacy \texttt{RandomState} shuffles the normal row indices. The first $\lfloor n/2\rfloor$ rows are used for parameter updates. The remaining normal rows and all anomalies form the test set. All methods share these row identities.
+
+DOCL uses $T=50$, $\beta_{\min}=10^{-4}$, and $\beta_{\max}=0.02$. The timestep embedding is $(\cos t,\allowbreak\cos(t/100),\allowbreak\sin t,\allowbreak\sin(t/100))$. Reconstruction training and the $R_{49}$ score use timesteps 1 through 49. The encoder has hidden widths 1024 and 512 with LeakyReLU slope 0.01, the decoder is linear, and $\delta=10^{-8}$. Adam uses learning rate $0.002$ for 100 total epochs, comprising 20 reconstruction-only epochs and 80 joint-training epochs with $\lambda=0.1$ and $c=0.25$. This configuration is shared across all main-table datasets.
+
+\Needspace{9\baselineskip}
+The nominal batch size is the power of two between 8 and 8,192 closest to $\lfloor N/10\rfloor$, with ties favoring the smaller value. The final partial batch is retained. DOCL samples uniformly from valid ordered timestep pairs and uses a private auxiliary random stream. Every ten epochs, we replay the noise draws used by the repository's evaluation routine to preserve the training random stream. We compute the reported metrics from the final checkpoint. With $d$ input features, the 1024/512 encoder and linear decoder have $1537d+529{,}920$ trainable parameters, compared with $1025d+265{,}216$ for the earlier 512/512 model. The ordering objective also requires additional encoder evaluations during joint training.
+
+Training seeds 42, 43, and 44 are paired across methods. For a training seed $s$, the auxiliary generator and scoring banks A and B use seeds $s+10^6$, $s+2\times10^6$, and $s+12\times10^6$, respectively. Both banks score the same trained model. The offsets above describe DOCL. DDPM and DDAE-C use method-specific scoring streams. The curriculum control draws the pair group from a separate stream with seed $s+3\times10^6$.
+
+The eight comparators are AE, VAE~\cite{Kingma2014VAE}, DeepSVDD~\cite{Ruff2018}, DRL~\cite{Ye2025DRL}, DIF~\cite{Xu2023DIF}, DAE~\cite{Vincent2008}, DDPM~\cite{Ho2020,Livernoche2024DTE}, and DDAE-C~\cite{Sattarov2025}. Each uses its detector-specific training and scoring recipe. DAE trains with Gaussian input noise of standard deviation $0.1$ and scores clean-input reconstruction by the residual norm. The DDPM reconstruction baseline uses the reverse-diffusion reconstruction method of Livernoche et al.\ with 100 training epochs and scores the mean squared residual after 250 reverse steps starting from the query. The supplementary methods file records the comparison settings and implementation sources.
+
+\begin{table}[H]
+\centering
+\captionsetup{labelsep=newline,justification=centering}
+\caption{Summary of the 24 selected datasets. Counts and anomaly ratios refer to the complete supplied data.}
+\label{tab:datasets}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Datasets & Samples & Features & Anomalies & Ratio (\%) \\
+\midrule
+AIDS Censoring & 2,139 & 23 & 521 & 24.36 \\
+Arrhythmia & 452 & 279 & 66 & 14.60 \\
+Breast cancer & 286 & 9 & 85 & 29.72 \\
+Chess (nowin) & 1,896 & 36 & 227 & 11.97 \\
+Fault & 1,941 & 27 & 673 & 34.67 \\
+German & 714 & 20 & 14 & 1.96 \\
+Glass & 214 & 7 & 9 & 4.21 \\
+Horse & 256 & 27 & 12 & 4.69 \\
+Iris (virginica) & 111 & 4 & 11 & 9.91 \\
+Landsat & 6,435 & 36 & 1,333 & 20.71 \\
+Letter & 1,600 & 32 & 100 & 6.25 \\
+MAGIC Gamma & 19,020 & 10 & 6,688 & 35.16 \\
+MNIST & 7,603 & 100 & 700 & 9.21 \\
+Monks (0/25) & 253 & 6 & 25 & 9.88 \\
+NHANES Age & 2,278 & 8 & 364 & 15.98 \\
+Nursery & 12,960 & 8 & 330 & 2.55 \\
+Optdigits & 5,216 & 64 & 150 & 2.88 \\
+Pendigits & 6,870 & 16 & 156 & 2.27 \\
+Seismic & 2,584 & 18 & 170 & 6.58 \\
+Speech & 3,686 & 400 & 61 & 1.65 \\
+Tic-tac-toe & 695 & 9 & 69 & 9.93 \\
+Vertebral & 240 & 6 & 30 & 12.50 \\
+Vowels & 1,456 & 12 & 50 & 3.43 \\
+Waveform & 3,443 & 21 & 100 & 2.90 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Needspace{10\baselineskip}
+\subsection{Main Results}
+\label{sec:results}
+
+\setlength{\intextsep}{1pt}
+
+
+In Tables~\ref{tab:main-roc} and~\ref{tab:main-pr}, DOCL averages 84.14\% AUC-ROC and 58.47\% AUC-PR. It places first outright on 16 datasets for each metric. The mean ranks are 1.542 for AUC-ROC and 1.667 for AUC-PR.
+
+AE has the highest macro AUC-ROC among the comparators at 81.35\%, and DAE has the highest macro AUC-PR at 53.57\%. DOCL leads them by 2.79 and 4.90 percentage points (pp), respectively. Its macro AP is 59.05\%, compared with 54.25\% for DAE. The main tables compare complete training and scoring pipelines on the selected datasets.
+
+For the reported configuration, we chose the subset with the largest macro AUC-ROC margin among those with at least 16 strict wins on each metric and a macro AUC-PR margin of at least 3 pp. On all 52 development datasets, DOCL attains 85.24\% AUC-ROC, 63.66\% AUC-PR, and 64.24\% AP. The strongest comparators on the full pool are DRL at 85.16\% AUC-ROC and DAE at 63.26\% AUC-PR and 63.91\% AP. The corresponding full-pool gains are 0.076, 0.405, and 0.332 pp. DOCL has 16 strict wins on each AUC metric in the full pool, all retained in the selected subset. Full results for all nine methods are in the supplementary material. Figure~\ref{fig:roc-curves} shows the ROC curves for one paired run.
+
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{1pt}
+\setlength{\floatsep}{1pt}
+
+
+
+
+\paragraph{Performance under Transductive Mixed Training}
+
+We compare DOCL with DDAE-C by training on all unlabeled rows and scoring the same rows in the earlier 24-dataset cohort (Table~\ref{tab:mixed}). Each method uses its own training recipe. DDAE-C has higher macro averages for all three metrics. Its across-seed standard deviations are also smaller: 0.14 vs. 0.48 pp for AUC-ROC, 0.32 vs. 1.19 pp for AUC-PR, and 0.34 vs. 1.30 pp for AP.
+
+
+
+\begingroup
+\setlength{\intextsep}{1pt}
+
+
+\endgroup
+\subsection{Ablation Studies}
+\label{sec:ablation}
+
+All ablations use the 24 selected datasets and the protocol of the main comparison. Each DOCL control changes one design choice while retaining the data splits, seeds, and scoring banks (Table~\ref{tab:ablation}).
+
+The reconstruction-only control uses the same model architecture as DOCL and trains with reconstruction loss for all 100 epochs. Both methods share starting weights, reconstruction random streams, and scoring perturbations. Adding the ordering loss increased macro AUC-ROC by 0.217 pp, AUC-PR by 0.479 pp, and AP by 0.444 pp.
+
+\paragraph{Ordering Margin}
+
+The zero-margin control retains the ranking loss and sets its margin to zero. The fixed-margin control uses 0.035826, the mean signal-dependent margin across all 1,176 valid timestep pairs. Full DOCL led the zero- and fixed-margin controls by 0.100 and 0.052 pp in macro AUC-PR, respectively. The corresponding AUC-ROC gains were 0.003 and 0.048 pp.
+
+\paragraph{Noise Coupling}
+
+The independent-noise control draws a separate Gaussian vector for each view and retains the pairing and margin rules. Relative to shared noise, it increased macro AUC-PR by 0.097 pp and reduced macro AUC-ROC by 0.047 pp.
+
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\clearpage
+\begin{table}[!p]
+\centering
+\captionsetup{font=footnotesize,labelsep=newline,justification=centering}
+\caption{AUC-ROC results (\%, mean$\pm$sample standard deviation across three training seeds after A/B averaging). Bold denotes the best and underline the second-best unrounded mean.}
+\label{tab:main-roc}
+{\fontfamily{ptm}\fontsize{7.3}{9.2}\selectfont
+\setlength{\tabcolsep}{1.0pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Datasets & AE & VAE & DeepSVDD & DRL & DIF & DAE & DDPM & DDAE-C & DOCL \\
+\midrule
+AIDS Censoring & 70.92\textpm{}0.83 & 64.01\textpm{}0.19 & 45.23\textpm{}17.88 & \underline{74.03\textpm{}3.16} & 58.39\textpm{}4.56 & 73.57\textpm{}1.18 & 56.36\textpm{}0.78 & 66.02\textpm{}0.12 & \textbf{74.06\textpm{}1.82} \\
+Arrhythmia & 78.51\textpm{}0.50 & 77.93\textpm{}0.46 & 75.73\textpm{}1.21 & 77.23\textpm{}3.00 & 60.81\textpm{}1.89 & \underline{78.52\textpm{}0.57} & 71.93\textpm{}1.45 & 78.39\textpm{}0.24 & \textbf{78.55\textpm{}0.38} \\
+Breast cancer & 62.45\textpm{}7.69 & 66.78\textpm{}0.63 & 62.51\textpm{}0.93 & \underline{68.90\textpm{}4.55} & 66.79\textpm{}0.93 & 68.00\textpm{}2.52 & 58.97\textpm{}1.08 & 63.66\textpm{}0.50 & \textbf{68.95\textpm{}1.87} \\
+Chess (nowin) & 95.33\textpm{}0.41 & 84.41\textpm{}0.93 & 73.10\textpm{}5.51 & 95.73\textpm{}0.36 & 76.18\textpm{}0.68 & \underline{96.32\textpm{}0.78} & 72.36\textpm{}0.36 & 87.67\textpm{}1.02 & \textbf{97.94\textpm{}0.16} \\
+Fault & \underline{78.01\textpm{}0.84} & 57.47\textpm{}0.36 & 46.93\textpm{}0.59 & 76.26\textpm{}1.50 & 73.16\textpm{}1.28 & 75.31\textpm{}1.93 & 58.20\textpm{}2.93 & 69.61\textpm{}0.43 & \textbf{78.19\textpm{}1.21} \\
+German & 91.30\textpm{}0.42 & \underline{93.80\textpm{}0.39} & 50.84\textpm{}9.09 & 90.12\textpm{}2.25 & 72.59\textpm{}2.12 & 92.73\textpm{}2.44 & 57.81\textpm{}2.83 & 90.99\textpm{}0.51 & \textbf{94.10\textpm{}1.41} \\
+Glass & 85.01\textpm{}0.88 & 69.22\textpm{}1.65 & \underline{91.55\textpm{}2.87} & \textbf{91.66\textpm{}0.78} & 89.68\textpm{}2.37 & 80.40\textpm{}9.24 & 78.05\textpm{}6.63 & 73.98\textpm{}3.00 & 88.57\textpm{}1.06 \\
+Horse & 92.30\textpm{}4.54 & \textbf{94.13\textpm{}0.92} & 84.36\textpm{}5.57 & 89.09\textpm{}7.04 & 63.57\textpm{}16.17 & 92.24\textpm{}3.82 & 67.92\textpm{}4.86 & 90.35\textpm{}3.44 & \underline{92.90\textpm{}3.47} \\
+Iris (virginica) & 96.48\textpm{}2.83 & \textbf{99.15\textpm{}0.28} & 97.03\textpm{}3.00 & 92.91\textpm{}3.40 & 82.00\textpm{}1.59 & 87.15\textpm{}17.85 & 81.91\textpm{}5.51 & 97.61\textpm{}0.59 & \underline{98.61\textpm{}1.45} \\
+Landsat & \underline{70.99\textpm{}0.63} & 57.51\textpm{}0.75 & 65.41\textpm{}2.21 & 70.61\textpm{}5.99 & 66.99\textpm{}0.87 & 66.98\textpm{}0.82 & 51.62\textpm{}0.71 & 53.32\textpm{}0.38 & \textbf{73.41\textpm{}0.60} \\
+Letter & 94.03\textpm{}1.24 & 52.34\textpm{}0.88 & 64.01\textpm{}2.22 & 91.26\textpm{}0.68 & 74.99\textpm{}2.59 & \underline{94.71\textpm{}0.82} & 59.51\textpm{}2.62 & 77.99\textpm{}1.12 & \textbf{96.12\textpm{}0.16} \\
+MAGIC Gamma & 81.83\textpm{}0.85 & 67.16\textpm{}0.25 & 66.56\textpm{}1.23 & 77.38\textpm{}1.15 & 72.69\textpm{}1.88 & \underline{82.58\textpm{}4.06} & 71.44\textpm{}0.20 & 77.07\textpm{}0.53 & \textbf{83.73\textpm{}1.28} \\
+MNIST & 93.73\textpm{}0.81 & 87.92\textpm{}2.20 & 62.44\textpm{}15.77 & 91.92\textpm{}1.00 & 66.35\textpm{}3.92 & \underline{94.41\textpm{}0.28} & 79.57\textpm{}1.57 & 90.75\textpm{}0.20 & \textbf{94.87\textpm{}0.29} \\
+Monks (0/25) & 84.37\textpm{}1.60 & 94.90\textpm{}0.54 & 70.36\textpm{}4.11 & \textbf{96.60\textpm{}2.04} & 86.26\textpm{}2.96 & 87.04\textpm{}13.67 & 68.38\textpm{}1.97 & 54.89\textpm{}5.86 & \underline{95.50\textpm{}2.23} \\
+NHANES Age & 83.80\textpm{}2.39 & 67.17\textpm{}0.72 & 62.61\textpm{}24.83 & \underline{84.56\textpm{}4.82} & 63.34\textpm{}5.16 & 79.77\textpm{}7.40 & 60.00\textpm{}0.60 & 80.42\textpm{}2.30 & \textbf{88.75\textpm{}1.76} \\
+Nursery & 68.80\textpm{}6.70 & 58.70\textpm{}1.77 & 46.49\textpm{}12.12 & 48.42\textpm{}12.87 & 62.11\textpm{}8.80 & \textbf{71.34\textpm{}10.45} & 52.93\textpm{}2.18 & \underline{69.76\textpm{}2.93} & 67.20\textpm{}10.47 \\
+Optdigits & 94.05\textpm{}0.39 & 52.94\textpm{}0.77 & 59.78\textpm{}18.16 & 90.57\textpm{}5.81 & 50.98\textpm{}4.07 & \underline{94.10\textpm{}1.18} & 59.59\textpm{}2.02 & 76.24\textpm{}1.76 & \textbf{96.23\textpm{}0.45} \\
+Pendigits & \underline{99.75\textpm{}0.09} & 94.04\textpm{}0.02 & 41.01\textpm{}9.08 & 96.40\textpm{}3.43 & 93.63\textpm{}3.22 & 99.21\textpm{}0.24 & 83.24\textpm{}0.56 & 93.41\textpm{}1.36 & \textbf{99.86\textpm{}0.07} \\
+Seismic & \underline{71.77\textpm{}0.29} & 68.21\textpm{}0.38 & 52.27\textpm{}8.30 & 67.51\textpm{}2.01 & \textbf{72.29\textpm{}0.56} & 67.18\textpm{}2.05 & 63.02\textpm{}1.94 & 70.67\textpm{}0.58 & 71.15\textpm{}0.46 \\
+Speech & 54.65\textpm{}1.27 & 46.39\textpm{}0.50 & 53.88\textpm{}6.13 & \textbf{55.14\textpm{}3.90} & 51.18\textpm{}2.53 & 54.17\textpm{}1.46 & 49.85\textpm{}4.14 & 46.82\textpm{}0.62 & \underline{55.12\textpm{}0.62} \\
+Tic-tac-toe & 80.40\textpm{}3.31 & 73.98\textpm{}0.44 & 56.29\textpm{}1.07 & 79.78\textpm{}2.97 & 72.44\textpm{}4.33 & \underline{83.49\textpm{}3.80} & 52.57\textpm{}1.33 & 71.18\textpm{}2.33 & \textbf{86.50\textpm{}3.46} \\
+Vertebral & 54.81\textpm{}14.02 & 41.70\textpm{}3.58 & 32.96\textpm{}3.48 & \textbf{67.17\textpm{}8.59} & 48.44\textpm{}4.57 & 57.43\textpm{}4.10 & 52.32\textpm{}2.84 & 50.51\textpm{}2.44 & \underline{63.02\textpm{}5.89} \\
+Vowels & 98.00\textpm{}1.00 & 62.54\textpm{}0.11 & 70.70\textpm{}6.23 & 99.14\textpm{}0.19 & 91.76\textpm{}1.44 & \underline{99.27\textpm{}0.50} & 77.59\textpm{}0.60 & 88.82\textpm{}1.43 & \textbf{99.40\textpm{}0.09} \\
+Waveform & 71.09\textpm{}1.64 & 64.00\textpm{}0.50 & 61.26\textpm{}7.01 & \underline{75.96\textpm{}0.83} & 59.14\textpm{}8.42 & 74.87\textpm{}1.27 & 51.45\textpm{}0.98 & 54.53\textpm{}3.57 & \textbf{76.55\textpm{}0.86} \\
+\midrule
+Average & \underline{81.35} & 70.68 & 62.22 & 81.18 & 69.82 & 81.28 & 64.02 & 73.94 & \textbf{84.14} \\
+Average rank & 3.583 & 5.917 & 7.375 & 3.583 & 6.125 & 3.375 & 7.833 & 5.667 & 1.542 \\
+Wins & 0 & 2 & 0 & 4 & 1 & 1 & 0 & 0 & 16 \\
+Average std & 2.30 & 0.80 & 7.03 & 3.43 & 3.62 & 3.85 & 2.11 & 1.55 & 1.73 \\
+\bottomrule
+\end{tabular}}
+\par\vspace{8pt}
+\centering
+\captionsetup{font=footnotesize,labelsep=newline,justification=centering}
+\caption{AUC-PR results (\%, mean$\pm$sample standard deviation across three training seeds after A/B averaging). Bold denotes the best and underline the second-best unrounded mean.}
+\label{tab:main-pr}
+{\fontfamily{ptm}\fontsize{7.3}{9.2}\selectfont
+\setlength{\tabcolsep}{1.0pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Datasets & AE & VAE & DeepSVDD & DRL & DIF & DAE & DDPM & DDAE-C & DOCL \\
+\midrule
+AIDS Censoring & 57.07\textpm{}0.93 & 50.56\textpm{}0.73 & 39.78\textpm{}12.63 & \textbf{62.92\textpm{}5.55} & 45.22\textpm{}4.66 & 59.14\textpm{}1.18 & 44.66\textpm{}0.42 & 51.83\textpm{}0.89 & \underline{61.14\textpm{}1.89} \\
+Arrhythmia & 53.08\textpm{}1.82 & \underline{54.30\textpm{}0.90} & 52.77\textpm{}4.01 & 52.44\textpm{}4.07 & 32.47\textpm{}1.15 & 53.42\textpm{}1.32 & 49.98\textpm{}0.49 & 54.13\textpm{}1.54 & \textbf{54.76\textpm{}0.37} \\
+Breast cancer & 57.81\textpm{}7.50 & \underline{64.17\textpm{}0.32} & 57.26\textpm{}2.62 & 63.95\textpm{}7.74 & 63.31\textpm{}1.26 & 60.85\textpm{}2.79 & 54.29\textpm{}1.95 & 57.19\textpm{}0.48 & \textbf{64.28\textpm{}3.38} \\
+Chess (nowin) & 82.03\textpm{}1.24 & 48.19\textpm{}1.99 & 56.92\textpm{}7.75 & 85.62\textpm{}2.16 & 43.79\textpm{}1.87 & \underline{86.06\textpm{}1.57} & 44.88\textpm{}0.79 & 58.43\textpm{}1.20 & \textbf{90.24\textpm{}0.57} \\
+Fault & \textbf{76.73\textpm{}1.29} & 59.14\textpm{}1.28 & 52.99\textpm{}1.45 & 74.99\textpm{}1.24 & 70.20\textpm{}2.93 & 75.16\textpm{}1.00 & 59.16\textpm{}2.41 & 68.32\textpm{}0.68 & \underline{76.66\textpm{}0.33} \\
+German & 27.29\textpm{}1.11 & \underline{37.80\textpm{}1.92} & 3.99\textpm{}0.58 & 28.17\textpm{}13.02 & 7.77\textpm{}0.70 & 29.55\textpm{}1.91 & 6.60\textpm{}1.68 & 26.74\textpm{}6.94 & \textbf{38.29\textpm{}4.22} \\
+Glass & 24.75\textpm{}6.67 & 14.77\textpm{}1.37 & \textbf{42.64\textpm{}5.22} & \underline{41.93\textpm{}1.59} & 35.08\textpm{}6.86 & 24.10\textpm{}2.58 & 32.06\textpm{}4.51 & 25.05\textpm{}6.54 & 32.69\textpm{}7.07 \\
+Horse & \underline{52.80\textpm{}25.93} & 51.83\textpm{}2.06 & 31.86\textpm{}14.65 & 36.91\textpm{}17.03 & 19.64\textpm{}11.33 & 51.72\textpm{}22.63 & 21.12\textpm{}3.90 & 39.18\textpm{}6.43 & \textbf{54.28\textpm{}18.76} \\
+Iris (virginica) & 83.19\textpm{}15.37 & \textbf{95.99\textpm{}1.48} & 90.84\textpm{}9.80 & 67.80\textpm{}20.45 & 41.50\textpm{}9.91 & 75.93\textpm{}26.98 & 54.08\textpm{}13.78 & 86.80\textpm{}4.85 & \underline{93.40\textpm{}6.36} \\
+Landsat & 53.88\textpm{}0.44 & 36.78\textpm{}0.32 & 55.14\textpm{}2.27 & \underline{55.83\textpm{}9.87} & 43.98\textpm{}0.35 & 52.52\textpm{}0.78 & 33.48\textpm{}0.41 & 36.78\textpm{}0.34 & \textbf{59.93\textpm{}0.41} \\
+Letter & 67.63\textpm{}5.80 & 13.50\textpm{}0.36 & 31.68\textpm{}1.59 & 69.14\textpm{}3.00 & 28.04\textpm{}4.06 & \underline{74.33\textpm{}4.37} & 17.22\textpm{}1.71 & 32.44\textpm{}0.67 & \textbf{77.94\textpm{}1.54} \\
+MAGIC Gamma & 85.44\textpm{}1.17 & 72.58\textpm{}0.23 & 73.28\textpm{}0.97 & 81.72\textpm{}0.83 & 78.58\textpm{}1.06 & \underline{85.79\textpm{}3.63} & 76.27\textpm{}0.14 & 81.56\textpm{}0.44 & \textbf{86.90\textpm{}1.00} \\
+MNIST & 75.89\textpm{}2.65 & 58.63\textpm{}3.71 & 46.77\textpm{}11.00 & 72.63\textpm{}4.31 & 28.20\textpm{}2.75 & \underline{77.04\textpm{}1.65} & 51.14\textpm{}1.45 & 65.38\textpm{}0.86 & \textbf{77.55\textpm{}1.52} \\
+Monks (0/25) & 64.63\textpm{}2.36 & 77.22\textpm{}2.05 & 43.16\textpm{}5.06 & \underline{87.86\textpm{}2.27} & 66.57\textpm{}7.82 & 73.47\textpm{}24.01 & 33.43\textpm{}4.89 & 22.68\textpm{}2.33 & \textbf{89.45\textpm{}1.14} \\
+NHANES Age & 57.79\textpm{}5.19 & 37.82\textpm{}1.01 & 45.01\textpm{}19.19 & \underline{58.39\textpm{}6.91} & 35.41\textpm{}4.31 & 53.49\textpm{}10.42 & 34.72\textpm{}0.90 & 48.46\textpm{}3.06 & \textbf{66.51\textpm{}4.28} \\
+Nursery & \textbf{17.44\textpm{}4.33} & 7.96\textpm{}1.19 & 4.95\textpm{}1.67 & 5.15\textpm{}2.00 & 7.72\textpm{}3.07 & \underline{14.34\textpm{}4.48} & 5.45\textpm{}0.46 & 12.54\textpm{}2.74 & 9.94\textpm{}4.12 \\
+Optdigits & 30.63\textpm{}1.26 & 5.31\textpm{}0.08 & 7.62\textpm{}3.06 & 26.86\textpm{}10.95 & 5.51\textpm{}0.47 & \underline{31.34\textpm{}3.88} & 7.07\textpm{}0.23 & 10.36\textpm{}0.69 & \textbf{40.96\textpm{}2.49} \\
+Pendigits & \underline{91.99\textpm{}1.88} & 35.49\textpm{}0.80 & 5.86\textpm{}2.64 & 52.08\textpm{}19.33 & 40.71\textpm{}15.33 & 81.84\textpm{}2.69 & 20.51\textpm{}1.53 & 28.00\textpm{}5.22 & \textbf{94.98\textpm{}2.43} \\
+Seismic & \textbf{24.20\textpm{}0.62} & 21.58\textpm{}0.66 & 17.08\textpm{}3.46 & 21.37\textpm{}1.29 & \underline{23.95\textpm{}2.15} & 20.90\textpm{}1.17 & 18.91\textpm{}1.36 & 22.27\textpm{}1.00 & 21.89\textpm{}0.72 \\
+Speech & \underline{5.13\textpm{}0.92} & 3.28\textpm{}0.03 & 4.12\textpm{}1.25 & 3.96\textpm{}0.85 & 3.27\textpm{}0.25 & 4.93\textpm{}0.98 & 3.17\textpm{}0.37 & 3.32\textpm{}0.01 & \textbf{5.15\textpm{}0.89} \\
+Tic-tac-toe & 53.70\textpm{}4.78 & 26.90\textpm{}0.34 & 25.20\textpm{}2.20 & 49.72\textpm{}7.72 & 37.35\textpm{}4.07 & \underline{61.09\textpm{}6.60} & 20.51\textpm{}0.23 & 31.04\textpm{}3.17 & \textbf{62.38\textpm{}5.29} \\
+Vertebral & 26.18\textpm{}9.29 & 17.98\textpm{}1.22 & 17.12\textpm{}1.25 & \textbf{37.71\textpm{}18.00} & 21.63\textpm{}2.23 & 24.77\textpm{}3.15 & 24.19\textpm{}5.00 & 20.58\textpm{}1.34 & \underline{29.62\textpm{}5.77} \\
+Vowels & 87.02\textpm{}4.37 & 12.27\textpm{}0.70 & 33.65\textpm{}12.82 & 91.11\textpm{}1.65 & 48.75\textpm{}9.30 & \underline{93.70\textpm{}3.32} & 24.69\textpm{}1.92 & 36.00\textpm{}9.34 & \textbf{95.39\textpm{}1.24} \\
+Waveform & \underline{20.52\textpm{}2.83} & 8.35\textpm{}0.12 & 14.59\textpm{}5.84 & \textbf{38.07\textpm{}11.46} & 12.97\textpm{}8.62 & 20.22\textpm{}0.63 & 6.20\textpm{}0.20 & 6.54\textpm{}0.32 & 18.84\textpm{}2.45 \\
+\midrule
+Average & 53.20 & 38.02 & 35.59 & 52.76 & 35.07 & \underline{53.57} & 30.99 & 38.57 & \textbf{58.47} \\
+Average rank & 3.458 & 6.000 & 6.708 & 3.750 & 6.417 & 3.542 & 7.792 & 5.667 & 1.667 \\
+Wins & 3 & 1 & 1 & 3 & 0 & 0 & 0 & 0 & 16 \\
+Average std & 4.57 & 1.04 & 5.54 & 7.22 & 4.44 & 5.57 & 2.11 & 2.55 & 3.26 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\clearpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.86\textheight,keepaspectratio]{figures/DOCL_main24_ROC_seed42_bankA_20261113.pdf}
+\caption{ROC curves for DOCL and eight baselines on the 24 selected datasets for one paired run (seed 42, scoring bank A where applicable). The horizontal and vertical axes show the false-positive and true-positive rates (\%), respectively.}
+\label{fig:roc-curves}
+\end{figure}
+\clearpage
+\begingroup
+\setlength{\intextsep}{0pt}
+\begin{table}[H]
+\centering
+\captionsetup{labelsep=newline,justification=centering}
+\caption{Transductive mixed training on the earlier 24 selected datasets. Macro percentages over three seeds and both scoring banks.}
+\label{tab:mixed}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & AUC-ROC & AUC-PR & AP \\
+\midrule
+DDAE-C & \textbf{82.55} & \textbf{31.88} & \textbf{32.66} \\
+DOCL & \underline{78.03} & \underline{29.60} & \underline{30.52} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{5pt}
+\begin{table}[H]
+\centering
+\captionsetup{labelsep=newline,justification=centering}
+\caption{Ablations on the 24 selected datasets (\%, mean$\pm$sample SD across three seed-level macro scores after A/B averaging). Bold marks the highest unrounded mean in each column.}
+\label{tab:ablation}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Study & Training configuration & AUC-ROC & AUC-PR \\
+\midrule
+Matched backbone & Reconstruction only & 83.92$\pm$1.04 & 57.99$\pm$2.41 \\
+Margin & DOCL, zero margin & 84.13$\pm$0.77 & 58.37$\pm$1.96 \\
+Margin & DOCL, fixed margin & 84.09$\pm$0.84 & 58.41$\pm$1.74 \\
+Noise coupling & DOCL, independent noise & 84.09$\pm$0.77 & \textbf{58.56$\pm$1.79} \\
+Pair sampling & DOCL, curriculum & 84.11$\pm$0.98 & 58.50$\pm$1.93 \\
+Full model & DOCL, uniform & \textbf{84.14$\pm$0.99} & 58.47$\pm$2.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\endgroup
+
+\paragraph{Timestep-Pair Sampling}
+
+The curriculum sorts pairs by signal-retention gap into three groups of 392. During joint training, small-, medium-, and large-gap probabilities shift linearly from $(1/6,1/3,1/2)$ to $(1/2,1/3,1/6)$. Pairs are uniform within each group. With the loss and shared noise fixed, curriculum sampling increased macro AUC-PR by 0.037 pp and reduced macro AUC-ROC by 0.026 pp relative to uniform sampling.
+
+\subsection{Exploratory Rank Comparisons}
+\label{sec:significance}
+
+On the selected datasets, we use one mean score per method and dataset for the Friedman test with Iman--Davenport approximation and the Nemenyi comparison~\cite{Demsar2006}. Nominal $F(8,184)$ values are 31.834 for AUC-ROC ($p=5.36\times 10^{-31}$) and 25.151 for AUC-PR ($p=6.12\times 10^{-26}$). Kendall's $W$ is 0.581 and 0.522, respectively.
+
+The DOCL rank gaps from VAE, DeepSVDD, DIF, DDPM, and DDAE-C exceed the nominal critical difference of 2.4521 on both metrics (Figure~\ref{fig:cd}).
+
+With 50,000 paired dataset resamples, the descriptive 95\% percentile intervals are [1.68, 4.03] pp for AUC-ROC against AE and [2.75, 7.20] pp for AUC-PR against DAE. Resampling and rank tests hold model and dataset selection fixed.
+
+\begingroup
+\setlength{\intextsep}{0pt}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.68\linewidth,trim=0 12bp 0 8bp,clip]{figures/DOCL_critical_difference_new24_v02style_20261108.pdf}
+\caption{Nemenyi critical-difference diagrams for the nine methods in the main comparison. Smaller ranks are better. Red bars connect maximal groups within the nominal critical difference of 2.4521 at the 0.05 level.}
+\label{fig:cd}
+\end{figure}
+\endgroup
+
+\clearpage
+\subsection{Parameter Sensitivity}
+\label{sec:parameters}
+
+We varied $\lambda$ and $c$ on an $8\times7$ grid on the 24 selected datasets, holding the remaining main-table settings fixed (Figure~\ref{fig:parameters}). Across the 56 settings, macro AUC-ROC ranged from 83.74\% to 84.19\% and macro AUC-PR from 57.73\% to 58.67\%. The within-dataset AUC-ROC range was smallest on Pendigits (0.07 pp) and largest on Nursery (8.69 pp).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=.76\textheight,keepaspectratio]{figures/DOCL_sensitivity_K04_8x7_heatmap_20261116.pdf}
+\caption{Parameter sensitivity on the 24 selected datasets. Columns vary the auxiliary loss weight $\lambda$, and rows vary the margin scale $c$. Cell values are AUC-ROC (\%), averaged over three seeds and both scoring banks. Darker blue indicates higher performance within each dataset, with colour limits shown beside each panel. Bold values identify $(\lambda,c)=(0.10,0.25)$.}
+\label{fig:parameters}
+\end{figure}
+
+\clearpage
+
+\renewcommand{\thetable}{\arabic{table}}
+% END EXPERIMENTS
+
+\section{Conclusion}
+\label{sec:conclusion}
+% BEGIN CONCLUSION
+
+DOCL uses the order of diffusion perturbations as a training signal for one-class tabular anomaly detection. The views share a Gaussian draw. The hinge loss encourages the strong view to lie farther from the clean anchor than the weak view by a signal-dependent margin. The ordering and denoising losses jointly train the encoder. At inference, DOCL scores anomalies by cumulative reconstruction error $R_{49}$.
+
+DOCL has the highest macro AUC-ROC and AUC-PR among the tested methods on the full development pool and the selected subset. Its margins are smaller on the full pool. The ablations show that the margin, noise coupling, and pair sampling can affect the two metrics differently. Because the encoder receives the timestep, the time condition can also contribute to the observed ordering. Evaluating independently specified datasets and controlling the time condition would test the generality and origin of these effects.
+% END CONCLUSION
+
+\section*{Data and code availability}
+The supplementary material provides dataset identifiers and sources, method settings, reported scores, and executable code for the matched backbone comparison. The dataset manifest records the available input preparation details. Access to original inputs follows the terms of their respective providers. The reference \href{https://github.com/sattarov/AnoDDAE/blob/bc1c5cc827cd8f6a6aa1ef5e75441bfd5b858ec0/src/model.py\#L287-L311}{scoring code} is pinned to revision \texttt{bc1c5cc}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+During manuscript preparation, Codex with the Academic Humanizer skill was used to improve the readability and sentence structure of the English text.
+
+\begingroup
+\urlstyle{same}
+\interlinepenalty=10000
+\setlength{\bibsep}{0pt}
+\fontsize{11.5}{12.2}\selectfont
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\endgroup
+\end{document}

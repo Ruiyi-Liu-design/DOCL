@@ -1,0 +1,56 @@
+{
+  "figure2": {
+    "datasets": 24,
+    "controls": [
+      "zero_margin",
+      "fixed_margin",
+      "independent_noise",
+      "gapcurriculum"
+    ],
+    "paired_comparisons": 96,
+    "plotted_points": 192,
+    "identical_seed_bank_rows": 1008,
+    "archive_seed_bank_sha256": "80fc84fa30836ffdb8a0557e0e88791929247413bf1d4f43a5505886c6263a9a",
+    "supplement_seed_bank_sha256": "2408ce43261ba4a8d47e9b1ce93aa972b706f0f80c15009198d410ccfea2758a"
+  },
+  "figure4": {
+    "datasets": 24,
+    "settings_per_dataset": 16,
+    "plotted_cells": 384,
+    "reference": {
+      "lambda": 0.1,
+      "c": 0.25
+    },
+    "archive_seed_bank_sha256": "90625c19abccc03b6bbd8a92fb01d6d1a2914e987372a11f0f9ba330b9d270f8",
+    "archive_per_dataset_sha256": "8a00e83342b868b5f7dfe6b12da31e1d96cb9bc93cc960208149ca246b37e1a9",
+    "reference_agreement": "All 144 seed-bank observations agree with the uniform ablation arm.",
+    "palette_reference": "PromptAD, CVPR 2024, Figure 4, published PDF page 8",
+    "extra_pairs": [
+      [
+        0.05,
+        0.5
+      ],
+      [
+        0.075,
+        0.5
+      ],
+      [
+        0.1,
+        0.5
+      ],
+      [
+        0.125,
+        0.5
+      ]
+    ],
+    "extra_protocol_sha256": "4cd250e6d38287b399fe2340beaecaa7b852701933ef6fd48920d8dfc265df35",
+    "extra_closeout_sha256": "8faf47f083ba4392236e51af4bb3d733678adf19aee1046d3abd75f87433c5c8",
+    "extra_per_dataset_sha256": "72c5e7b40bf500cc8915170410241cf3aecdcf35904a8fe10f0b47262e9eb43b",
+    "extra_seed_bank_sha256": "00a8d6f3a79b7814ca30f10c8d2cbf0344c6afeec6ec4e0eb77ff01c2a2be076"
+  },
+  "scope": "Earlier 24 selected datasets with the 512/512 encoder. Seeds 42, 43 and 44 and scoring banks A/B.",
+  "plot_data_sha256": {
+    "figure2_ablation.csv": "86afcbb3ca7f685b612e473ed2794cda0655092b9be7fbde15ddc5308ea86c68",
+    "figure4_sensitivity.csv": "6627e1e5bc5b4c71c81e35ba53a379e1129ecf4a9b753651bc8c2cb84c441575"
+  }
+}
