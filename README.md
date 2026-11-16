@@ -1,17 +1,17 @@
 # DOCL 实验交付
 
-## 最新论文：v24（2026-11-16）
+## 最新论文源稿
 
-- [论文 PDF](versions/v24/manuscript/DOCL_IJAR_new24_v02style_20261116_v24.pdf)
-- [版本说明、数据与复现材料索引](versions/v24/README.md)
-- [可编辑 LaTeX 源文件](versions/v24/manuscript/latex/)
+- [持续更新的 LaTeX 源稿](manuscript/main.tex)
+- [编译说明、数据与复现材料索引](manuscript/README.md)
+- [v24 归档 PDF（2026-11-16）](versions/v24/manuscript/DOCL_IJAR_new24_v02style_20261116_v24.pdf)
 - [图 4：二维数值热力图 PNG](versions/v24/manuscript/latex/figures/DOCL_sensitivity_K04_8x7_heatmap_20261116.png)
 
-v24 使用确认后的二维参数敏感性热力图：24 个面板，每个面板为 8×7 网格并标出 AUC-ROC 数值。当前主表比较 DOCL 与 AE、VAE、DeepSVDD、DRL、DIF、DAE、DDPM、DDAE-C 共 9 种方法；混合训练分析比较 DOCL 与 DDAE-C。完整设置和证据范围见版本说明。
+当前稿件的图 4 为二维参数敏感性热力图。24 个面板各显示一个 8×7 网格，格内为 AUC-ROC 数值。主表比较 DOCL 与 AE、VAE、DeepSVDD、DRL、DIF、DAE、DDPM、DDAE-C 共 9 种方法。混合训练分析比较 DOCL 与 DDAE-C。完整设置和证据范围见材料索引。
 
 ## 根目录训练入口：早期 v8 实验
 
-下列入口和 `paper/` 目录保留早期 v8 的 11 方法实验，不是 v24 全部实验的统一重跑入口。v24 的源文件、当前消融和敏感性数据，以及适用的共享复现材料均由上面的版本索引链接。
+下列入口和 `paper/` 目录记录早期 v8 的 11 方法实验。当前论文的消融、敏感性数据和共享复现材料见上方索引。
 
 早期统一入口覆盖 11 种方法，使用其对应的 24 个选定的数据集和 42/43/44 三个种子。每个数据集与种子的所有方法共享划分记录。训练型方法采用该版主表记录的 100 轮预算，kNN 和 DTE-NP 按原实现拟合训练参考集。
 
