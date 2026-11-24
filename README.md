@@ -12,6 +12,7 @@ DOCL/
 ├─ run_unified_benchmark.py   # 统一实验入口
 ├─ analyze_results.py         # 独立指标复算、配对差值、稳定性与耗时
 ├─ docl_fixed_params.json     # 当前固定配置，种子 42/43/44
+├─ docl_paper_studies.json    # 六项消融与 8×7 参数敏感性配置
 ├─ requirements.txt
 ├─ README.md
 ├─ AGENTS.md
@@ -116,6 +117,26 @@ GitHub 保存当前源码、固定数据、来源记录和与论文逐项对应�
 # 从已发布原始评分复算，并逐项核对当前论文表格
 python scripts/verify_paper_results.py
 ```
+
+## 消融与参数敏感性复现
+
+完整实验代码、冻结配置和批量入口已包含在本仓库，详见 [复现说明](notes/paper_studies.md)。
+各方案与主表共用 24 集、100 总轮、42/43/44 和 R49 A/B。
+
+```sh
+# 只查看计划；六项消融和 56 点网格合并后为 61 个独立方案
+python run_unified_benchmark.py --study paper --name paper_studies
+
+# 实际运行，然后独立复算指标、配对差值和覆盖
+python run_unified_benchmark.py --study paper --name paper_studies --device cuda --run
+python analyze_results.py results/paper_studies
+```
+
+`--study ablation` 单独运行六项消融，`--study sensitivity` 单独运行 56 点网格。
+`--arm` 可选择具体方案，`--resume` 核验成功产物并接续未启动项。
+合并入口共用完整 DOCL 对照，避免在两项研究之间重复训练它。
+如需验证实际运行设备上的实现，可运行 `python scripts/verify_paper_studies.py --device both`；
+该命令使用合成数据执行完整 100 轮 CPU/CUDA 参考对照，不训练论文数据集。
 
 ## 预训练模型
 

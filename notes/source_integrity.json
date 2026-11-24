@@ -144,12 +144,35 @@
     "scripts/run_windows.ps1": "d5e20167892dff2c9e53f41f9dd47cc8891797dbcb929f417e42512758278408",
     "scripts/verify_source.py": "d226d8bfa5415ddf4bd7f193d8751b42a9ed6ae2d78d2db04538d42bb5a24347",
     "tests/test_protocol.py": "78c4dfcb1d34236eb69d520ef77d8dbb718aa811896d9cb4bd1297d96fad225c",
-    "run_unified_benchmark.py": "63bdc400fd108b12d2d9b6c6aea12c036ec9a24176208562fab64bb08d270ff7",
-    "analyze_results.py": "08c62a84393acdd6458a063daf1de8c674e812c273f874e99d8529c41a663423",
+    "run_unified_benchmark.py": "274d7bdb06a570796a64705b727eb48e8ad7ac0fd372eac5432cc6363ecb15a7",
+    "analyze_results.py": "0d67c3498a2d18516093030e3b06af75ccdce345d39f4682751e66d04782fb10",
     "docl_fixed_params.json": "4b3dbeab7dcf152a0189ea81ad5c52f0f93d43bd09ef3817958dda982c3d6505",
     "requirements.txt": "52bb38c7f631796ddf765b56f2a61986056ebebee43979481514f3a0c7450e04",
     "data/schemas/datasets.json": "22e8356a8d56aed5ac7a8eb139d25564697f4467021accf05a799c9934560378",
     "data/schemas/datasets.csv": "ff91b1904991fa7263a400787fd23a82e81641aa2051be5760c686af620a653b",
-    "data/schemas/input_audit.csv": "d79d83ccf0d0593a47b3ce08fb4060b8c8ceeecb6a7edee3248219d1d81d12f6"
+    "data/schemas/input_audit.csv": "d79d83ccf0d0593a47b3ce08fb4060b8c8ceeecb6a7edee3248219d1d81d12f6",
+    "docl_paper_studies.json": "208dcdaf7e05b8fc36dc3724a19674fdc6f64fe033bb496283178bf5b8de09b0",
+    "model/ablation_adapter.py": "4be09a37f4bfc1e8f764dc4de87625643635c22c951fb4bbf72f0bc36f946d94",
+    "model/pair_sampling.py": "0a4cb82d26262ac3c2a48e5b25f53ca87f61030a5e65b60739f67f423c49f212",
+    "model/paper_studies.py": "72bd7450cf974a096048f6fdfac479b588a4bd19fbaeead94f7e0c9e11bc9759",
+    "scripts/verify_paper_studies.py": "ab288dec64c91903e37b466323e2bb5a2f00ca85d4ede45e012b31201d4e2d09",
+    "tests/test_paper_studies.py": "543cd5a8ce2bfdaeb4ea73b21b7ff0d6ca153a81463b82d9c0215bcde8a32fb2"
+  },
+  "paper_studies_extension": {
+    "parent_commit": "8ca858ef588479b422728c6f2909cb069dfa8e00",
+    "changed_entry_points": {
+      "run_unified_benchmark.py": {
+        "before_sha256": "63bdc400fd108b12d2d9b6c6aea12c036ec9a24176208562fab64bb08d270ff7",
+        "after_sha256": "274d7bdb06a570796a64705b727eb48e8ad7ac0fd372eac5432cc6363ecb15a7"
+      },
+      "analyze_results.py": {
+        "before_sha256": "08c62a84393acdd6458a063daf1de8c674e812c273f874e99d8529c41a663423",
+        "after_sha256": "0d67c3498a2d18516093030e3b06af75ccdce345d39f4682751e66d04782fb10"
+      }
+    },
+    "source_manifest": "notes/paper_studies_source.json",
+    "validation": "notes/paper_studies_validation.json",
+    "scientific_core_unchanged": true,
+    "migration": "Archived ablation and curriculum modules ported with import-only changes. Shared runner extended for frozen six-arm ablation and 56-point grid."
   }
 }

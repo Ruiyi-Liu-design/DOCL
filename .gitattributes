@@ -4,4 +4,6 @@
 model/** -text whitespace=cr-at-eol
 vendor/** -text -whitespace
 data/*.mat binary
+# Preserve the byte-bound paper-study configuration on every checkout.
+docl_paper_studies.json -text whitespace=cr-at-eol
 *.sh text eol=lf

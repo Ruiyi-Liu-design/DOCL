@@ -60,7 +60,8 @@ def summarize(config, rows, times):
     seeds, banks = config["training_seeds"], config["scoring_seed_offsets"]
     if len(by_bank) != len(rows):
         raise ValueError('Duplicate dataset/seed/method/bank records')
-    references = [m for m in ('DDAE-C', 'DDAE') if m in config['methods']]
+    references = ([m for m in config['methods'] if m != 'DOCL'] if config.get('paper_study')
+                  else [m for m in ('DDAE-C', 'DDAE') if m in config['methods']])
     for dataset in config["datasets"]:
         for method in config["methods"]:
             for seed in seeds:

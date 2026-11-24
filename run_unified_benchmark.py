@@ -51,7 +51,10 @@ def fit_and_score(method, adapter, train_x, test_x, split, device, config, banks
     training_args = (train_x, test_x, seed, batch_size, device)
     timing = {}
     with elapsed_seconds(device, timing, "train_seconds"):
-        if method == "DDAE":
+        if config.get('paper_study'):
+            from model.paper_studies import train as train_study
+            model, scheduler = train_study(*training_args, recipe=config['method_recipes'][method])
+        elif method == "DDAE":
             model, scheduler = train_ddae(*training_args)
         elif method == "DOCL":
             model, scheduler = train(*training_args, **config["docl"])
@@ -69,9 +72,9 @@ def fit_and_score(method, adapter, train_x, test_x, split, device, config, banks
     for bank, noise_seed in banks.items():
         with elapsed_seconds(device, timing, f"score_{bank}_seconds"):
             scores[bank] = scorer(model, scheduler, test_x, noise_seed, device)
-    if method in (*PAIRED_METHODS, "AE", "DDAE-C"):
+    if config.get('paper_study') or method in (*PAIRED_METHODS, "AE", "DDAE-C"):
         checkpoint = {"model": model.state_dict()}
-        if method in PAIRED_METHODS:
+        if config.get('paper_study') or method in PAIRED_METHODS:
             checkpoint.update(training=model.training_record, optimizer=model.optimizer_record,
                               scoring_rng=model.scoring_rng)
     else:
@@ -136,7 +139,10 @@ def run_method(path, split_path, method, adapter, train_x, test_x, split, device
 
 def main():
     parser = argparse.ArgumentParser(description="Run the fixed DOCL main-table benchmark")
-    parser.add_argument("--name", default="main_table")
+    parser.add_argument("--name", help="Output experiment name; defaults to the selected study")
+    parser.add_argument("--study", choices=('main', 'ablation', 'sensitivity', 'paper'), default='main',
+                        help="paper runs all six ablation arms and the 56-point grid, sharing DOCL once")
+    parser.add_argument("--arm", action="append", help="Select a paper-study arm; repeat for several arms")
     parser.add_argument("--dataset", action="append", help="Dataset ID. Repeat to select multiple IDs.")
     parser.add_argument("--seed", action="append", type=int, choices=(42, 43, 44))
     selection = parser.add_mutually_exclusive_group()
@@ -154,6 +160,15 @@ def main():
     action.add_argument("--verify", action="store_true", help="Check input hashes, scaling and split indices")
     parser.add_argument("--resume", action="store_true", help="Verify saved artifacts and finish a matching experiment")
     args = parser.parse_args()
+    args.name = args.name or {'main':'main_table', 'paper':'paper_studies'}.get(args.study, 'paper_' + args.study)
+    paper_protocol = None
+    if args.study != 'main':
+        from model.paper_studies import load_protocol, recipes, study_methods
+        if args.method or args.extra_method or args.all_methods:
+            parser.error("Use --arm to select methods within a paper study")
+        paper_protocol = load_protocol()
+    elif args.arm:
+        parser.error("--arm requires --study ablation, sensitivity or paper")
 
     fixed = read_json(ROOT / "docl_fixed_params.json")
     if (fixed["epochs"], fixed["docl"]["warmup_epochs"]) != (100, 20):
@@ -166,6 +181,8 @@ def main():
         parser.error("--name must be a single directory name using letters, numbers, hyphens or underscores")
     data_dir = ROOT / "data"
     entries = catalog(data_dir)
+    if paper_protocol and set(paper_protocol['datasets']) != set(entries):
+        parser.error("The dataset catalog differs from the frozen paper cohort")
     if args.list:
         print(*entries, sep="\n")
         return
@@ -182,12 +199,19 @@ def main():
             print(f"Verified {dataset} ({len(seeds)} splits)", flush=True)
         return
 
-    if args.all_methods:
+    if paper_protocol:
+        methods = list(dict.fromkeys(args.arm or study_methods(paper_protocol, args.study)))
+        unknown = set(methods) - set(study_methods(paper_protocol, args.study))
+        if unknown:
+            parser.error(f"Unknown arms for {args.study}: {', '.join(sorted(unknown))}")
+    elif args.all_methods:
         methods = list(TABLE_METHODS)
     else:
         methods = list(dict.fromkeys(args.method or [*PAIRED_METHODS, *(args.extra_method or [])]))
     print(f"{args.name}: {len(datasets)} datasets x {len(seeds)} seeds x {len(methods)} methods")
     print("Methods:", ", ".join(methods))
+    if paper_protocol:
+        print("Paper settings: 100 epochs (20 warmup), seeds 42/43/44, R49 A/B; grid anchor = DOCL")
     if not args.run:
         print("Plan only. Pass --run to train and score.")
         return
@@ -203,7 +227,7 @@ def main():
         runtime["pyod"] = runtime_info(pyod_python)
     adapters = {
         method: import_module(f"baselines.{ADAPTERS[method]}")
-        for method in methods if method in ADAPTERS
+        for method in methods if method in ADAPTERS and not paper_protocol
     }
     config = {
         "experiment": args.name,
@@ -224,11 +248,15 @@ def main():
             path.relative_to(ROOT).as_posix(): sha256(path)
             for path in sorted([
                 ROOT / "run_unified_benchmark.py",
+                *([ROOT / 'docl_paper_studies.json'] if paper_protocol else []),
                 *(path for folder in ("model", "baselines", "utils", "vendor")
                   for path in (ROOT / folder).rglob("*") if path.suffix in {".py", ".json", ".txt"}),
             ])
         },
     }
+    if paper_protocol:
+        config.update(paper_study=args.study, paper_protocol=paper_protocol,
+                      method_recipes={m: recipes(paper_protocol)[m] for m in methods})
     output = ROOT / "results" / args.name
     output.mkdir(parents=True, exist_ok=args.resume)
     with experiment_lock(output):

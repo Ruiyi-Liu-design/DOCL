@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "recipe": "DOCL_K04",
+  "datasets": [
+    "old__mnist",
+    "old__pendigits",
+    "old__landsat",
+    "old__optdigits",
+    "old__speech",
+    "old__waveform",
+    "old__magic.gamma",
+    "yuan_nominal__nursery_variant1",
+    "old__fault",
+    "old__letter",
+    "old__vowels",
+    "yuan_mixed__seismic",
+    "yuan_mixed__nhanes_age_364",
+    "yuan_mixed__aids_censoring_521",
+    "yuan_nominal__chess_nowin_227_variant1",
+    "yuan_mixed__german_1_14_variant1",
+    "yuan_nominal__tic_tac_toe_negative_69_variant1",
+    "old__vertebral",
+    "old__glass",
+    "yuan_mixed__arrhythmia_variant1",
+    "yuan_nominal__breast_cancer_variant1",
+    "yuan_mixed__horse_1_12_variant1",
+    "yuan_nominal__monks_0_25_variant1",
+    "yuan_numerical__iris_irisvirginica_11_variant1"
+  ],
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 100,
+  "warmup_epochs": 20,
+  "scoring": "R49",
+  "scoring_seed_offsets": {
+    "A": 2000000,
+    "B": 12000000
+  },
+  "shared": {
+    "learning_rate": 0.002,
+    "beta_min": 0.0001,
+    "beta_max": 0.02,
+    "hidden_widths": [
+      1024,
+      512
+    ]
+  },
+  "anchor": {
+    "lambda": 0.1,
+    "c": 0.25,
+    "method": "DOCL"
+  },
+  "ablation_arms": [
+    "DDAE",
+    "DOCL",
+    "zero_margin",
+    "fixed_margin",
+    "independent_noise",
+    "gapcurriculum"
+  ],
+  "lambda_values": [
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    1.0,
+    3.0
+  ],
+  "c_values": [
+    0.0625,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "fixed_margin_value": 0.03582575544714928,
+  "auxiliary_seed_offset": 1000000,
+  "independent_strong_noise_seed_offset": 4000000,
+  "curriculum_seed_offset": 3000000,
+  "curriculum": {
+    "pair_count": 1176,
+    "bands": 3,
+    "pairs_per_band": 392,
+    "first_epoch": 21,
+    "last_epoch": 100,
+    "band_probabilities_epoch21": [
+      0.16666666666666666,
+      0.3333333333333333,
+      0.5
+    ],
+    "band_probabilities_epoch100": [
+      0.5,
+      0.3333333333333333,
+      0.16666666666666666
+    ]
+  },
+  "source_protocol_sha256": "0c78b3673f077f731996e7cbb33797ac51dbe9f6176ef9993c01de8700ca7674"
+}

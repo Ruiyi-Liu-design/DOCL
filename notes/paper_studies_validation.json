@@ -1,0 +1,245 @@
+{
+  "status": "PASS",
+  "scope": "Synthetic reference and source-migration checks",
+  "protocol_sha256": "208dcdaf7e05b8fc36dc3724a19674fdc6f64fe033bb496283178bf5b8de09b0",
+  "source_sha256": {
+    "docl_paper_studies.json": "208dcdaf7e05b8fc36dc3724a19674fdc6f64fe033bb496283178bf5b8de09b0",
+    "model/ablation_adapter.py": "4be09a37f4bfc1e8f764dc4de87625643635c22c951fb4bbf72f0bc36f946d94",
+    "model/pair_sampling.py": "0a4cb82d26262ac3c2a48e5b25f53ca87f61030a5e65b60739f67f423c49f212",
+    "model/paper_studies.py": "72bd7450cf974a096048f6fdfac479b588a4bd19fbaeead94f7e0c9e11bc9759",
+    "model/core.py": "349cfcac743ae6bec513b67f05d5046a9880c8bf5b660ec09f78010069c850d4",
+    "model/docl.py": "20daccc4c05b5be60cd11b6044b81bfc05ef13c90b1536b307c9681568e9154f",
+    "model/training.py": "e86fc464dd88714cc58a0448d4781e4aedb9bdf48531534eff408ff8e0996338",
+    "model/scoring.py": "b9db2252a75b1ca1ede4c7c525f36419f603c5f9f9339f9dacba7a48f563b87a",
+    "vendor/AnoDDAE/src/model.py": "1004991bf4e6ee5b65215773a095ed79764b1b1526da406c0978bdb5c9d12cc7",
+    "run_unified_benchmark.py": "274d7bdb06a570796a64705b727eb48e8ad7ac0fd372eac5432cc6363ecb15a7",
+    "analyze_results.py": "0d67c3498a2d18516093030e3b06af75ccdce345d39f4682751e66d04782fb10",
+    "utils/data.py": "51f2dacdb550710b61eebb709a382dff7e1c59d0ee173082347adad0f91f1226",
+    "utils/records.py": "4921b5841c1bced3ca47192be673118f5837f62b49382b6922a7a7f371c1022d",
+    "utils/runtime.py": "98345b7f807c75e9e6a9f9b38e6144871e14e8c37d1fe0c0a878110ade93e50d",
+    "scripts/verify_paper_studies.py": "ab288dec64c91903e37b466323e2bb5a2f00ca85d4ede45e012b31201d4e2d09",
+    "tests/test_paper_studies.py": "543cd5a8ce2bfdaeb4ea73b21b7ff0d6ca153a81463b82d9c0215bcde8a32fb2"
+  },
+  "environment": {
+    "cpu": {
+      "python": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "1.26.4",
+      "scipy": "1.15.3",
+      "scikit_learn": "1.7.2",
+      "threadpoolctl": "3.7.0",
+      "pytorch": "2.5.1+cu124",
+      "pytorch_cuda": "12.4",
+      "device": "cpu",
+      "gpu": null
+    },
+    "cuda": {
+      "python": "3.12.10",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "1.26.4",
+      "scipy": "1.15.3",
+      "scikit_learn": "1.7.2",
+      "threadpoolctl": "3.7.0",
+      "pytorch": "2.5.1+cu124",
+      "pytorch_cuda": "12.4",
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+    }
+  },
+  "checks": [
+    {
+      "device": "cpu",
+      "arm": "DDAE",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    },
+    {
+      "device": "cpu",
+      "arm": "DOCL",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    },
+    {
+      "device": "cpu",
+      "arm": "zero_margin",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    },
+    {
+      "device": "cpu",
+      "arm": "fixed_margin",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    },
+    {
+      "device": "cpu",
+      "arm": "independent_noise",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    },
+    {
+      "device": "cpu",
+      "arm": "gapcurriculum",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    },
+    {
+      "device": "cpu",
+      "arm": "l0.001_c0.0625",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    },
+    {
+      "device": "cpu",
+      "arm": "l3_c1",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    },
+    {
+      "device": "cuda",
+      "arm": "DDAE",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    },
+    {
+      "device": "cuda",
+      "arm": "DOCL",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    },
+    {
+      "device": "cuda",
+      "arm": "zero_margin",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    },
+    {
+      "device": "cuda",
+      "arm": "fixed_margin",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    },
+    {
+      "device": "cuda",
+      "arm": "independent_noise",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    },
+    {
+      "device": "cuda",
+      "arm": "gapcurriculum",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    },
+    {
+      "device": "cuda",
+      "arm": "l0.001_c0.0625",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    },
+    {
+      "device": "cuda",
+      "arm": "l3_c1",
+      "epochs": 100,
+      "hidden_widths": [
+        1024,
+        512
+      ],
+      "model_optimizer_trace_exact": true,
+      "serialized_AB_scores_exact": true
+    }
+  ],
+  "parent_repository_commit": "8ca858ef588479b422728c6f2909cb069dfa8e00",
+  "migration_check": "Both scientific adapters differ from their archived source only in package imports.",
+  "unit_tests_passed": 12,
+  "launch_plans_verified": 6,
+  "invalid_selections_rejected": 3,
+  "input_datasets_verified": 24,
+  "split_records_verified": 72,
+  "benchmark_models_retrained": 0,
+  "model_weights_uploaded": 0,
+  "published_results_recheck": {
+    "status": "PASS",
+    "raw_score_files": 5724,
+    "metric_rows": 11736,
+    "heatmap_cells": 1344,
+    "main_table_cells": 432,
+    "roc_curves": 216,
+    "source": "scripts/verify_paper_results.py"
+  }
+}

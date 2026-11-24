@@ -1,0 +1,38 @@
+{
+  "source_protocol_archive": "results/paper/provenance/ablation_sensitivity.zip::protocol.json",
+  "source_protocol_sha256": "0c78b3673f077f731996e7cbb33797ac51dbe9f6176ef9993c01de8700ca7674",
+  "source_training_entry_sha256": "dee187d24c20d9b7126647b9835f86bc0d3bd1b792f1cea66293c0774689d345",
+  "original_proof_sha256": "a8f3aab65719e913a91036244e2af1a812727dd3ccf112e49ee918fb80394edc",
+  "derivations": [
+    {
+      "original_filename": "ablation_adapter.py",
+      "original_sha256": "0ab1ae23102ab3777fc05060ab243574250e754bbadf49b9d55b8ff55810a6ee",
+      "current_file": "model/ablation_adapter.py",
+      "changes": "Import paths only; formulas, RNG, training loop and reference branch unchanged."
+    },
+    {
+      "original_filename": "sampling3.py",
+      "original_sha256": "894ae180b399f81d43a0c415e096d1998b7b8eee8daaf1d9caac1fcc01701544",
+      "current_file": "model/pair_sampling.py",
+      "changes": "Import paths only; formulas, RNG, training loop and reference branch unchanged."
+    }
+  ],
+  "current_files": {
+    "docl_paper_studies.json": "208dcdaf7e05b8fc36dc3724a19674fdc6f64fe033bb496283178bf5b8de09b0",
+    "model/ablation_adapter.py": "4be09a37f4bfc1e8f764dc4de87625643635c22c951fb4bbf72f0bc36f946d94",
+    "model/pair_sampling.py": "0a4cb82d26262ac3c2a48e5b25f53ca87f61030a5e65b60739f67f423c49f212",
+    "model/paper_studies.py": "72bd7450cf974a096048f6fdfac479b588a4bd19fbaeead94f7e0c9e11bc9759",
+    "model/core.py": "349cfcac743ae6bec513b67f05d5046a9880c8bf5b660ec09f78010069c850d4",
+    "model/docl.py": "20daccc4c05b5be60cd11b6044b81bfc05ef13c90b1536b307c9681568e9154f",
+    "model/training.py": "e86fc464dd88714cc58a0448d4781e4aedb9bdf48531534eff408ff8e0996338",
+    "model/scoring.py": "b9db2252a75b1ca1ede4c7c525f36419f603c5f9f9339f9dacba7a48f563b87a",
+    "vendor/AnoDDAE/src/model.py": "1004991bf4e6ee5b65215773a095ed79764b1b1526da406c0978bdb5c9d12cc7",
+    "run_unified_benchmark.py": "274d7bdb06a570796a64705b727eb48e8ad7ac0fd372eac5432cc6363ecb15a7",
+    "analyze_results.py": "0d67c3498a2d18516093030e3b06af75ccdce345d39f4682751e66d04782fb10",
+    "utils/data.py": "51f2dacdb550710b61eebb709a382dff7e1c59d0ee173082347adad0f91f1226",
+    "utils/records.py": "4921b5841c1bced3ca47192be673118f5837f62b49382b6922a7a7f371c1022d",
+    "utils/runtime.py": "98345b7f807c75e9e6a9f9b38e6144871e14e8c37d1fe0c0a878110ade93e50d",
+    "scripts/verify_paper_studies.py": "ab288dec64c91903e37b466323e2bb5a2f00ca85d4ede45e012b31201d4e2d09",
+    "tests/test_paper_studies.py": "543cd5a8ce2bfdaeb4ea73b21b7ff0d6ca153a81463b82d9c0215bcde8a32fb2"
+  }
+}
