@@ -1,0 +1,26 @@
+{
+  "recipe": "DOCL_K04",
+  "scientific_source_commit": "66713217dc66459731b8d5cad075dae89a4faca9",
+  "release_tag": "docl-main-models",
+  "release_url": "https://github.com/Ruiyi-Liu-design/DOCL/releases/tag/docl-main-models",
+  "download_url": "https://github.com/Ruiyi-Liu-design/DOCL/releases/download/docl-main-models/DOCL_main_models.zip",
+  "checksum_url": "https://github.com/Ruiyi-Liu-design/DOCL/releases/download/docl-main-models/DOCL_main_models.zip.sha256",
+  "dataset_manifest": "results/paper/datasets/current24.csv",
+  "datasets": 24,
+  "training_seeds": [42, 43, 44],
+  "models": 72,
+  "epochs": 100,
+  "warmup_epochs": 20,
+  "state_dict_only": true,
+  "model_bytes": 174515808,
+  "archive_bytes": 161916579,
+  "archive_sha256": "9c6f256f3a879e5d85963945fd5a01b6ea3e7fc26e55b7bbc95ef11fae6c5edf",
+  "verification": {
+    "published_source_receipts": 72,
+    "original_checkpoint_sha256": 72,
+    "final_parameter_digests": 72,
+    "strict_cpu_loading": 72,
+    "finite_cpu_forward": 72,
+    "zip_member_hashes": true
+  }
+}

@@ -103,7 +103,7 @@ python paper/tools/build_paper.py
 ```
 
 需在 PATH 中安装 Tectonic。图件由当前 SVG 源文件生成编译用 PDF。
-GitHub 保存当前源码、固定数据、来源记录和与论文逐项对应的结果包；论文 PDF、模型和运行日志在本地生成。
+GitHub 保存当前源码、固定数据、来源记录和与论文逐项对应的结果包；主表 DOCL 最终模型通过 Releases 提供，论文 PDF 和运行日志在本地生成。
 后续在同一份 `paper/main.tex` 上修改和编译，不增加编号版本目录。
 
 ## 论文结果
@@ -116,6 +116,22 @@ GitHub 保存当前源码、固定数据、来源记录和与论文逐项对应�
 # 从已发布原始评分复算，并逐项核对当前论文表格
 python scripts/verify_paper_results.py
 ```
+
+## 预训练模型
+
+[下载主表 DOCL 模型包（154.4 MiB）](https://github.com/Ruiyi-Liu-design/DOCL/releases/download/docl-main-models/DOCL_main_models.zip)，
+或查看 [Release 页面与校验文件](https://github.com/Ruiyi-Liu-design/DOCL/releases/tag/docl-main-models)。
+模型包包含当前主表 24 集 × 42/43/44 三种子的 72 份最终 100 轮权重，使用上面的 DOCL_K04 固定配置。
+A/B 评分共用各训练种子的同一份模型。包内提供配置、数据集与模型映射、SHA-256、加载示例和核验脚本。
+解压并安装仓库依赖后，可在任意目录执行：
+
+```sh
+python /path/to/DOCL_main_models/verify_models.py --repo /path/to/DOCL
+```
+
+此命令核对文件和来源哈希，并逐个检查模型严格加载、最终参数及 CPU 前向输出，不启动训练。
+模型包信息见 [notes/pretrained_models.json](notes/pretrained_models.json)。
+原始权重约 166.4 MiB；二进制文件存放在 Release 附件中，不加入 Git 提交历史。
 
 ## 验证
 
