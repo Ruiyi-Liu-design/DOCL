@@ -4,7 +4,7 @@
 
 ## 已确认并保存
 
-- 主稿：`paper/main.tex`；当前 PDF：`paper/main.pdf`（本地构建产物，按项目约定不纳入 Git）。
+- 主稿：`paper/main.tex`；当前 PDF：`paper/main.pdf`。2026-11-25 用户要求编译并同步 GitHub，因此当前正式 PDF 随主稿保存在仓库中；其余构建产物继续忽略。
 - 题目保持为 Diffusion-Ordered Contrastive Learning for Tabular Anomaly Detection。
 - 摘要已确认；五个关键词为 Tabular anomaly detection、One-class learning、Diffusion models、Contrastive learning、Ranking loss。
 - 引言已逐段确认并保存，共五段正文及三条贡献，完整中文译文保留在源文件注释中。
