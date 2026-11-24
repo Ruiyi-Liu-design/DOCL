@@ -1,0 +1,52 @@
+{
+  "manuscript": "paper/main.tex",
+  "items": [
+    {
+      "paper_location": "Table I",
+      "latex_label": "tab:datasets",
+      "source": "datasets/current24.csv"
+    },
+    {
+      "paper_location": "Table II",
+      "latex_label": "tab:main-roc",
+      "source": "main/per_dataset.csv"
+    },
+    {
+      "paper_location": "Table III",
+      "latex_label": "tab:main-pr",
+      "source": "main/per_dataset.csv"
+    },
+    {
+      "paper_location": "Table IV",
+      "latex_label": "tab:mixed",
+      "source": "mixed/summary.csv"
+    },
+    {
+      "paper_location": "Table V",
+      "latex_label": "tab:ablation",
+      "source": "ablation/summary.csv"
+    },
+    {
+      "paper_location": "Figure 1",
+      "latex_label": "fig:framework",
+      "source": "../../paper/figures/framework.svg"
+    },
+    {
+      "paper_location": "Figure 2",
+      "latex_label": "fig:roc-curves",
+      "source": "figures/roc_vertices.zip"
+    },
+    {
+      "paper_location": "Figure 3",
+      "latex_label": "fig:cd",
+      "source": "figures/critical_difference.json"
+    },
+    {
+      "paper_location": "Figure 4",
+      "latex_label": "fig:parameters",
+      "source": "figures/parameter_heatmap.csv"
+    }
+  ],
+  "full_pool_source": "main/summary.csv:scope=full52",
+  "units": "percent; differences and SD in percentage points"
+}

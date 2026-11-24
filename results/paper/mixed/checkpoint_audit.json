@@ -1,0 +1,1442 @@
+[
+  {
+    "dataset": "old__fault",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "72f4f32a00c73bb1bdb96fbb7ee1a62afebfa5a28b464e463be09f48fe268d7a",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__fault",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "058aeecfbd7ace4926951dbfff64b2909dafe6eb690aa6c1a5d760e11b60986a",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__fault",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "651c6bcd7f9cbfa393a47de924755fd97e0f150ca93954ebabafe9069696315e",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__fault",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "8fc02761b950f9d5fa0026282913ad5906d8417da9b2378b024435d3fc76c54b",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__fault",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "c22c72e7abb1a185f3a6a079a9644e98267f4a440889ed3ccff350d648025179",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__fault",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "5c2bd7b195c7cb70451cfe10085195fb3982c37c7540735020c45d5a12224b9b",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__glass",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "a5f560fd6cfb2fe734e96b26d3bad3bdb4056612f1d9e0bf13860f91480424d9",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__glass",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "f5cc44d70a98a2599624ad4a7c4b3d3d88c7af12743501fe2bb0d9b6e51d08f1",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__glass",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "3e6ae70d4b911dbdd390aef5474f95fe4b8dcfdc55e50a6c715bb176fbbbc106",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__glass",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "668b59d1283cac537db62fc7ba4a727d7e3eebfad9f0496a90d374f9b22b1d19",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__glass",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "3bf487b187dea34d4771814cb00d15bf022737b8742bb63358bc34905f53528f",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__glass",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "b3e648c1cc5af9c747617b30216f22a2c27708515139fcd8e34a87da2574d24e",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__landsat",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "0ddafe4ce7d4448652b67eabfa68eec44a2024730491ef2479fc9e8c078ef313",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__landsat",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "f53ce6dcd044d351a566fcb63b297ab330de69762632b8a413b8dbc8ad0f753f",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__landsat",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "c6120ebe5898c197a526b3c5c98b2faf32f5eeb24e5d72a60b33a9fa8936045c",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__landsat",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "045ed1aed6a19ac45af08444e16aefb2555ac32b4fd4eb16213ec9159a4f3c53",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__landsat",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "31f8fa26de907a3ad08954e218332ca7e2cbf57316daf5fbd15801f50ef3b112",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__landsat",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "1922377775bd6b5caf2e20e50410e28f654816fc2c35ff8ffc4fe7a053c16d18",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__letter",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "6e37a183c07d2c6fc13da68ac2c55cbc7132c01ab1b4a34ea1c8a00747c764c6",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__letter",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "829050440fe555e1002c10ff556bad4eb81210ec2f17cfb45f778d45bc232cd3",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__letter",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "86d930d4651576300dcd93952a774ee51ed77e4fd10142f0edc9a3fc81678790",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__letter",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "9e506126607fec5a08daee68657ab7407fb4b8d4f26501304b3bb76a30f9e0d4",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__letter",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "2426ab9fe2d3094cd046decdc7749632877a069fe4b1b696d58f7b6c22208286",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__letter",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "6f2f78af437a57c3e8ec26b760966fc04ba6287f1ec969cb2c19f97051af2d18",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__magic.gamma",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1000,
+    "model_sha256": "621d8b4c3d7a872abe9678f3d551f77be272a5423614250d9f2c547396b65c4a",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__magic.gamma",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1000,
+    "model_sha256": "ef0b071ff6b507fc66848af4b02a34af8a9193b20d5885672437cf87534f723d",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__magic.gamma",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1000,
+    "model_sha256": "b76ff59580cd87452b8621da67061df8e4083ac3cd9c1e92959e48eaeefab36d",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__magic.gamma",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1000,
+    "model_sha256": "a7d3dba47772dd5d05c3ce1736fb91467daa9a3754fcf20b13ca8468113e01b4",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__magic.gamma",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1000,
+    "model_sha256": "ca453423cd2eba4e78340a507888712e1cd3b3009d595788b426a102d2571180",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__magic.gamma",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1000,
+    "model_sha256": "520a80f260ea68dce35bc77f38e03d53a3cbd7223b992db7a1112f8b7520f235",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__mnist",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "b6807acead2b56b058d7e4ea68f84f4ca313f5a585c9836255e20f5c1cc47135",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__mnist",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "201578e3d6dc1ded69a10ffa9ab9cda4c366e80629baf154af84f6e5878b8d3e",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__mnist",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "d6328657954168598ff2fb031c1a7b219c24506471c623f0504c851ce2eb5b3a",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__mnist",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "b68ad6832968eb107efd21b1565104ab0e9ae5660de07e5faf23147e78152816",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__mnist",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "b73da3b5a8636505bc3c795e51f7924a2e0c7da02381d05c8771fea0c28b9a55",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__mnist",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "4bf30f983ab6ea539ab5dfb3f23279cc0a8e0911843a6c919331755a7c4d1f66",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__optdigits",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "db5b2fd63b874cf1d815f61de9ef6d6263e417b0ca182be3a28fd2bbf13e8b7a",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__optdigits",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "19975700181f7d92df3161bdb402484f66cffa04873c56882edf3a44e3d62d9f",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__optdigits",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "4f7c8e57a86c17854ea62e1870a2b59755dc160665eb0dd9959860845cf64148",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__optdigits",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "252f23b9ca8a25f1641ec85b2457d6381a7b0357e9a8a1dcae3ed1d177e72998",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__optdigits",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "e17b2e6842a98295f45baa814ed81014c1c4ff7fe1c3501b95479e0dc757c72f",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__optdigits",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "17076f364ba4c9e09546cd5f796c466c2c33ac14c88db8741e179b4c239d7c19",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__pendigits",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "38382975ded5fa8a1df6f3a39dd4d9ee6d1dd6f4b3236512f2490a8b87393a7c",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__pendigits",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "0f87d62fd20767674232eafa3c89a93150233e866e38f579fa383a5b0cdc0b6c",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__pendigits",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "d935f71399a94f46850a67b7300e58761c2ac9ea5bfdf19281fe5e5a10e4edb0",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__pendigits",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "74716a2a73ca50b5916e11dbce355249b2bcf83c0bf3bf9e2d42f5eab1e623b7",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__pendigits",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "3a47b785c71fe59d56987f9f207c5bea3e7e9993f1175ef082dec929711af2ff",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__pendigits",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "63b216c2fa6c7cff2dce26c9a13a56dea3d98b371906a11f8199209dfc3471ca",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__speech",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "b667290d308c9bddb146d8c2753588a6426817e10c3a5c22cf79c2bd9033d58a",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__speech",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "82fc1fe8881579ae8e1c3e74863c7a0c1a71cbe1530d891e4fcc13b629ad93fb",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__speech",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "ad096174247bf4b7c70b3f5ff727ff43bb2b6b2bac7770343c5dc6ea1d15b709",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__speech",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "1eebccd9d3957e11689913737f259dd7ed863eb8bdfa1cfee8aa438c8f6dd642",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__speech",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "c20b6fcc36a09d01feec3faf0b065cc2369b50a679a972ed2eedddb9f3a3a1d4",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__speech",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "e6396be72fb214325d5646000309c6e83b6ec2d04968d2210b75a8ef214ee36f",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__vertebral",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "2afc560d5aeede9731d29822323605e327950f4af81c3611d85b4ee5a79a116c",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__vertebral",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "3cdd597266fc69f20ac455bd6986311820d7d8ba70d41a1048f78a5881bd01a9",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__vertebral",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "903e8a851e98f58197d2e0da819bac0b443b7358e06b004f1c88702d5608a5cf",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__vertebral",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "d7ae4f99fac0572a85361db644c45c7ae03e5a3caa94228e54b08c522fa8a9c6",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__vertebral",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "b7e6a5eb29cb08c3d61d87d173aa3ea8f55de492e38064284c8a6dfd35e98b83",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__vertebral",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "e2b65b60d1ad1211e9db161db48d49dca1c2020e7470953ba7ff03ecf98459ff",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__vowels",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1200,
+    "model_sha256": "daedda38079337411997c31441b85ecb642082afdbfbb44ed4c3e4e82b30f4be",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__vowels",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1200,
+    "model_sha256": "dc5bb269029887933190c8b48972d2c2ffc79f577e1422e1072cc5727d890e9d",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__vowels",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1200,
+    "model_sha256": "6764bcf8a2fab9c0019423062af8f2e52bd53e3da63596a6c2e41b21dde9e0d4",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__vowels",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1200,
+    "model_sha256": "67ac1e3fb3fc56681444df2f4946850eb591530d99d54f079d487b47366b5e86",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__vowels",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1200,
+    "model_sha256": "d6417efe25eb1b1bf5d174936c4146eab6bea42c79109e84ef244fa2808afb2e",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__vowels",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1200,
+    "model_sha256": "925f1e4743f41603683926c267e2879643c9ef7745b2fa5a0c525be0632aa20d",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__waveform",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "8cc80fb61928ab7b435ee2c234f862d68a2167899e438dde298ac699f0965c01",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__waveform",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "4ad57698a3cd92b65c6ba03d81d00a13416e1bba448be5cc6d25318eafb644f9",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__waveform",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "cb4718d61f2ce440ff2374caf0c77dd27f90dc63675deef16137a8170c54bf9b",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__waveform",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "1fb5c7d35e99c5929719174c99e7c3de2f76a11615c65fbfb0e60ab31bc97a65",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__waveform",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "7e284008953727ce92f5caf17807c5d1d4f28795960dedbf0912e27a4f1900e4",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "old__waveform",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "903359ac38ae2c5d85811b9de7364f0c614d9bc8cc35555ce014923359ed2773",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__aids_censoring_521",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "784a01fb4a24674cd7a8991964f2d5cadcfa82b5634cc318e8e2c20c1dc25243",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__aids_censoring_521",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "77a9db150c31ed9e0b23ee1c82313952bf637bbea71af0cc79408098ae481cbd",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__aids_censoring_521",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "fd4f65396778babcf4ebbe9d7c9b425d46bef03b6fcfcdcdc767126c4c1ce143",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__aids_censoring_521",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "421c84a244db9d6f957f86cabeee9f06c0a552d7be70b066e0802e59e9c21ba6",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__aids_censoring_521",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "a1f6ba0e22707e711dc8a4088abae7e1e06a38e9303252de5340d9756ab16ccf",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__aids_censoring_521",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "bd0ba9110ddf1358bc9c2b4a151c91396a1c551a084f4fb368a2861e54d5bd38",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__arrhythmia_variant1",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "0062b2c2589350029e72107c95c2aad45244cb85dd5cc9ff3dabe66c677f2449",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__arrhythmia_variant1",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "2be12d738c05706d70f977db44b98af1a1e69378a8b1bea85341a95615a7d745",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__arrhythmia_variant1",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "5e10fbc13b05ce55efa4c527d1fb32b4035135a04e6af4d62e0e3eb63dc50d2e",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__arrhythmia_variant1",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "619d0392af5618ff81b41fb1d903c6edfaff0602641b5b399c39309383d8a842",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__arrhythmia_variant1",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "00409a6cd8de32f666c06365dad7978f7dfd338fafdbeb702929f0aa19a13478",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__arrhythmia_variant1",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "4a815ef434405b987785f713a8c2b4133be22694b57690b3662e2a0ca12a8586",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__german_1_14_variant1",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1200,
+    "model_sha256": "2876be6ecc0e6a9cc45be839561426ca83c487381594a60d67de2c43fb49dc1f",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__german_1_14_variant1",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1200,
+    "model_sha256": "3892827fc4256d7b5527232cdecf11bddf657041f3842eeaadd5f722ec36f91f",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__german_1_14_variant1",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1200,
+    "model_sha256": "333fde6b25c978429d4ac7ab0762ef569489b53e1781a67e76625117f005be4d",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__german_1_14_variant1",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1200,
+    "model_sha256": "8ce69cedd2044dcaeea8fdef77cf17cd78cb27125af7b42effbfde5717d8e13d",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__german_1_14_variant1",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1200,
+    "model_sha256": "daead7ef2fb08889ff3c3448d131bc59cb322f037924561177d1e2064b852832",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__german_1_14_variant1",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1200,
+    "model_sha256": "df204552bc6fdbbbeb2108ca71dc5f2134c0cac6c9a8a90588f317e81675b9ff",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__horse_1_12_variant1",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "bcfda836662619344245303c2c314926a172f20d611acee12e9fef6baf47ff7c",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__horse_1_12_variant1",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "62fc39bfabbdb3e2c1435ea7a4a371e738aebf66b794ef4fb87064cab17ab596",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__horse_1_12_variant1",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "d0a5231b7ab9558d5ef2e06198e57a3a5bcbb11ac13383ac5d56a59d43144307",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__horse_1_12_variant1",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "1b2824211bac4e2e09e77b03d888dd27faeee4007737a929fa2ccc9eddf5b423",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__horse_1_12_variant1",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "10c320e511b9d0948b417805afda0b80ce279147cd3d6c9cde235d98f76e9589",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__horse_1_12_variant1",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "773f2e34dc6b4752012f166059ae28186dbeff86770b419c109865fba9fa8b33",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__nhanes_age_364",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "e079c26f848ee5cb377be4a70ebada02f8a8e55118439a6879290c47ca14d32b",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__nhanes_age_364",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "5c960986748fca82e17d719e012161fb0682193688c1331291ae531a7b85a9d9",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__nhanes_age_364",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "4367a4c8dd6ec6761c8de756dab1ad7c7ea0c85e9458a718b56a6f19e5bff9aa",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__nhanes_age_364",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "2c6c54db2d4f72a6f5aee5b176d362056c4b4512c9d591edbf7786ee279fa022",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__nhanes_age_364",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "ac1cd51a9df4790b16f69efe2263759e13b5770b66f83263ed20033a4098b95a",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__nhanes_age_364",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "c937377050e9ee22ebe0a8f383624b72767dcccb8f54b5f0eaaf05d55de2e61d",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__seismic",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "493ffa5a5396be49264291f9febf612d024c2285b333ffa715ed1d55428b8f52",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__seismic",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "e132b981a1ebc9a7ff276865ab1daea776767b4cd1d862c71ce95b6bb933be89",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__seismic",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "87502cb8fcfdd4f0909c5f9a8ba99949d87495a1b2bf056a176d8ca79e94cfc2",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__seismic",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "5267dad587fe3d25ed612bef7c57898eb58d44422b7744b121034bc9619e6e6b",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__seismic",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "193c7a6c429600baf2c29a4af1a78d5934402ea0847960616884c0cb09cc62e2",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_mixed__seismic",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "cc5615a47db3091ecf024baf8449486ef6e72436570674eed9a4558783012a44",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__breast_cancer_variant1",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "c069b711040f3e05fff3f85a565b6b7c49259d3752fbb737d419a95c9194d923",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__breast_cancer_variant1",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "4964060ac15cb89cbf148e9a7ca6d71171f491346fa80ae1563459eca1bd96fe",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__breast_cancer_variant1",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "540acaca2b9b5af1369087b14ac23a5064491bc6699185dc70790d73af2f7f3c",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__breast_cancer_variant1",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "f359f088793688a32eec8e7a6a33078e11455b9e13e87bb90694e67fefdb2c35",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__breast_cancer_variant1",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "16335aedc66be0495456c1f4ae209b16d8572f48d393b058a16c296e41d4591f",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__breast_cancer_variant1",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 900,
+    "model_sha256": "852e1aa19976fcd697e958a4fc2581d72cc49d294337171838b59420d0d8961a",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__chess_nowin_227_variant1",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "884d3a88cbf32176901b1f89323b7198100c901ecc6aa00f96b34609cadf0b60",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__chess_nowin_227_variant1",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "e07b03ed5b740697ee73e3746ec5e45e632fcfc44961c4ee1c0bd27aee1738b2",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__chess_nowin_227_variant1",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "87265cc184eabce2aaaa11ce79816f06d87ae1d4c17913920d2ffb0c2a8a75f3",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__chess_nowin_227_variant1",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "d4fe1aaefde24d0eb9b9ae8c7d8c0b25c1196106a2c655776cc4a0691e9e9c9e",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__chess_nowin_227_variant1",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "fa178370704836a43b21a54d929547a24e262932001a7db28a9f9400c608a28d",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__chess_nowin_227_variant1",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1500,
+    "model_sha256": "15fc61e66660fabd4213867ab51a22ced41278416771805674c4b9d5ed888ca1",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__monks_0_25_variant1",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "3f9d1abf9c1dadfd2ed535037a15419a7b9dbbf874eca8f8e92e168b0db1cefe",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__monks_0_25_variant1",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "0cc6ddc415d043bd870cf0902c929d0e9ce9980704c88b75acc344f2f6e7c54d",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__monks_0_25_variant1",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "e0e30681834705151ab1678654f89a2089ac19bfc8c154e3dc121bd8951cd27b",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__monks_0_25_variant1",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "85617a0fd9422b78bae0bf01d9dba96a1620dafacfa42b42da01618e0a194b8c",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__monks_0_25_variant1",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "ca903c0af8ea4254216f3fda2d3c7906ee3feef069f358a9b7d57186d440e7c0",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__monks_0_25_variant1",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 800,
+    "model_sha256": "72779684353716b45c1f3b9c7e8b9312c46d421d3c5177d8ad4cf8698b25d216",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__nursery_variant1",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "dac9f5b390aca5ba989774d25c62d1afe1b38794fdecbcb3ea400b71031378b4",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__nursery_variant1",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "b400c10ec437eaf010fdd61e55e64c9180be70d0295dcb44b8e4a71339f7fa50",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__nursery_variant1",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "91a3aafe09b614b1a251343ec80202009713287658db156c2e1e2d1802177ace",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__nursery_variant1",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "b531a6090c02f28d7c11491439fcebab9d5acdc1384bc5019f17d91dd5e0831a",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__nursery_variant1",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "d8fe7e0707c7c59638c63bceb3e65ffb9e6e2a623a665615d7ae62c17c05f8f4",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__nursery_variant1",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1300,
+    "model_sha256": "c6977a1070af2c86c0ae940eea2362b40eb9a293c9c3b5c1194de9ae8be4f5b8",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__tic_tac_toe_negative_69_variant1",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "49e57d52e5621e10f288d4e477ae0e1f8db1ed700d92709ab11b4347bc62ef18",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__tic_tac_toe_negative_69_variant1",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "050a9fe0c8c2912fb0721b0540cf2baf904569dfb3fe8289cd0406822428a5fc",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__tic_tac_toe_negative_69_variant1",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "9869f781c02076718605c5f2c305f1e57de0f670b095d4e90f29b0b49eb84be9",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__tic_tac_toe_negative_69_variant1",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "99443990cc920ee59ded91ee8da04bbbcc1a3053cceac92e4bfca6d48ca85e85",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__tic_tac_toe_negative_69_variant1",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "5bf6a47b8338ca9d027c1c450df36f48b6508179d4a6835b3d8aab7363a16358",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_nominal__tic_tac_toe_negative_69_variant1",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1100,
+    "model_sha256": "346685c004392dedd9aa30b41b9234ef2e364aa6b24bc4d73cafbd77bdbf27ae",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_numerical__iris_irisvirginica_11_variant1",
+    "seed": 42,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "7f632283de3416fa53b92db07cf3f517847b13fffc17330a7253a0ec5a228910",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_numerical__iris_irisvirginica_11_variant1",
+    "seed": 42,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "07d40d046e3e566a2dfa99e54da8e2ff14eab0f3deb9c0e9b74fcebd4b2a24da",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_numerical__iris_irisvirginica_11_variant1",
+    "seed": 43,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "a1e570f992a1fd186e6729aaa9d39c0e0740ab588e50ecc603980798c6daff54",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_numerical__iris_irisvirginica_11_variant1",
+    "seed": 43,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "9f1b16f6d25f1ad483c0a1407660aeb325748ba883cb1c1203c2029d97cb91b6",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_numerical__iris_irisvirginica_11_variant1",
+    "seed": 44,
+    "method": "DOCL",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "888d24a441f1e5c6a7295f02dbd1c8657d3be9448bbfa5c580b0eb3c73194906",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  },
+  {
+    "dataset": "yuan_numerical__iris_irisvirginica_11_variant1",
+    "seed": 44,
+    "method": "DDAE-C",
+    "epochs": 100,
+    "optimizer_steps": 1400,
+    "model_sha256": "a11e351f385a3708d3d23a2572b1a2816b7fee4ccd3bef9952b481fb8f86c788",
+    "checkpoint_training_matches": true,
+    "all_model_values_finite": true
+  }
+]

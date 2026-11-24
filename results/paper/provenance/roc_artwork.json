@@ -1,0 +1,35 @@
+{
+  "artifacts_sha256": {
+    "DOCL_main24_ROC_seed42_bankA_20261113.pdf": "4eb65f25a3b3fd0ef5754922da5aa5b2e86714890ecfba77e49223c2977522b2",
+    "DOCL_main24_ROC_seed42_bankA_20261113.png": "353ad7e2ad5947a2585a5dd079249b962241403d97bcf200b7c6b2e9eaec51bd",
+    "roc_vertices.csv": "c1fade7f40b9350a0c73d8608a3d32c9d2d6105e4cc69d04d1b3519efe13bb63",
+    "render_main24_roc.py": "fa1c5a371d45f735d79649cca45db3d7fa6a8f9f3cbf6bdbb94fa3cf9089df7c"
+  },
+  "panel_alignment": {
+    "verdict": "PASS",
+    "checks": 16,
+    "warnings": 0
+  },
+  "typography": {
+    "family": "Times New Roman",
+    "min_pdf_font_pt": 5.3,
+    "below_5pt": 0,
+    "width_mm": 170,
+    "height_mm": 192
+  },
+  "raster": {
+    "size_px": [
+      4015,
+      4535
+    ],
+    "dpi": 600
+  },
+  "reproduction": "PDF render and PNG pixel data match a second render from the exported source.",
+  "legend_overlay_review": {
+    "legend_frames": 24,
+    "background_crossings": 193,
+    "background_fill_edges": 39,
+    "verified": true,
+    "check": "Each flagged curve/grid stroke or marker was painted behind its translucent legend background and every flagged label was painted above it."
+  }
+}

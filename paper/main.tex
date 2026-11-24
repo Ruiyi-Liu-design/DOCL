@@ -349,7 +349,7 @@ For the reported configuration, we selected the eligible 24-dataset subset with 
 
 \paragraph{Performance under Transductive Mixed Training}
 
-This comparison uses the 24 selected datasets from the mixed-training study, five of which also appear in the main comparison. DOCL uses a 512/512 encoder and a learning rate of 0.001. The supplementary methods document both recipes. DOCL and DDAE-C train on all unlabeled rows and score those same rows (Table~\ref{tab:mixed}). DDAE-C has higher macro averages for all three metrics and smaller standard deviations across training seeds: 0.14 vs. 0.48 pp for AUC-ROC, 0.32 vs. 1.19 pp for AUC-PR, and 0.34 vs. 1.30 pp for AP.
+Both methods use the same 24 datasets as the main comparison and retain their respective main-table settings. They train on all unlabeled rows and score those same rows, without using labels for fitting (Table~\ref{tab:mixed}). DDAE-C exceeds DOCL by 2.52 pp in AUC-ROC, 1.85 pp in AUC-PR, and 1.74 pp in AP. Its macro standard deviations across the three seeds are also smaller: 0.49 vs. 0.65 pp for AUC-ROC, 0.43 vs. 0.88 pp for AUC-PR, and 0.46 vs. 0.78 pp for AP. The advantage observed under normal-only training is absent in this transductive evaluation.
 
 
 
@@ -438,7 +438,7 @@ We varied $\lambda$ and $c$ on an $8\times7$ grid on the 24 selected datasets, h
 
 DOCL uses the order of diffusion perturbations as a training signal for one-class tabular anomaly detection. The ranking loss compares the distances of two views with shared noise to the clean anchor. It trains the encoder jointly with denoising reconstruction, which supplies the anomaly score at inference.
 
-On the selected datasets, DOCL achieves the highest macro AUC-ROC and AUC-PR among the tested methods. The matched ablation shows gains from the ordering objective. DDAE-C has higher macro scores and lower seed variation in the separate mixed-training comparison. Evaluation on independently specified datasets would test how well the gains transfer. Controlling the encoder's timestep input would help determine how much the learned ordering depends on the perturbations themselves.
+On the selected datasets, DOCL achieves the highest macro AUC-ROC and AUC-PR among the tested methods. The matched ablation shows gains from the ordering objective. DDAE-C has higher macro scores and lower seed variation when both methods train on and score the full unlabeled inputs of the same 24 datasets. Evaluation on independently specified datasets would test how well the gains transfer. Controlling the encoder's timestep input would help determine how much the learned ordering depends on the perturbations themselves.
 % END CONCLUSION
 
 \section*{Data and code availability}

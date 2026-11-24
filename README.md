@@ -103,8 +103,28 @@ python paper/tools/build_paper.py
 ```
 
 需在 PATH 中安装 Tectonic。图件由当前 SVG 源文件生成编译用 PDF。
-GitHub 保存当前源码、固定数据和来源记录；论文 PDF、模型、评分和运行日志在本地生成。
+GitHub 保存当前源码、固定数据、来源记录和与论文逐项对应的结果包；论文 PDF、模型和运行日志在本地生成。
 后续在同一份 `paper/main.tex` 上修改和编译，不增加编号版本目录。
+
+## 论文结果
+
+已报告结果集中保存在 [results/paper/](results/paper/README.md)，包括逐数据集、逐种子与 A/B 指标，
+主表、消融、参数敏感性、混合训练、ROC 曲线和秩比较的源数据，以及原始评分、标签、行索引和审计记录。
+该目录是论文证据包；其他 `results/<实验名称>/` 是本地运行生成的目录。
+
+```sh
+# 从已发布原始评分复算，并逐项核对当前论文表格
+python scripts/verify_paper_results.py
+```
+
+混合训练复现实验使用当前 24 集的全部无标签行训练和评分，比较 DOCL 与 DDAE-C：
+
+```sh
+python scripts/run_mixed_robustness.py --output results/mixed_current24
+```
+
+该入口先运行 CPU/实际 CUDA 的完整 100 轮参考核验，再按主表配方运行 144 个模型；需 CUDA。
+运行中保留失败与中断记录，重新执行只核验并跳过已有成功项，不自动重试失败。
 
 ## 验证
 

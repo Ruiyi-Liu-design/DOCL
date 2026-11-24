@@ -30,6 +30,8 @@ venv/
 *.pth
 /results/*
 !/results/README.md
+!/results/paper/
+!/results/paper/**
 /outputs/
 /output/
 /versions/

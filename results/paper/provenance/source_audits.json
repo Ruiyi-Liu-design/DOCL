@@ -1,0 +1,26 @@
+[
+  {
+    "name": "main_search",
+    "archive": "provenance/main_search.zip",
+    "source_directory": "D:\\DOCL\\DOCL_Search40_20261112\\followup_shared_v3",
+    "protocol_sha256": "0fa559a223d17702e184e1ff636d20512407d0c37ab20562d2ccaae128abb58b",
+    "closeout_sha256": "6a49879fb72e53a5049bf0fa9ef9893ba716f295e0eedb507456047d2d207538",
+    "status": "LOCAL_POOL_EXHAUSTED_TARGET_NOT_MET"
+  },
+  {
+    "name": "ablation_sensitivity",
+    "archive": "provenance/ablation_sensitivity.zip",
+    "source_directory": "D:\\DOCL\\DOCL_K04_Ablation_Sensitivity_20261112",
+    "protocol_sha256": "0c78b3673f077f731996e7cbb33797ac51dbe9f6176ef9993c01de8700ca7674",
+    "closeout_sha256": "90f5f59e560a74dfa629892e539899b52d12dbbb0d96cb4e52bf74d994499331",
+    "status": "COMPLETE_AUDITED"
+  },
+  {
+    "name": "matched_reconstruction",
+    "archive": "provenance/matched_reconstruction.zip",
+    "source_directory": "D:\\DOCL\\DOCL_K04_MatchedAblation24_20261112",
+    "protocol_sha256": "36ff879a13da5c03964c7f273d8d76105b62149ddc8615926e8b6eba2d5a49f1",
+    "closeout_sha256": "d488e184af3455f8adb53cfaad6870ebab74f96f19edf6da82080a0025370c56",
+    "status": "COMPLETE_AUDITED"
+  }
+]

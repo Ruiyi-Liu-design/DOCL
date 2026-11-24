@@ -1,0 +1,139 @@
+{
+  "checked_hashes": 18,
+  "all_hashes_match": true,
+  "hash_mismatches": [],
+  "closeout_sha256": "90f5f59e560a74dfa629892e539899b52d12dbbb0d96cb4e52bf74d994499331",
+  "grid_cells": 1344,
+  "grid_bank_rows": 8064,
+  "coverage_anomalies": {},
+  "aggregation_max_abs_error": 0.0,
+  "lambdas": [
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    1.0,
+    3.0
+  ],
+  "margins": [
+    0.0625,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "panel_order": [
+    {
+      "dataset": "yuan_mixed__aids_censoring_521",
+      "label": "AIDS Censoring"
+    },
+    {
+      "dataset": "yuan_mixed__arrhythmia_variant1",
+      "label": "Arrhythmia"
+    },
+    {
+      "dataset": "yuan_nominal__breast_cancer_variant1",
+      "label": "Breast cancer"
+    },
+    {
+      "dataset": "yuan_nominal__chess_nowin_227_variant1",
+      "label": "Chess (nowin)"
+    },
+    {
+      "dataset": "old__fault",
+      "label": "Fault"
+    },
+    {
+      "dataset": "yuan_mixed__german_1_14_variant1",
+      "label": "German"
+    },
+    {
+      "dataset": "old__glass",
+      "label": "Glass"
+    },
+    {
+      "dataset": "yuan_mixed__horse_1_12_variant1",
+      "label": "Horse"
+    },
+    {
+      "dataset": "yuan_numerical__iris_irisvirginica_11_variant1",
+      "label": "Iris (virginica)"
+    },
+    {
+      "dataset": "old__landsat",
+      "label": "Landsat"
+    },
+    {
+      "dataset": "old__letter",
+      "label": "Letter"
+    },
+    {
+      "dataset": "old__magic.gamma",
+      "label": "MAGIC Gamma"
+    },
+    {
+      "dataset": "old__mnist",
+      "label": "MNIST"
+    },
+    {
+      "dataset": "yuan_nominal__monks_0_25_variant1",
+      "label": "Monks (0/25)"
+    },
+    {
+      "dataset": "yuan_mixed__nhanes_age_364",
+      "label": "NHANES Age"
+    },
+    {
+      "dataset": "yuan_nominal__nursery_variant1",
+      "label": "Nursery"
+    },
+    {
+      "dataset": "old__optdigits",
+      "label": "Optdigits"
+    },
+    {
+      "dataset": "old__pendigits",
+      "label": "Pendigits"
+    },
+    {
+      "dataset": "yuan_mixed__seismic",
+      "label": "Seismic"
+    },
+    {
+      "dataset": "old__speech",
+      "label": "Speech"
+    },
+    {
+      "dataset": "yuan_nominal__tic_tac_toe_negative_69_variant1",
+      "label": "Tic-tac-toe"
+    },
+    {
+      "dataset": "old__vertebral",
+      "label": "Vertebral"
+    },
+    {
+      "dataset": "old__vowels",
+      "label": "Vowels"
+    },
+    {
+      "dataset": "old__waveform",
+      "label": "Waveform"
+    }
+  ],
+  "source_csv": "D:\\DOCL\\DOCL_K04_Ablation_Sensitivity_20261112\\final_report\\per_dataset.csv",
+  "source_columns": [
+    "arm",
+    "dataset",
+    "PR",
+    "ROC",
+    "AP"
+  ],
+  "unit": "percent",
+  "metric": "ROC",
+  "aggregation": "mean of A and B within seed, then equal mean of seeds 42/43/44; with complete coverage this equals mean of six bank records",
+  "read_only_source_audit": true
+}

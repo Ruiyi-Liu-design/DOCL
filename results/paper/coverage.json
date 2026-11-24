@@ -1,0 +1,39 @@
+{
+  "main": {
+    "full_pool_datasets": 52,
+    "main_table_datasets": 24,
+    "methods": 9,
+    "model_cases": 1404,
+    "score_banks": 2808,
+    "failures": [],
+    "missing": []
+  },
+  "ablation": {
+    "datasets": 24,
+    "arms": 6,
+    "model_cases": 432,
+    "score_banks": 864,
+    "failures": [],
+    "missing": []
+  },
+  "sensitivity": {
+    "datasets": 24,
+    "configurations": 56,
+    "model_cases": 4032,
+    "score_banks": 8064,
+    "failures": [],
+    "missing": []
+  },
+  "mixed": {
+    "datasets": 24,
+    "methods": 2,
+    "model_cases": 144,
+    "score_banks": 288,
+    "failures": [],
+    "missing": [],
+    "preserved_failed_attempts": 1,
+    "recovered_cases": 1
+  },
+  "unique_raw_score_files": 5868,
+  "note": "The uniform DOCL arm and grid anchor reuse the exact main-table scores. Failed historical search attempts remain in the main_search audit archive; they are not replaced by zeros."
+}
