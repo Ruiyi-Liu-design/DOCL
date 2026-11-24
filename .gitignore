@@ -1,0 +1,37 @@
+# Python and environments
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+.pytest_cache/
+
+# Generated paper files and image exports
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.docx
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+/manuscript/build/
+
+# Local datasets, models and run outputs
+*.mat
+*.npz
+*.npy
+*.pt
+*.pth
+/data/
+/results/
+/outputs/
+/output/
+/versions/
+/paper/
+/notes/

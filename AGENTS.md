@@ -1,8 +1,10 @@
-# DOCL 交付项目约定
+# DOCL / IJAR 工作约定
 
-- 以 `docl_fixed_params.json`、方法实现与 `data/schemas/datasets.json` 为固定复现输入。
-- 保留原始数据行序。先使用 AnoDDAE 的全量 X 归一化，再执行固定种子的半监督划分。DDAE 与 DOCL 共用原始行 ID 和测试标签。
-- 主实验固定 100 个总训练轮。DOCL 的 20 轮预热计入总轮数。保留每 10 轮评价噪声对训练随机流的影响，以及原始 R49 和 A/B 私有评分随机流。
-- 汇总先平均同一数据集同一种子的 A/B，再平均种子，最后对数据集等权平均。AP 与梯形 PR-AUC 分开保存。
-- 论文与报告中的实验集合使用“24 个选定的数据集”或 “24 selected datasets”。图表数据保留来源与原数值。
-- 论文先在会话中逐部分审阅。汇总后经用户同意再更新 Overleaf。
+- 本仓库仅维护当前算法和论文源码；后续论文统一称为 IJAR。
+- 论文固定编辑 `manuscript/IJAR.tex`，使用 `python manuscript/build.py` 编译为 `manuscript/IJAR.pdf`。不再新建编号版本文件或版本目录。
+- GitHub 只提交源码及必要配置、来源记录。PDF、图像导出、原始数据、模型和构建产物遵循 `.gitignore`，不重新加入。
+- 当前算法入口为 `src/run_one.py`。`src/core.py`、`src/experiments/docl.py` 及其 vendor 依赖是冻结实现，来源哈希记录于 `docs/source_integrity.json`。
+- 训练设置为 λ=0.1、c=0.25、学习率 0.002、宽度 1024/512、β 末端 0.02；100 总轮含 20 轮 DOCL 预热，配对种子 42/43/44、R49 与 A/B 评分。
+- 保留原始行序、全量 X 归一化及原 NumPy legacy 划分。每个数据集内先平均 A/B，再平均种子，最后对数据集等权平均。AP 与梯形 PR-AUC 分开。
+- 数据集集合使用“24 个选定的数据集”或“24 selected datasets”。称谓不改变实际选择流程和证据范围。
+- 论文修改按用户审批的内容进行，不更改实验数值；源码整理不得自行启动训练或改动科学配方。

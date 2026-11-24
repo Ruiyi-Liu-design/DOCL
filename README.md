@@ -1,75 +1,38 @@
-# DOCL 实验交付
+# DOCL / IJAR
 
-## 最新论文源稿
+本仓库保留当前 DOCL 算法源码和 IJAR 论文源码。
 
-- [持续更新的 LaTeX 源稿](manuscript/main.tex)
-- [编译说明、数据与复现材料索引](manuscript/README.md)
-- [v24 归档 PDF（2026-11-16）](versions/v24/manuscript/DOCL_IJAR_new24_v02style_20261116_v24.pdf)
-- [图 4：二维数值热力图 PNG](versions/v24/manuscript/latex/figures/DOCL_sensitivity_K04_8x7_heatmap_20261116.png)
+| 目录 | 内容 |
+| --- | --- |
+| [src/](src/README.md) | DOCL 训练、原始 R49 评分及配对的重构参照实现 |
+| [manuscript/](manuscript/README.md) | 固定维护的 `IJAR.tex`、参考文献、期刊样式和当前图形源文件 |
+| [docs/datasets.csv](docs/datasets.csv) | 当前 24 个选定的数据集及输入来源 |
+| [docs/source_integrity.json](docs/source_integrity.json) | 冻结算法源码的来源与 SHA-256 |
 
-当前稿件的图 4 为二维参数敏感性热力图。24 个面板各显示一个 8×7 网格，格内为 AUC-ROC 数值。主表比较 DOCL 与 AE、VAE、DeepSVDD、DRL、DIF、DAE、DDPM、DDAE-C 共 9 种方法。混合训练分析比较 DOCL 与 DDAE-C。完整设置和证据范围见材料索引。
+## 当前算法设置
 
-## 根目录训练入口：早期 v8 实验
+DOCL 使用 λ = 0.1、c = 0.25、学习率 0.002、隐藏层宽度 1024/512、扩散末端 β = 0.02 和 R49 评分。训练共 100 轮，前 20 轮为重构预热；训练种子为 42、43、44，分别使用 A/B 两组评分噪声。`--method DDAE` 是同设置的重构参照，不是 DDAE-C。
 
-下列入口和 `paper/` 目录记录早期 v8 的 11 方法实验。当前论文的消融、敏感性数据和共享复现材料见上方索引。
-
-早期统一入口覆盖 11 种方法，使用其对应的 24 个选定的数据集和 42/43/44 三个种子。每个数据集与种子的所有方法共享划分记录。训练型方法采用该版主表记录的 100 轮预算，kNN 和 DTE-NP 按原实现拟合训练参考集。
-
-## 安装与核验
-
-使用 Python 3.12。GPU 运行需要能识别 CUDA 的 PyTorch 2.5.1 环境。
+使用 Python 3.12。先安装适配设备的 PyTorch，再安装固定依赖：
 
 ```sh
-python -m pip install -r requirements.txt
-python -B run_unified_benchmark.py --list
-python -B run_unified_benchmark.py --verify
-python -B -m unittest discover -s tests
+python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu124
+python -m pip install -r src/requirements.txt
+python src/run_one.py --help
+python src/run_one.py /path/to/dataset.npz results/docl42 --method DOCL --seed 42 --device cuda
 ```
 
-`--verify` 校验未划分 MAT 数据、全量 X 归一化、训练与测试行号及测试标签。划分采用 NumPy legacy RNG。每个种子用半数正常样本训练，测试包括其余正常样本和全部异常样本。
+输入 NPZ 包含二维特征 `X` 和二元标签 `y`（0 正常、1 异常），保留原始特征 dtype 和行序。源码按原协议先归一化全体 X，再划分正常训练样本和测试样本。数据准备、配对运行和聚合规则见 [源码说明](src/README.md)。
 
-### VAE、DeepSVDD 与 kNN 的独立环境
+## 论文编辑与编译
 
-这三种方法由统一入口调用固定版本的 PyOD 子进程，并在 CPU 上执行。使用同一台机器上的 Python 3.12 创建独立环境，在项目根目录运行以下命令。
+以后统一编辑 [manuscript/IJAR.tex](manuscript/IJAR.tex)，编译为本地 `manuscript/IJAR.pdf`。文件名和路径固定，不再新增编号版本。
 
-Windows PowerShell
-
-```powershell
-python -m venv .venv-pyod
-.\.venv-pyod\Scripts\python.exe -m pip install -r vendor/PyOD/requirements.txt
-```
-
-Linux
+安装 [Tectonic](https://tectonic-typesetting.github.io/) 并放入 PATH，然后运行：
 
 ```sh
-python -m venv .venv-pyod
-.venv-pyod/bin/python -m pip install -r vendor/PyOD/requirements.txt
+python -m pip install -r manuscript/requirements.txt
+python manuscript/build.py
 ```
 
-若已有符合版本要求的环境，传入 `--pyod-python PATH` 或设置 `DOCL_PYOD_PYTHON`。统一入口会在执行前检查版本，并把子进程的环境写入 `environment.json`。
-
-## 运行与汇总
-
-```sh
-python -B run_unified_benchmark.py
-python -B run_unified_benchmark.py --name main_table --device cuda --run
-python -B analyze_results.py results/main_table
-```
-
-默认命令打印实验计划。可用 `--dataset ID` 和 `--seed 42` 缩小范围。中断后，用相同参数加 `--resume` 校验并跳过完整记录，继续缺少的方法。实验退出后若硬中断留下 `.run.lock`，确认该进程已退出后可删除锁文件再续跑。
-
-默认选择 DDAE 与 DOCL。用 `--method` 单独选择方法，用 `--extra-method` 在默认配对上增加方法。两个选项各自支持重复指定。`--all-methods` 选择整张主表。
-
-```sh
-python -B run_unified_benchmark.py --name icl_letter --dataset old__letter --seed 42 --method ICL --run
-python -B run_unified_benchmark.py --name all_main_table --all-methods --device cuda --run
-python -B analyze_results.py results/all_main_table
-```
-
-DTE-NP 固定在 CPU 上执行。ICL 的训练视图按原实现暂存于实验目录，方法完成后清理。各对照方法的实现和原实验记录见 `notes/other_baseline_sources.md`。
-
-从项目根目录提交 Slurm 作业时运行 `sbatch scripts/run_slurm.sh --name main_table --run`。服务器也可运行 `bash scripts/run_server.sh --name main_table --device cuda --run`。
-
-`results/<实验名>/` 保存配置和环境信息。每个 `<数据集>/seed<种子>/` 保存共享的 `split.json`，方法子目录保存模型状态或拟合参考、两个评分向量及标签、耗时、指标和校验值。各方法保留原评分种子。主表中共用确定性分数的算法只实际评分一次，两组记录共用该向量。汇总从逐样本分数重新计算 AP、ROC-AUC 和梯形 PR-AUC，先平均 A/B，再平均种子，最后对数据集等权平均。选入 DDAE 与 DOCL 时，汇总另存两者的配对差值。训练与评分耗时按实际执行次数统计。
-
-论文 PDF、LaTeX 源文件和图表均对应 2026-11-09 的 v8 审阅稿，位于 `paper/`。编译论文和生成图表的命令见 `paper/tools/README.md`。`paper/tables/main_all_methods_seed_bank.csv` 保存主表全部 1,584 条数据集、方法、种子和评分组指标。重新运行产生的模型、逐样本分数和耗时保存在 `results/`。
+GitHub 保存算法、LaTeX 和 SVG 源文件。编译产生的 PDF、日志、实验数据、模型和旧版交付包由 `.gitignore` 排除。历史提交可从 Git 记录查阅。

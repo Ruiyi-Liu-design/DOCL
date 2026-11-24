@@ -1,0 +1,42 @@
+{
+  "source_commit": "e23a8a1c35107deac3743362d25a4392f7adc093",
+  "conversion": "Vector-path export from the approved artwork; text represented as glyph outlines.",
+  "figures": [
+    {
+      "name": "framework",
+      "page_size_pt": [
+        1410.0,
+        753.75
+      ],
+      "original_pdf_sha256": "3a72df3b9770ae4d5be38ebead4941d95c2d01069f2071c589952259c8132482",
+      "svg_sha256": "fbe268862ba8694fc1b130b75c61dc721999f861848fae6f2495028789c78956"
+    },
+    {
+      "name": "roc_curves",
+      "page_size_pt": [
+        481.8897705078125,
+        544.251953125
+      ],
+      "original_pdf_sha256": "4eb65f25a3b3fd0ef5754922da5aa5b2e86714890ecfba77e49223c2977522b2",
+      "svg_sha256": "aa1ca1b3e9cdd7e95556ddd3f6b48fe62aec9091765d52239e7fec573d291949"
+    },
+    {
+      "name": "critical_difference",
+      "page_size_pt": [
+        538.5827026367188,
+        232.44094848632812
+      ],
+      "original_pdf_sha256": "43e3eb2107b823d4c710ea91fbab8f86c41c0f93cf64420213e99c1e482cfb39",
+      "svg_sha256": "7f83f5fe674bd5c1257ea7e21e89dc2d5e5427ab10fce1a505ebc25f43863514"
+    },
+    {
+      "name": "parameter_sensitivity",
+      "page_size_pt": [
+        510.2362060546875,
+        609.4487915039062
+      ],
+      "original_pdf_sha256": "f839926b3baff0d22fa08a9fed550d2dab24e98a3ace833317196f3838094f11",
+      "svg_sha256": "a151c34048010a79fc4e2e0336b5ec6706c6214def59a77f8ccc2ca501e136cf"
+    }
+  ]
+}
