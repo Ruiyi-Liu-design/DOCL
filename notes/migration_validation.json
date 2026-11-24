@@ -62,7 +62,7 @@
     "downloads": 0
   },
   "paper": {
-    "main_file": "paper/IJAR.tex",
+    "main_file": "paper/main.tex",
     "table_blocks_moved_verbatim": 4,
     "expanded_source_equals_approved_source": true,
     "tectonic_compile": "PASS",

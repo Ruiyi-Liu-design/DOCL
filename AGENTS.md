@@ -1,7 +1,7 @@
 # DOCL / IJAR 工作约定
 
-- 维护当前版本，名称始终为 DOCL。论文固定编辑 `paper/IJAR.tex`，表格在 `paper/tables/`，图源在 `paper/figures/`。
-- 使用 `python paper/tools/build_paper.py` 编译为 `paper/IJAR.pdf`。不创建编号版本文件或旧版本目录。
+- 维护当前版本，名称始终为 DOCL。论文固定编辑 `paper/main.tex`，表格在 `paper/tables/`，图源在 `paper/figures/`。
+- 使用 `python paper/tools/build_paper.py` 编译为 `paper/main.pdf`。不创建编号版本文件或旧版本目录。
 - 根入口为 `run_unified_benchmark.py`，汇总为 `analyze_results.py`。目录和职责按 README 中的结构维护。
 - 当前 24 个未划分 MAT 输入及 schemas 按用户新结构要求保留。模型、运行结果、PDF、图片导出和构建日志遵循 `.gitignore`。
 - DOCL：λ=.1、c=.25、lr=.002、宽度 1024/512、β 末端 .02、100 总轮含 20 轮预热、42/43/44、R49、A/B。DDAE 重构对照共用骨干设置；DDAE-C 保留自己的冻结配方。

@@ -45,10 +45,10 @@ def main():
     destination = args.output_dir.resolve()
     destination.mkdir(parents=True, exist_ok=True)
     subprocess.run(
-        [executable, '--keep-logs', '--synctex', '--outdir', str(destination), 'IJAR.tex'],
+        [executable, '--keep-logs', '--synctex', '--outdir', str(destination), 'main.tex'],
         cwd=ROOT, check=True,
     )
-    print(destination / 'IJAR.pdf')
+    print(destination / 'main.pdf')
 
 
 if __name__ == '__main__':

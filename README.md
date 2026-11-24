@@ -3,7 +3,7 @@
 Diffusion-Ordered Contrastive Learning for Tabular Anomaly Detection.
 
 本仓库维护当前 DOCL 实现、24 个数据集、主表对照算法和 IJAR 论文源码。
-论文固定编辑 `paper/IJAR.tex`，编译输出 `paper/IJAR.pdf`。
+论文固定编辑 `paper/main.tex`，编译输出 `paper/main.pdf`。
 
 ## 目录
 
@@ -27,7 +27,7 @@ DOCL/
 ├─ tests/                    # 协议、汇总与失败保留检查
 ├─ results/                  # 运行时生成，完整格式见该目录 README
 ├─ paper/
-│  ├─ IJAR.tex
+│  ├─ main.tex
 │  ├─ references.bib
 │  ├─ figures/               # 当前矢量 SVG 图源
 │  ├─ tables/                # 当前表格 LaTeX 源码
@@ -104,7 +104,7 @@ python paper/tools/build_paper.py
 
 需在 PATH 中安装 Tectonic。图件由当前 SVG 源文件生成编译用 PDF。
 GitHub 保存当前源码、固定数据和来源记录；论文 PDF、模型、评分和运行日志在本地生成。
-后续在同一份 `paper/IJAR.tex` 上修改和编译，不增加编号版本目录。
+后续在同一份 `paper/main.tex` 上修改和编译，不增加编号版本目录。
 
 ## 验证
 
