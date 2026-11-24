@@ -13,7 +13,7 @@
 \graphicspath{{figures/}}
 \usepackage{float,placeins,needspace}
 \usepackage[ruled,vlined]{algorithm2e}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=black,urlcolor=black]{hyperref}
 \usepackage{microtype}
 \setlength{\emergencystretch}{2em}
 \renewcommand{\topfraction}{0.92}
@@ -48,7 +48,8 @@ One-class tabular anomaly detection learns normal patterns from normal training 
 
 \begin{keyword}
 % BEGIN KEYWORDS
-Tabular anomaly detection \sep One-class learning \sep Denoising autoencoders \sep Diffusion noise scheduling \sep Contrastive learning
+Tabular anomaly detection \sep One-class learning \sep Diffusion models \sep Contrastive learning \sep Ranking loss
+% 中文：表格异常检测；单类学习；扩散模型；对比学习；排序损失
 % END KEYWORDS
 \end{keyword}
 \end{frontmatter}
@@ -56,22 +57,29 @@ Tabular anomaly detection \sep One-class learning \sep Denoising autoencoders \s
 \section{Introduction}
 \label{sec:intro}
 % BEGIN INTRODUCTION
-Tabular anomaly detection is used in financial fraud detection, cybersecurity, and industrial monitoring~\cite{Chandola2009}. Dependencies among heterogeneous features can make anomalous observations hard to distinguish from normal variation. Labeled anomalies are scarce and may cover only a fraction of the events encountered in practice~\cite{Pang2021}. One-class methods address this setting by learning regularities from normal observations and scoring deviations from those regularities.
+Tabular anomaly detection is used in financial fraud detection, cybersecurity, and industrial monitoring~\cite{Chandola2009}. In these applications, labeled anomalies are often scarce and may not cover the diverse abnormal events encountered in practice~\cite{Pang2021}. This motivates the one-class setting, in which models are trained on normal observations and identify anomalies through deviations from learned normal patterns. For tabular data, dependencies among features can make these patterns difficult to characterize~\cite{Pang2021}. Learning representations that capture normal data structure is therefore a central task in one-class tabular anomaly detection.
+% 中文：表格异常检测应用于金融欺诈检测、网络安全和工业监测等领域（\cite{Chandola2009}）。在这些应用中，带标签的异常样本通常较为稀缺，而且可能无法覆盖实际场景中多样的异常事件（\cite{Pang2021}）。由此引出单类学习设定，即利用正常观测训练模型，并通过偏离所学正常模式的程度识别异常。对于表格数据，特征之间的依赖关系可能使这些模式难以刻画（\cite{Pang2021}）。因此，学习能够捕捉正常数据结构的表示，是单类表格异常检测的一项核心任务。
 
-Reconstruction-based methods, including autoencoders and their variants, learn these regularities by recovering their inputs. Denoising autoencoders learn to reconstruct the original input from a corrupted observation, so the choice of corruption determines what information the model must recover~\cite{Vincent2008}. Diffusion noise schedules extend this approach across multiple noise levels~\cite{Ho2020}. In tabular anomaly detection, a time-conditioned denoiser can reconstruct the input at different corruption levels and aggregate the resulting errors into an anomaly score~\cite{Sattarov2025}.
+Self-supervised learning provides a way to learn such representations by deriving training targets from the observations themselves. In tabular anomaly detection, transformation-based tasks use the identities of applied transformations as supervisory labels~\cite{Bergman2020}. Masked reconstruction predicts hidden attributes from visible ones, encouraging the model to capture dependencies among features~\cite{Yin2024MCM}. Internal contrastive learning instead constructs contrastive pairs from complementary feature subsets within the same observation~\cite{Shenkar2022}. Although these tasks differ in form, they derive supervision from known properties of the constructed inputs. Their design therefore involves two connected choices: how to construct informative views and what supervisory relationships to impose on those views.
+% 中文：自监督学习通过从观测数据本身生成训练目标，为学习此类表示提供了一种途径。在表格异常检测中，基于变换的任务将所施加变换的类别作为监督标签（\cite{Bergman2020}）。掩码重构利用可见属性预测被遮蔽的属性，促使模型捕捉特征之间的依赖关系（\cite{Yin2024MCM}）。内部对比学习则利用同一观测中互补的特征子集构造对比样本对（\cite{Shenkar2022}）。尽管这些任务的形式不同，它们都从所构造输入的已知属性中提取监督信息。因此，这类任务的设计涉及两个相互关联的选择：如何构造具有信息量的视图，以及对这些视图施加何种监督关系。
 
-The same schedule orders the views of an input by corruption strength. A later timestep retains less signal and gives the noise component a larger coefficient. Reconstruction specifies what each view should recover, and DDAE-C separates clean--corrupted pairs using timestep-dependent margins~\cite{Sattarov2025}. Both pairwise constraints can be satisfied even when the weak view lies farther from the clean anchor. The schedule supplies a target for the relative distances: the weak view should lie closer to the anchor than the strong view. This order provides a contrastive training signal from a single normal sample.
+Noise perturbation provides a direct way to construct views with controlled corruption levels. A denoising autoencoder learns to recover the original input from a corrupted version~\cite{Vincent2008}. For tabular anomaly detection, the diffusion-scheduled denoising autoencoder (DDAE) extends this idea by using a diffusion noise schedule to generate inputs at multiple corruption levels and conditioning reconstruction on the timestep~\cite{Sattarov2025}. Its contrastive extension, DDAE-C, additionally attracts representations of uncorrupted training observations and separates clean--corrupted pairs using timestep-dependent margins. Anomaly scores aggregate reconstruction errors across timesteps. The schedule also specifies the signal and noise coefficients of each view: later timesteps retain less original signal and give noise a larger coefficient. It therefore provides a known weak-to-strong perturbation order for views of the same observation.
+% 中文：噪声扰动提供了一种直接构造视图的方式，并允许控制扰动强度。去噪自编码器学习从受扰动的版本中恢复原始输入（\cite{Vincent2008}）。针对表格异常检测，扩散调度去噪自编码器（DDAE）进一步采用扩散噪声调度生成不同扰动强度的输入，并以时间步为条件进行重构（\cite{Sattarov2025}）。其对比学习扩展 DDAE-C 还拉近未受扰动的训练观测之间的表示，并通过随时间步变化的间隔约束分离原始—扰动样本对。异常评分则汇总各时间步的重构误差。该调度同时规定了每个视图的信号系数和噪声系数：较晚的时间步保留较少的原始信号，并赋予噪声较大的系数。因此，对于同一观测的不同视图，调度提供了已知的由弱到强的扰动次序。
 
-We implement this idea as Diffusion-Ordered Contrastive Learning (DOCL). For each training sample, DOCL uniformly draws two distinct timesteps and uses the same Gaussian noise vector to construct the weak and strong views. A shared encoder maps both views and the uncorrupted input into the latent space. A hinge ranking loss compares their cosine distances to the clean anchor, with a margin proportional to the difference in cumulative signal retention. We optimize the ranking loss jointly with denoising reconstruction and score anomalies by cumulative reconstruction error.
+However, the known order of perturbation strengths does not automatically translate into an order of distances in the latent space. Reconstruction supervises recovery of the original input from each view without directly comparing their distances to the clean representation. DDAE-C introduces timestep-dependent margins that penalize insufficient separation between clean and corrupted representations~\cite{Sattarov2025}. A larger margin for stronger corruption still permits a reversed distance order: both views can satisfy their respective margins while the weak view lies farther from the same clean anchor. This motivates an auxiliary objective that directly compares the two distances and encourages the weak view to lie closer to the anchor than the strong view. The objective uses the perturbation order as a self-supervised target alongside denoising reconstruction.
+% 中文：然而，已知的扰动强弱次序并不会自动转化为潜在空间中的距离次序。重构目标监督模型从各个视图恢复原始输入，但不直接比较这些视图到原始表示的距离。DDAE-C 引入随时间步变化的间隔，对原始表示与扰动表示之间分离不足的情况施加惩罚（\cite{Sattarov2025}）。即使为更强的扰动设置更大的间隔，仍可能出现距离次序颠倒：两个视图都满足各自的间隔要求，但弱扰动视图到同一原始锚点的距离反而更大。这促使我们引入一个辅助目标，直接比较两个距离，并鼓励弱扰动视图比强扰动视图更接近锚点。该目标将扰动次序作为自监督信号，与去噪重构共同用于训练。
 
-\Needspace{5\baselineskip}
-This work makes three contributions.
+We propose Diffusion-Ordered Contrastive Learning (DOCL) to incorporate this relative supervision into diffusion-scheduled denoising. For each normal training observation, DOCL samples two distinct diffusion timesteps and uses a shared Gaussian noise vector to construct weak and strong views. A shared encoder maps the original observation and both views into the latent space. A hinge ranking loss compares their cosine distances to the clean anchor, with a margin proportional to the difference in cumulative signal retention. We optimize this objective jointly with denoising reconstruction and score anomalies by summing reconstruction residual norms across noise levels. We evaluate DOCL against eight comparison methods on 24 datasets under normal-only training. A matched reconstruction-only control assesses the contribution of the ranking objective, while further ablations examine the effects of view construction and margin design. The contributions of this work are as follows:
+% 中文：我们提出扩散有序对比学习（DOCL），将这种相对监督引入扩散调度去噪。对于每个正常训练观测，DOCL 采样两个不同的扩散时间步，并使用共享的高斯噪声向量构造弱扰动和强扰动视图。共享编码器将原始观测及两个视图映射到潜在空间。铰链排序损失比较两个视图到原始锚点的余弦距离，其间隔与累积信号保留量之差成正比。我们将该目标与去噪重构联合优化，并通过累加不同噪声水平下的重构残差范数计算异常分数。在仅使用正常样本训练的设定下，我们在 24 个数据集上将 DOCL 与八种对照方法进行比较。采用相同骨干的纯重构对照用于评估排序目标的贡献，进一步的消融实验则考察视图构造与间隔设计的影响。本工作的贡献如下：
 \begin{enumerate}
 \renewcommand{\labelenumi}{(\arabic{enumi})}
 \setlength{\itemsep}{2pt}
-\item We show how the order of perturbation strengths in a diffusion noise schedule can serve as self-supervision for contrastive learning between views of the same sample.
-\item We design a cosine-distance ranking objective with shared Gaussian noise and a signal-dependent margin, and integrate it into diffusion-scheduled denoising. Anomaly scoring uses the resulting model's reconstruction error.
-\item We evaluate DOCL against eight detectors under normal-only training on the development pool and the selected subset. A matched ablation measures the contribution of the ranking loss under the main-table settings. Further experiments examine individual design choices and parameter sensitivity.
+\item We use the diffusion perturbation order to supervise the relative distances of weak and strong views to a common clean anchor in one-class tabular anomaly detection.
+% 中文：在单类表格异常检测中，我们利用扩散扰动次序，监督弱扰动和强扰动视图到同一原始锚点的相对距离。
+\item We develop DOCL by combining shared-noise view construction, cosine-distance ranking, and a margin proportional to the difference in cumulative signal retention. The ranking objective is optimized jointly with denoising reconstruction.
+% 中文：我们提出 DOCL，将共享噪声的视图构造、余弦距离排序，以及与累积信号保留量之差成正比的间隔相结合，并将排序目标与去噪重构联合优化。
+\item On 24 datasets under normal-only training, DOCL achieves the highest macro AUC-ROC and AUC-PR among the nine evaluated methods. A matched reconstruction-only ablation shows average gains from the ranking objective, while further ablations reveal trade-offs between the two metrics.
+% 中文：在仅使用正常样本训练的设定下，DOCL 在 24 个数据集上的宏平均 AUC-ROC 和 AUC-PR 均为九种参评方法中最高。采用相同骨干的纯重构消融对照表明，加入排序目标带来了平均性能提升；进一步的消融实验则揭示了两个指标之间的权衡。
 \end{enumerate}
 % END INTRODUCTION
 

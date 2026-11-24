@@ -1,5 +1,6 @@
 # 当前实现记录
 
+- `paper_revision.md`：论文逐段修订进度、已确认格式与下次继续位置。
 - `protocol.md`：当前主表、重构对照与指标协议。
 - `source_integrity.json`：当前源码哈希及迁移来源。
 - `migration_validation.json`：合成输入上的源码迁移等价检查，不作为论文实验结果。
