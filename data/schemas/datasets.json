@@ -1,0 +1,942 @@
+{
+  "format": "MAT: X features, y binary (0 normal/1 anomaly), source_row_id zero-based",
+  "dataset_count": 24,
+  "datasets": [
+    {
+      "id": "old__fault",
+      "file": "old__fault.mat",
+      "sha256": "e185d1d423076919299efb368a7218cd5587e5b47b69de2910c14bcf5a317b79",
+      "rows": 1941,
+      "features": 27,
+      "normal_rows": 1268,
+      "anomaly_rows": 673,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "784d774dff766748eed1f8bc9babc06c9b963802804710760c47b59161b26fc0",
+      "y_sha256": "e6bcd0cb45a35ee73470f27bc829c45ea8ecd4a633df5f6623eba5af9f558d5f",
+      "source_row_id_sha256": "9d84a8783a8a8f0001092db6715782f4ed6eaa70f200ca84febaf02194e6559b",
+      "normalized_x_sha256": "e71b3d402f24448aad2b80e50565e06bedcfcc0e64d83dad2b0d6077a7bfac26",
+      "canonical_npz_sha256": "d2a28e15f320a0d79c54ead18526e357f2592f0a5916d667d813249fdd38a719",
+      "source_collection": "ADBench Classical",
+      "upstream_url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/12_fault.npz",
+      "label_definition": "The supplied binary label is retained. Original-class mapping is not established by the archived provenance.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "09723fee02ecce9ad5009907e414ed3cacea64c963f0bf9ebe56dfba069d55c4",
+          "test_indices_sha256": "a3bd2b62ad26ad8a3997b5ee7c2a555041e8146ef10c4de7c1f989ac9c9b7106",
+          "labels_sha256": "e5afd371d70b0ad636915f45d5ff7683b6bb3e91501812a431da412edd5c7720",
+          "archived_npz_sha256": "ba4bcb4b117797a5ddd0121f4696fdb0a202852b98c4a086d51a611f71df453b"
+        },
+        "43": {
+          "train_indices_sha256": "712419a1bccf5b5c081e2102e8ad4924b278df83a3277bce7ef4394d8370ff29",
+          "test_indices_sha256": "66ff6acbad95c711714b19a75b4e0ebd0ce8483b754c15d9dccf49a3ea568826",
+          "labels_sha256": "e5afd371d70b0ad636915f45d5ff7683b6bb3e91501812a431da412edd5c7720",
+          "archived_npz_sha256": "3e31a0db8d7be787a0843fb20fe6f2d4925fe5f36393d3e3093fa364a830bd4a"
+        },
+        "44": {
+          "train_indices_sha256": "283f6ec0ba2f98fe3566e75318dbe008cf4bae443e09911309180fe144985e0a",
+          "test_indices_sha256": "86c47bf31386539e7c3e3e028659696a3f433075e005402407d9719b8b581e5a",
+          "labels_sha256": "e5afd371d70b0ad636915f45d5ff7683b6bb3e91501812a431da412edd5c7720",
+          "archived_npz_sha256": "92bef1114249a45138984d6a0aac062b16d4f76068b509935154f29ebce09178"
+        }
+      }
+    },
+    {
+      "id": "old__glass",
+      "file": "old__glass.mat",
+      "sha256": "fc7b8fc01bdce5ba15dd9d9a5ea4bbeabb72a6ec2a2a99d74c877b597975a85e",
+      "rows": 214,
+      "features": 7,
+      "normal_rows": 205,
+      "anomaly_rows": 9,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "293c80c34e8384f2d2663330d6bc6b401eb83cc72ae2ba815a0d6f3f9e2a506e",
+      "y_sha256": "030cef5cecbb32a15ea05d53b04f0df5eb719790a4613ee840ff1cc188dfc42d",
+      "source_row_id_sha256": "9084ecbea3e0b5015a563f787755eec578aa3f4c2f6357b80de20637d4165637",
+      "normalized_x_sha256": "84e77278360d8c2fce4aee3c91fed06e28c967b933024f1a13de5f1f94f6d550",
+      "canonical_npz_sha256": "5eff5d447fb956a91d3da91090efa55a52210fc17bcf464b3ce41e33d260fcc1",
+      "source_collection": "ADBench Classical",
+      "upstream_url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/14_glass.npz",
+      "label_definition": "The supplied binary label is retained. Original-class mapping is not established by the archived provenance.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "a4d0a462859b779b301ab8040b5b6c5718a0806c975db5164bc288c33974519f",
+          "test_indices_sha256": "73276a43ce61b6c98e76e4f5f3cc21cbff9b75defe4acabc51798eff291f5125",
+          "labels_sha256": "610dbae3287926c8cc32afe97147d5087c0149f63c4fe7edadd741b4eb355eb2",
+          "archived_npz_sha256": "68f64646b55a94d1f6990bdfc46e2c22880570de41ca078aa0735bc15e6cf908"
+        },
+        "43": {
+          "train_indices_sha256": "39215c4c483de68640c016ad3a8c6bea9c6da5d95a4366f8f54e8f621d8be79a",
+          "test_indices_sha256": "de83f818f1fbff401954cdb725f908acf63dd672a0255204cff23659a3dc4e5a",
+          "labels_sha256": "610dbae3287926c8cc32afe97147d5087c0149f63c4fe7edadd741b4eb355eb2",
+          "archived_npz_sha256": "8254e073804ce1577a62c6379fe918145738ebb25e48475ad704abd1f87f453c"
+        },
+        "44": {
+          "train_indices_sha256": "fca6333391b20e123ede9a016cd996160f24fbd131982c7c0ba1512fb621fad4",
+          "test_indices_sha256": "c9dcb11b796175360639f75555afacaae35989dd4057474dad2236335431e16b",
+          "labels_sha256": "610dbae3287926c8cc32afe97147d5087c0149f63c4fe7edadd741b4eb355eb2",
+          "archived_npz_sha256": "c84d5c1869d11a8f1ade71e4aa37f1cfd3aa97fa365894f870e35e95ef72e5de"
+        }
+      }
+    },
+    {
+      "id": "old__landsat",
+      "file": "old__landsat.mat",
+      "sha256": "7bfdf296d513870bae8258bf4eaa8612e4f4942c2daf05b71b591748e9600386",
+      "rows": 6435,
+      "features": 36,
+      "normal_rows": 5102,
+      "anomaly_rows": 1333,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "58e08438fd56d980973498cd59d20748cfebcac5d75fd25255f9598a192406ce",
+      "y_sha256": "79986d205a3c5f50908cac0334571d22297a7c093ed971fbc4baf249b398b228",
+      "source_row_id_sha256": "9c515be2187d7b41cac04247f90227f61ec64acf5dc5a4e37f6b6cfd17457499",
+      "normalized_x_sha256": "c09a469df4fe0c5af5159e177a04b427f4a2b3b55d5a5f8c7ecd399249cbbc18",
+      "canonical_npz_sha256": "4268baae7da98225acf0f1bf3274efad623e514fe37e1992e7c8f02786b1c07f",
+      "source_collection": "ADBench Classical",
+      "upstream_url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/19_landsat.npz",
+      "label_definition": "The supplied binary label is retained. Original-class mapping is not established by the archived provenance.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "0856ec59f40d0bbe26df1623f2feb28907f772d5f3de4a334ec9500795be6c7c",
+          "test_indices_sha256": "639674bfa890db8ae89bf26e2bbc74fa9a02c1c02cbc83c971cbdf24ce107910",
+          "labels_sha256": "9825a6e14fa403da7577a8f2f97fd6ca7d426441abc4df3727fa2664ed36d09a",
+          "archived_npz_sha256": "1cdf32b8dbb93e852e973c53cdaef512842fa174d3cad7f824b55f2fe90a0d21"
+        },
+        "43": {
+          "train_indices_sha256": "a2d65ea2c5be86080737074dacfadb94ed0936de856c3a861c4cfe6fe77ed152",
+          "test_indices_sha256": "302bb71de85af241bf774ca72a79ab4a4cc52938b0b2963977325033760b2d9d",
+          "labels_sha256": "9825a6e14fa403da7577a8f2f97fd6ca7d426441abc4df3727fa2664ed36d09a",
+          "archived_npz_sha256": "99123c0668373d19c2013976b819ee91c4665ac229de66920ccee2a806011c7f"
+        },
+        "44": {
+          "train_indices_sha256": "7df3105de1feb28cda7582426e5f78fc66e294c484458ec6ce891cf9c6b6b6a9",
+          "test_indices_sha256": "b17d759a4de8c84bacef4252d1808e00e6f11f605ea818af7b08ca1d7b2eb109",
+          "labels_sha256": "9825a6e14fa403da7577a8f2f97fd6ca7d426441abc4df3727fa2664ed36d09a",
+          "archived_npz_sha256": "0118326116d3ca85a28514ef1f1d7c7367d2030c7848a698b28af2110882253e"
+        }
+      }
+    },
+    {
+      "id": "old__letter",
+      "file": "old__letter.mat",
+      "sha256": "b3fe92a6828ea475f3d0114b42ee54d369446ddae68de8104119da2e044ca521",
+      "rows": 1600,
+      "features": 32,
+      "normal_rows": 1500,
+      "anomaly_rows": 100,
+      "x_dtype": "uint8",
+      "x_order": "F",
+      "raw_x_sha256": "26a70c8a13d4590aebc1e991b19881548ee27db5025ef1d708183e9b278b461d",
+      "y_sha256": "6a3df8232178ee0deefaf0fec882a351e64826c9ead54244161219c7fc1aa731",
+      "source_row_id_sha256": "343d500edf9426c995449782e4e865bd3add64c9b366ee76d7a288fe1ca32e7e",
+      "normalized_x_sha256": "bca9af3eb2da78b6705df216073a731bff218dbd1878626dbd04f2555f746d69",
+      "canonical_npz_sha256": "ccdf68d39fd8b9a66148ff88f4a69ababa3f5505e1a173de238d10f6bb830233",
+      "source_collection": "ADBench Classical",
+      "upstream_url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/20_letter.npz",
+      "label_definition": "The supplied binary label is retained. Original-class mapping is not established by the archived provenance.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "177bf04b8974e012e5297c526aaeae8bf019cabefc7abcb615303cf13d0984cf",
+          "test_indices_sha256": "e968e2a07b1899d20ceb31e665c5dcae5a18421eb98779338ac79e3204bbf156",
+          "labels_sha256": "f8a14e28b0d9e6d2ba35dcb2d749a9712ffb8805260dc228e129197df04562ef",
+          "archived_npz_sha256": "04d21d4c23af1292b3cecd44894f85d19dda433fbfb28fdb1a27f8bc340d32e9"
+        },
+        "43": {
+          "train_indices_sha256": "ead2fe00a6d96e4a8196e78ff07d0fedb49923c85e303cb6ce9da699a6f96254",
+          "test_indices_sha256": "a96e80f3857f3837d14a6f0fc14cfd82c974b6e597ca508b1234dd2094ed5389",
+          "labels_sha256": "f8a14e28b0d9e6d2ba35dcb2d749a9712ffb8805260dc228e129197df04562ef",
+          "archived_npz_sha256": "c063c79766b7eab52b4d4096c8667bf62d31d759566c44e042e3ba171a3c4f8b"
+        },
+        "44": {
+          "train_indices_sha256": "66217d10f1b6b3492af6a5a7c5281e175c3371964bfb731874cabcda430657b6",
+          "test_indices_sha256": "2b2ce6e5fcd34b034e9a3fff3834bd5c224d7693cf1ba440d403df61e550da6f",
+          "labels_sha256": "f8a14e28b0d9e6d2ba35dcb2d749a9712ffb8805260dc228e129197df04562ef",
+          "archived_npz_sha256": "bb713bb729d665f6fc48f08eb2ae38795b26d486dc458eb1fef3faaa68b4be1b"
+        }
+      }
+    },
+    {
+      "id": "old__magic.gamma",
+      "file": "old__magic.gamma.mat",
+      "sha256": "1b44dffda6546e25d5680702a7c81f028ec430012f2132ad27d149baa34593e9",
+      "rows": 19020,
+      "features": 10,
+      "normal_rows": 12332,
+      "anomaly_rows": 6688,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "cec8381a05fcba5729fa906cc26bbb7bc024590139add68f4dcbc30df9ce9fd0",
+      "y_sha256": "26a66963b658f60f448727f779bd9375470fd0b7a8dbddbd17e65081f3ee56b5",
+      "source_row_id_sha256": "ece6a5432af5e0d0cc97f788a2ab15604b1af3d3211f6aa98cfdeb0d45e9fe15",
+      "normalized_x_sha256": "87ae3aed9ee3c032bb240bf94c4fa4936326882b4aa4319ab7c638543cbe9a68",
+      "canonical_npz_sha256": "ae8c37ed03b89981dc78bfd20dd633843d3162d3e1e418f0ea8a34f5d88de146",
+      "source_collection": "ADBench Classical",
+      "upstream_url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/22_magic.gamma.npz",
+      "label_definition": "The supplied binary label is retained. Original-class mapping is not established by the archived provenance.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "04f4853d9afa901165bcdb75e3379a66eb6a9acfa132c69da119f590cb9bca5b",
+          "test_indices_sha256": "4b7a88b7b24cb0e233f0def7d9432e595f4e70c242f85a8c18d768885822e213",
+          "labels_sha256": "857cd7c6a251e9bb66d2ff68f759ffb0f390f758913a98f2817c037444a521a0",
+          "archived_npz_sha256": "47bfcbabbfcb1069489175659d3c749899c5905d92ed283c74dcd045263261d2"
+        },
+        "43": {
+          "train_indices_sha256": "f69c77f92b08d877406e1fb302a665c63e586cefc81fb5a52ed217525c347649",
+          "test_indices_sha256": "40a9009b4d6a9888d1f3326d7126d45438035f7da4df15970866c8ebfa555f33",
+          "labels_sha256": "857cd7c6a251e9bb66d2ff68f759ffb0f390f758913a98f2817c037444a521a0",
+          "archived_npz_sha256": "d4524047b21cef40463082e253b95b213643b64af87f31bf0c4e8019495e5b2a"
+        },
+        "44": {
+          "train_indices_sha256": "4bd0c1bbae652929f6bc79b3ba0795b7418457f27a8c97cc62c9a9ff452ebc47",
+          "test_indices_sha256": "0220911b8b1d9eb8c6ad65944f3001dcd873a703287f625c81023fb9d89379b6",
+          "labels_sha256": "857cd7c6a251e9bb66d2ff68f759ffb0f390f758913a98f2817c037444a521a0",
+          "archived_npz_sha256": "dcd3c1831e7e130ea85854ec8918cc7ddaad224ee6b0cf3ccb21ebb40aa59a3e"
+        }
+      }
+    },
+    {
+      "id": "old__mnist",
+      "file": "old__mnist.mat",
+      "sha256": "9073f33b37ec4b773a6b535d613ffde2a7a5a1ccb991c3794f26f4ba07f6925d",
+      "rows": 7603,
+      "features": 100,
+      "normal_rows": 6903,
+      "anomaly_rows": 700,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "607211864d40db92e8be52d3c4cacfeb21292da97093fd17adc6227c8f9a5389",
+      "y_sha256": "cf5efbc131b768b804017f1201f35bfc945f75aac15fe99b59c79c61c37608f1",
+      "source_row_id_sha256": "8f17d3f5c6eb1646a1e96f9463a7b3f4f9ee0e082b96ff28261fc92a2e205c99",
+      "normalized_x_sha256": "a69f8f1a2b1fb1b9000eb8b5562f706934d01a40d06e5c44ba252f715666600c",
+      "canonical_npz_sha256": "c88a97311b51efd3aaa2e21a667beadb2e46c7e1b72458062a5ae11b9523f124",
+      "source_collection": "ADBench Classical",
+      "upstream_url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/24_mnist.npz",
+      "label_definition": "The supplied binary label is retained. Original-class mapping is not established by the archived provenance.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "b40c975e621e19cbc9165327b5ab092bef4a1f4ed5fbdb97dce61465d4bef061",
+          "test_indices_sha256": "f33eb71e431ba66ca1df58ffbd200701cb1c495d50e2a068c2d5c6b745820470",
+          "labels_sha256": "dd0a0cea631ab7cc9dbb1288435d7b62e78a16f96147e86d6c79052d41f50af0",
+          "archived_npz_sha256": "fbd303b2f2e4edc08b8b78d583be4dd1ec98a17a51c9815f1f8cdc3b7a22e32a"
+        },
+        "43": {
+          "train_indices_sha256": "4119d3bf6c75fa59cbea777d583dcd79c00e7d7e3c2399c03dcb0f092b1d5430",
+          "test_indices_sha256": "328895e3554c96d5269701f46904b35b293039da04f13a16702df5d31259168f",
+          "labels_sha256": "dd0a0cea631ab7cc9dbb1288435d7b62e78a16f96147e86d6c79052d41f50af0",
+          "archived_npz_sha256": "80c42173da4859083809d6f5773e87d334ce98e9399cc42eafe595415fdb5bdc"
+        },
+        "44": {
+          "train_indices_sha256": "17c56da66b50377082a4afbb761e3b7832125c16a196b255599845566af54eb1",
+          "test_indices_sha256": "d9bf90d5b9fecea6dc5f899bf71e8cc2606a4741f745ff706b4621dbbe1f4207",
+          "labels_sha256": "dd0a0cea631ab7cc9dbb1288435d7b62e78a16f96147e86d6c79052d41f50af0",
+          "archived_npz_sha256": "7e5892bdcef6435a342f553a78f0aad1e624b29321d188c6180f09a93f8dfdc9"
+        }
+      }
+    },
+    {
+      "id": "old__optdigits",
+      "file": "old__optdigits.mat",
+      "sha256": "59abfe1ca5c386c2fb197efb6dc9af7c54306838da95bb543d8619800a1542fe",
+      "rows": 5216,
+      "features": 64,
+      "normal_rows": 5066,
+      "anomaly_rows": 150,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "1cfdbd21f5dabee8048338581e853dcf2565728279d5a6dbe900a9497bb5a906",
+      "y_sha256": "37deecb0b46c5dccb3679689bc1097f4ca192142dce71d055d33854a2ae965ec",
+      "source_row_id_sha256": "235699dac72f76b197a882348bc6df0201eaacb4b3575e1e1ee399ed1a319f08",
+      "normalized_x_sha256": "e899f319e196056e8dd735297e7a6f30f4c0cd7f7819c7922fb2ddff31013317",
+      "canonical_npz_sha256": "e614eae58885ffdf56475856e1755a333f5384a20b799c444498ae9f65ed3c27",
+      "source_collection": "ADBench Classical",
+      "upstream_url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/26_optdigits.npz",
+      "label_definition": "The supplied binary label is retained. Original-class mapping is not established by the archived provenance.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "b7f7c836f805b2286719a4ca344010594a7887049ab9cb65bbc928ad7487e00a",
+          "test_indices_sha256": "a6365659632e3e7d07edfae579c2f788d59cdb5fbc125d3b19591981aed66d88",
+          "labels_sha256": "03a7750295f236465399788d043e814c7cca1978db65d1e1d20ec3bd40b11925",
+          "archived_npz_sha256": "a6b80331dda9041825e7b8cf16a745a3a4ba834e4abe4d1bd336168e746ea7ac"
+        },
+        "43": {
+          "train_indices_sha256": "fee9d66a90d8994f66e4596c00e792848f3d20d01ba892e955d2ef69b55abf07",
+          "test_indices_sha256": "fb5bec25ed982e1280338d2910bc73d333c4c0e25f32b03d73b03359495b1557",
+          "labels_sha256": "03a7750295f236465399788d043e814c7cca1978db65d1e1d20ec3bd40b11925",
+          "archived_npz_sha256": "6e9e7a0dd15337dfc52321e83fdf0534ed701ab81a17b8d812c8a786ac8ce98e"
+        },
+        "44": {
+          "train_indices_sha256": "2c3648a554e5a9dd14b4ef9ede734cfb6ecf1692abea518382530566bd5b4fe7",
+          "test_indices_sha256": "f4fab2c414a758db7c11bd2035f90790bee6a48151d489f5fca4d0ee7794f6a3",
+          "labels_sha256": "03a7750295f236465399788d043e814c7cca1978db65d1e1d20ec3bd40b11925",
+          "archived_npz_sha256": "b848a97d238d76d71415834546568a5ec84542393ee61efd80c2efaa8a701d8b"
+        }
+      }
+    },
+    {
+      "id": "old__pendigits",
+      "file": "old__pendigits.mat",
+      "sha256": "dfc3de12b953d03eb7bde350f257b6613ff605147b4c56ffd8c2840356cd9026",
+      "rows": 6870,
+      "features": 16,
+      "normal_rows": 6714,
+      "anomaly_rows": 156,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "d658bd1f887b7033d5f3dad24f3387615f8b5560ab4f86611af58c7993ca992a",
+      "y_sha256": "bc0ef8b99e413098755905197fbdf3a86e62b9aa34c075d1d0d572dd2296a40d",
+      "source_row_id_sha256": "9bde62aabfc87e747d4143a011295072b757dd42aea241c1312ab693cbc668ac",
+      "normalized_x_sha256": "d01d07ec5541d9e32fda370fe9742dde1e8963a4da5c8881d11418abf3ae083c",
+      "canonical_npz_sha256": "b0e8a4743c4d96dc78fae9dd9158fc0ef9643efccdafb515687a54d80b666da1",
+      "source_collection": "ADBench Classical",
+      "upstream_url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/28_pendigits.npz",
+      "label_definition": "The supplied binary label is retained. Original-class mapping is not established by the archived provenance.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "7701cb06f9a1436cd04df63a78eccbfe6475e691c89bb111cfbe20e58b65da1e",
+          "test_indices_sha256": "8fd28557453311a5240e34d25c11b91b7f66f8ef0c08c7b6fa2df85a20f0f55e",
+          "labels_sha256": "f05674af2bfb98b9b41f885e5abd4b7cd535e773e6e893f52cafa2991a12c6e8",
+          "archived_npz_sha256": "b2210634ccaf3a0c53033a7738535b4cdf9c6503b2c6b8f0edb1918b7e124bf4"
+        },
+        "43": {
+          "train_indices_sha256": "70f7104b1890b8a74ae5a82b1a4ca3ed2e8902d75c1da6fb8843c8755a5f400d",
+          "test_indices_sha256": "93863b628fb80ab40697be6489037b8930f94eec67762836cb1853e433457b85",
+          "labels_sha256": "f05674af2bfb98b9b41f885e5abd4b7cd535e773e6e893f52cafa2991a12c6e8",
+          "archived_npz_sha256": "f4c0d925495950c3531280927b58cff1f2d3321dea1c2a94416cdd02204aa3ab"
+        },
+        "44": {
+          "train_indices_sha256": "350e4e076fb053b896a127cc25e4afa5833aae4b6e7e4075f79de628f1f7cb36",
+          "test_indices_sha256": "c98fe9dbb762572a8ec8c8f293fcbab74f8cccb258a2319863b1b4d1ad80c4cc",
+          "labels_sha256": "f05674af2bfb98b9b41f885e5abd4b7cd535e773e6e893f52cafa2991a12c6e8",
+          "archived_npz_sha256": "24a132c1b5b488f37dcad8b42ac311d17a6012b9e9d40cfd672283bffbfc7e9a"
+        }
+      }
+    },
+    {
+      "id": "old__speech",
+      "file": "old__speech.mat",
+      "sha256": "23875b6473e7efe6b0a20cbe32c9441270ab3a860e0a4f99494252d8a5895b19",
+      "rows": 3686,
+      "features": 400,
+      "normal_rows": 3625,
+      "anomaly_rows": 61,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "e1d8c6d05c54ca058815be277225d396e16a900bb0055d9e205500e8428783dc",
+      "y_sha256": "0057b36461c66de5da528169fddef572166e379efe8c0a7bec886d7c276bb093",
+      "source_row_id_sha256": "cbdc0ece4b9711ecc73479d09b5acdd49ec15a1b9be46fd76448268461819782",
+      "normalized_x_sha256": "7ce5c924152bf2676ebe6e67548c29b86083026ea8bd73fc91e94c1941f2f890",
+      "canonical_npz_sha256": "f800eed962d0a960f9b06b72a5c883f33cf481c8d5da01aa7ebe2770ecbf0949",
+      "source_collection": "ADBench Classical",
+      "upstream_url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/36_speech.npz",
+      "label_definition": "The supplied binary label is retained. Original-class mapping is not established by the archived provenance.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "6c557d1910c8c459aab3e947baca56988411ac1b1ce01e3f273594d3e7aee1d0",
+          "test_indices_sha256": "e155ff6517d15346d2f3b28df3037a01d38d094579fa7560cda8c640a82e4f94",
+          "labels_sha256": "603ba903cd5bfafa97f9d88f7521ae485a59724b431ecb903352105ab3317f49",
+          "archived_npz_sha256": "b121de727fb4921a5e0aa913cfe6a8ff4f4cf582e4bba35156849b7fa9cef1a5"
+        },
+        "43": {
+          "train_indices_sha256": "6ee0b4522fda9524f9bba9ccde906a906936b464aae4b0aedf37aeabf64bb047",
+          "test_indices_sha256": "8ab7941d15842cf7029d294414a0875e89928aa3f21fb58f82440b6093b7333b",
+          "labels_sha256": "603ba903cd5bfafa97f9d88f7521ae485a59724b431ecb903352105ab3317f49",
+          "archived_npz_sha256": "870daf35035390cbf7eac94b3354ed47a446ba0897b368d63c3a57a733afd5e1"
+        },
+        "44": {
+          "train_indices_sha256": "eeb791abf374564ac56add05287d416e1a5bb53583525a72f15ce28b00a30a42",
+          "test_indices_sha256": "058ad0a569d09c127bfff9037b4c845c8811822d90026683899204fd17818d2c",
+          "labels_sha256": "603ba903cd5bfafa97f9d88f7521ae485a59724b431ecb903352105ab3317f49",
+          "archived_npz_sha256": "6b396c1853fe53da391025137c55a29d450183e2311cf094097d10fc4794a21a"
+        }
+      }
+    },
+    {
+      "id": "old__vertebral",
+      "file": "old__vertebral.mat",
+      "sha256": "39444aa5c021f3e6bf2fe0420e7d2940c60611419bd762e0ffa91c5f817b0446",
+      "rows": 240,
+      "features": 6,
+      "normal_rows": 210,
+      "anomaly_rows": 30,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "1b1df61050746e8b141231519b047bd871a68d3beb908d0d67ada01c47b4a43d",
+      "y_sha256": "9ff4c5f26dbd3b2c07bd89e039f86f6fc09a05c7578d88154277b07d81afc910",
+      "source_row_id_sha256": "7665d96fa931a4044c006494c2416185a206d7745973f0051b0fc94522a9068e",
+      "normalized_x_sha256": "436c4dcf79e964fb9ec1892684d2f37f9330ad2535a4f6eaa5cc9ba9f72c0c6b",
+      "canonical_npz_sha256": "e3dfe47940409972b5af3ff4f118b0245ad8f037f9e09dfd90c0144b844e1c83",
+      "source_collection": "ADBench Classical",
+      "upstream_url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/39_vertebral.npz",
+      "label_definition": "The supplied binary label is retained. Original-class mapping is not established by the archived provenance.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "45e30b31d44fe885b795eeb87670ac9824d2c70ad5e805bc29ee2f8b63b5b62c",
+          "test_indices_sha256": "8062138177d51c2566150c169268b3c2f613da03cd1460ff1e6200d591cbfaad",
+          "labels_sha256": "b4d57336e441942fd0d60c24b634945321da50c6e4e3aeb41e4db3cf4fc2bd67",
+          "archived_npz_sha256": "12c60ec5d2fc0ba69f2dc1da7968f5a2b658427efb308e2212acd4ae29b54e18"
+        },
+        "43": {
+          "train_indices_sha256": "afa056e4bb8d0f319abf13e0ce32050d3b93e7271661248201a9b8e95653fd29",
+          "test_indices_sha256": "5aadd2db6ee172d3dd2e11c04c18a9a6028e2b41f8205c9a3b1003690961708a",
+          "labels_sha256": "b4d57336e441942fd0d60c24b634945321da50c6e4e3aeb41e4db3cf4fc2bd67",
+          "archived_npz_sha256": "bcb0379fcdfda6024c8ca3579468518742b151b549432b2a3b1d45af1d1ab752"
+        },
+        "44": {
+          "train_indices_sha256": "14bd40eb7c2b2398e627585b8359cfc7cde1670bfbe676fc9d2305d6733d7844",
+          "test_indices_sha256": "37b027dded29f133ccecf74596410431df2b09664bc4afe543d54463b3df6439",
+          "labels_sha256": "b4d57336e441942fd0d60c24b634945321da50c6e4e3aeb41e4db3cf4fc2bd67",
+          "archived_npz_sha256": "d566158f30348cbbfbf84d3a8a034605cbd5cbd2fad1fb50f6ee7907078780cd"
+        }
+      }
+    },
+    {
+      "id": "old__vowels",
+      "file": "old__vowels.mat",
+      "sha256": "045632f2a75842d2ac36b87b0a6c59260c5616066bbfd9576508ddadbea124ea",
+      "rows": 1456,
+      "features": 12,
+      "normal_rows": 1406,
+      "anomaly_rows": 50,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "11e4fb2cfd51d0affcede02d2e179a74413b58a6ffc6bea813c51b675c6a82b9",
+      "y_sha256": "667c6e83365cb130dba84678ee0b5f469b56139dbb79c98518fbd3eb5b6e0d89",
+      "source_row_id_sha256": "1bb190dac8b912cfa090929bd4f32584ea9a263dddaf56f9b5a84a15c7e27f30",
+      "normalized_x_sha256": "430399c4a012dfc6bbf8c9336804d3bd8a5db65dfebe4bf3348ab65078c51f0e",
+      "canonical_npz_sha256": "98016c64c7ff06d263593199d69e328f721320feb4eda8f80c235f091f07fd00",
+      "source_collection": "ADBench Classical",
+      "upstream_url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/40_vowels.npz",
+      "label_definition": "The supplied binary label is retained. Original-class mapping is not established by the archived provenance.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "91fd632ee8c2d0053b0f2fc5b21f7edd4fd6ca5fa33fe5ce1e790f534de1a161",
+          "test_indices_sha256": "41983d344a32ba437ca98d5b5d75577dc960de684fe306c090dc878838f3cc4a",
+          "labels_sha256": "c0d0a17f4a1b34ec6c046c2cba0c90f92f362415151407cda96af138751a7493",
+          "archived_npz_sha256": "36d57369b2e92cc99a6f049bc7ca345f8db6181d25537f1532a8a6b7a7994580"
+        },
+        "43": {
+          "train_indices_sha256": "da98b8ebb2de5e5e0e2ddb65dfcf1d9ba6a914af06c348889610002eeca17577",
+          "test_indices_sha256": "0c7dba1bee0c1e8e61dc7ebed48e818f5697e1a6bcb018921fc61d3dad163713",
+          "labels_sha256": "c0d0a17f4a1b34ec6c046c2cba0c90f92f362415151407cda96af138751a7493",
+          "archived_npz_sha256": "f2b7a746648932c2ef0832d20bbd4197b93f2ab7ee9e1ed078ae3da7736d786e"
+        },
+        "44": {
+          "train_indices_sha256": "f8e3cef384b7c4689cd110fcbfd89a580b704f2916d8ec5bc0563a78925768e4",
+          "test_indices_sha256": "11e94e35bb1a2f7137988f9cd88247c372cd1726d311f0dd93b09826043e6b29",
+          "labels_sha256": "c0d0a17f4a1b34ec6c046c2cba0c90f92f362415151407cda96af138751a7493",
+          "archived_npz_sha256": "a677f75a7eaac62a60bf8be9c9fa523182ede88d0d439dc56c4e83a822d0b2df"
+        }
+      }
+    },
+    {
+      "id": "old__waveform",
+      "file": "old__waveform.mat",
+      "sha256": "ba0fa46a972bc938c693f9f019e984474d2190d1a1ae37b2f257c750944b0ccd",
+      "rows": 3443,
+      "features": 21,
+      "normal_rows": 3343,
+      "anomaly_rows": 100,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "021988b9cb05542881d05312c3cec88f477fd4e839f11cbba956845f0134f7c3",
+      "y_sha256": "f967556611c2c3e4b25e934bf6b10a765aeae15b409033f8cdc6e7e61f3da473",
+      "source_row_id_sha256": "aa38a77737580b796ebeaf2b1531d12b80b50a11acf3bc44baeaff1738ddc531",
+      "normalized_x_sha256": "efc2a2dc1fe44a6cbd3bbb39f5b874bf379b0f67116d8318c94a92b118fb428c",
+      "canonical_npz_sha256": "26cb65d74d50da54627e8b3d1364e763e404c4d0f27f2d7f7468a1a88717781b",
+      "source_collection": "ADBench Classical",
+      "upstream_url": "https://raw.githubusercontent.com/Minqi824/ADBench/3dac8221081e190f157d78e93bfa8867f90d0965/adbench/datasets/Classical/41_Waveform.npz",
+      "label_definition": "The supplied binary label is retained. Original-class mapping is not established by the archived provenance.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "e07d30a65178fbb421f240d882a2b17b69063226eec823d2681a66bdcfaff7bb",
+          "test_indices_sha256": "320f0c8179c4b08224f4afe986fcdcd2ea618773570c6df5b5bb60e0af2bc0e1",
+          "labels_sha256": "ad9bfcbef03925a4bcc8328a996a74685735d58fd5cddb12a2bef38debbb385d",
+          "archived_npz_sha256": "87fdf4644302ca6b1e0386374eb5bee9caf3af63d741f5a68349df770299b1da"
+        },
+        "43": {
+          "train_indices_sha256": "c11bd5c2e33636fb3a4cffb4fca676e23528d33f750de15262e32d78366bdfbb",
+          "test_indices_sha256": "25ddea1c75424bad9cd5d577719bd7819b392b302ef390e25c4957927fa5eb29",
+          "labels_sha256": "ad9bfcbef03925a4bcc8328a996a74685735d58fd5cddb12a2bef38debbb385d",
+          "archived_npz_sha256": "d23edf0e043b994f97c6210197920b8efb3c5fc03758b9f8872e756e7e6c9499"
+        },
+        "44": {
+          "train_indices_sha256": "29c7f079258ae97d1bf9be6400e2e235f463b4d09fae75855d3e9372e2e49ffe",
+          "test_indices_sha256": "17093a7583c5d67cf7c597541569364829443717f01fa5453dc9dd27be772d07",
+          "labels_sha256": "ad9bfcbef03925a4bcc8328a996a74685735d58fd5cddb12a2bef38debbb385d",
+          "archived_npz_sha256": "29a443707a80333b0f808eedf98eff7d862e481847953b741faa9d7c41106b74"
+        }
+      }
+    },
+    {
+      "id": "yuan_mixed__aids_censoring_521",
+      "file": "yuan_mixed__aids_censoring_521.mat",
+      "sha256": "1600c39130675d995dedc6536f259885f0466ef5df289f7bd63de7a7ff384aa9",
+      "rows": 2139,
+      "features": 23,
+      "normal_rows": 1618,
+      "anomaly_rows": 521,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "3a7adbaf80e24aeae781fa1cfb7c3c56363abf703608475c22eb7eaae2bdc6d3",
+      "y_sha256": "94ded9978839b92010a76a389a18722ec86d736a58f32c28f26aa7d9f30a5154",
+      "source_row_id_sha256": "77fb30ce96dba7da664f736f18a76a7000297490bacbfeed5b88c1d19334f856",
+      "normalized_x_sha256": "6d7a9f638a278afbe35971c8c08978936c9efd98e7b378539adc71e2228e81ad",
+      "canonical_npz_sha256": "85f6abbe1fde3af9058f07c36e746527ff2ee46234ba514014749ef53dcbd02c",
+      "source_collection": "Zhong Yuan Outlier-detection",
+      "upstream_url": "https://raw.githubusercontent.com/BELLoney/Outlier-detection/209fbdba90ffbd3aa9b20de6944aaa543e012a7c/Mixed/trandata/aids_censoring_521.mat",
+      "label_definition": "The supplied binary label is retained. Original-class mapping is not established by the archived provenance.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "51066c8cea011ab90d9c0dd3554b1fe2e1e817cc96eccb8c4f2272197d36bef0",
+          "test_indices_sha256": "28e6c704b512c670853a4e2d50c2aedb33446f32892df5b8e258af815d047338",
+          "labels_sha256": "9fb55e063252c56978c369b36d5143e84b43b332157de488efe51bdf87e663eb",
+          "archived_npz_sha256": "4bd63214b7a7e2f2856a00c7ad221edee813c6637483c64962f16d59485d42e0"
+        },
+        "43": {
+          "train_indices_sha256": "3c43effd31f62c20badf256d0a373412104cda1ad11b604ed829844b9f68d418",
+          "test_indices_sha256": "46ed23c8e2237e682fe68df94c6c13d54c5b472d64422d368bbee2fa70cdb293",
+          "labels_sha256": "9fb55e063252c56978c369b36d5143e84b43b332157de488efe51bdf87e663eb",
+          "archived_npz_sha256": "e58fe2412a161ddd7e44185b0f64c4ba6bc9b5a04a1e3f28b9f830be81fccc68"
+        },
+        "44": {
+          "train_indices_sha256": "c0fb5ba2b7f3b7702f4a69394e5fc25e8fd36396c05cc93b5db8a466a607fdec",
+          "test_indices_sha256": "ef35824f380cbf53cc7bdc6c63b1f8b7c179f0cff23c557f1a2ff45e874c29aa",
+          "labels_sha256": "9fb55e063252c56978c369b36d5143e84b43b332157de488efe51bdf87e663eb",
+          "archived_npz_sha256": "730e8bd8bce6d0f172bcea3dc0600aee567e514fea61ae86b6371bb71c765386"
+        }
+      }
+    },
+    {
+      "id": "yuan_mixed__arrhythmia_variant1",
+      "file": "yuan_mixed__arrhythmia_variant1.mat",
+      "sha256": "02ad14bf3d07bb44e7501c34bb88d264183ed27611d013859fa107b73731d420",
+      "rows": 452,
+      "features": 279,
+      "normal_rows": 386,
+      "anomaly_rows": 66,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "3363b5be32e4c0dfc594c43dd65b37a9bbe1a7e0702531be4cf84f101bfa94d8",
+      "y_sha256": "08ea16fb5a241c449f3d5b012eff92ca6ca148d5a6357d82a5d865453729c5ab",
+      "source_row_id_sha256": "d97855299737985d270c9d2634123fde8848975638bd5636d7c9691645f30246",
+      "normalized_x_sha256": "d79c00528245e6aa8523f68b57c67e6c7066ede2f346af9db8a5fe9f2a0b6b1f",
+      "canonical_npz_sha256": "93237ef55a0c01e499016892931b050311d0c82adf77def929385bbd3c9263d8",
+      "source_collection": "Zhong Yuan Outlier-detection",
+      "upstream_url": "https://raw.githubusercontent.com/BELLoney/Outlier-detection/209fbdba90ffbd3aa9b20de6944aaa543e012a7c/Mixed/trandata/arrhythmia_variant1.mat",
+      "label_definition": "Original classes 3, 4, 5, 7, 8, 9, 14, and 15 form the outlier class.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "5b1482ef79bcc53eedf34ee8f22d510a31272bf770e374d0f19cdb85cff205a5",
+          "test_indices_sha256": "c72c32be830697447b7ecb9f404a8ad331fd5973848d4b7cbe25ab43438b8a16",
+          "labels_sha256": "cdc6b66ec34f097d6aaa297d0b8028456b006fc1ce3a50c17129d90748988eb2",
+          "archived_npz_sha256": "95e1009e765b14088281b7aa7f905eb1d96580e9a4d5725347dc0b49fc8c9bec"
+        },
+        "43": {
+          "train_indices_sha256": "ea1fb8494321752f4bc4d61861b267ff355c335422c9eb808729c3651c6e0125",
+          "test_indices_sha256": "960b6a0f97fd7131a88c96d0c0c1fffe7ab2d10b8d93a7442906d8f3532a05e4",
+          "labels_sha256": "cdc6b66ec34f097d6aaa297d0b8028456b006fc1ce3a50c17129d90748988eb2",
+          "archived_npz_sha256": "ac56c4f349efccdcc3208fd612c179a45f83d2a0eca71999ba383e6a5cc21597"
+        },
+        "44": {
+          "train_indices_sha256": "07ce72752e0de67e3eda40a52f87690f6f835e7cb64b6b927fe0d07d5fb24d90",
+          "test_indices_sha256": "06656ef2dbe99522e1079c3db34af86296982ffb504b96772789273284fa88e8",
+          "labels_sha256": "cdc6b66ec34f097d6aaa297d0b8028456b006fc1ce3a50c17129d90748988eb2",
+          "archived_npz_sha256": "da96d529931f8e1c41e9fac584300493be29610810f6eb48540efb5c91551254"
+        }
+      }
+    },
+    {
+      "id": "yuan_mixed__german_1_14_variant1",
+      "file": "yuan_mixed__german_1_14_variant1.mat",
+      "sha256": "3e64d75ace0e27063edf926e03db9d807f08f7532bbe3a86625cacf75d4c1b71",
+      "rows": 714,
+      "features": 20,
+      "normal_rows": 700,
+      "anomaly_rows": 14,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "da6720a67583416c6f98a759f84e7eecfa98cbf9456f9cdc269538d67468ba42",
+      "y_sha256": "8892babfb1057183e2c78cdf2bdeecec9cabe6fb9d23c5bc5789d531a5a8d847",
+      "source_row_id_sha256": "ad128ef9d02f47a312bd73bf65c1bb5d7f368fffa888de6e5636e0f477bde64d",
+      "normalized_x_sha256": "335840c99eabf6163a76eef05af7da0ffd8feacac53ccc463cb6dc430e4f35be",
+      "canonical_npz_sha256": "94b4ff3c145a30268a088a0a89ef333ce1dd8e1cec0b09fc53dfc29bfbb93716",
+      "source_collection": "Zhong Yuan Outlier-detection",
+      "upstream_url": "https://raw.githubusercontent.com/BELLoney/Outlier-detection/209fbdba90ffbd3aa9b20de6944aaa543e012a7c/Mixed/trandata/german_1_14_variant1.mat",
+      "label_definition": "Original class 1 downsampled to 14 outliers.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "ec9ea10469606d366d90384bfc52b01d5eb0547090b0278409081d8abda25836",
+          "test_indices_sha256": "ea914bc02324df96483b71181b872623fc026cd8b4c16aed10d98f9494bce3b2",
+          "labels_sha256": "1c1bbd8b6153b1ba52e9baf56d145b04172b53c2151ca9835eb05ed8994db348",
+          "archived_npz_sha256": "dfce1e4407d1f0c94415f8a720df048ab37761296c3c18b256ce1e12f455c55d"
+        },
+        "43": {
+          "train_indices_sha256": "46bf3f25d17216e0410d740d6e808f48b849a715824690c420f01eb51365cd30",
+          "test_indices_sha256": "b3bace2ac2deeaab0f94556a89bfcf600597f20fd025081a66d09fb193783892",
+          "labels_sha256": "1c1bbd8b6153b1ba52e9baf56d145b04172b53c2151ca9835eb05ed8994db348",
+          "archived_npz_sha256": "c4d75ab58e13f694f8c9e523cadf12e843dea61d27ed3bbe461b89105e5c4a9b"
+        },
+        "44": {
+          "train_indices_sha256": "fe6ac2d93b27166d0088b2945a25d0a98cd616b4de1ae54551d52398ae5f2ffc",
+          "test_indices_sha256": "e36498e8d7481d702661e6636d4fb4667da34d0baeba812da3882c8ba9ae828f",
+          "labels_sha256": "1c1bbd8b6153b1ba52e9baf56d145b04172b53c2151ca9835eb05ed8994db348",
+          "archived_npz_sha256": "569f0d5333ae77fc4398853efc8b800e476832ad2a42cc501616a72ade2154b9"
+        }
+      }
+    },
+    {
+      "id": "yuan_mixed__horse_1_12_variant1",
+      "file": "yuan_mixed__horse_1_12_variant1.mat",
+      "sha256": "ee2eb49f4f5b2f3011c3285445382a96efb400c8dde858c38cef9bf7b9f9cf0e",
+      "rows": 256,
+      "features": 27,
+      "normal_rows": 244,
+      "anomaly_rows": 12,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "58fd665523e6e7a6b49bbe3b945380298952a4b03003c6f85cc8afc8d0159d1c",
+      "y_sha256": "0de73b4cfdd220160a9f2773f33cea40540d5937a3b33affba786b1c8095770a",
+      "source_row_id_sha256": "bbd330b12e8159e117376ef24fa106413bc9fc18032a0d43e95c5dae5e47953f",
+      "normalized_x_sha256": "e5190138af5d721dd0b8f86bac667c6fcc3ef55b2de3ceaa0c15d4515785ce02",
+      "canonical_npz_sha256": "b9bbe0c2596679168711d99f274e659d6f7a9c2a135998096e0978c23bfb1e04",
+      "source_collection": "Zhong Yuan Outlier-detection",
+      "upstream_url": "https://raw.githubusercontent.com/BELLoney/Outlier-detection/209fbdba90ffbd3aa9b20de6944aaa543e012a7c/Mixed/trandata/horse_1_12_variant1.mat",
+      "label_definition": "Original class 1 downsampled to 12 outliers.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "eb592a4bc6d373cfa58d7bca33c6512a854e5bf2eb3a6a728a28764ef6cfde67",
+          "test_indices_sha256": "f0650e732aed83052e926059eaed05090eaa4677f37403ed6d680504f1047366",
+          "labels_sha256": "ee9f4392c2ad0bb28b0821d0808de37657635c7f36303566313bc567eef664ac",
+          "archived_npz_sha256": "35f5fe3875eb89d056357cae589d21b75f4309119bf53c566b5ac60f814d8732"
+        },
+        "43": {
+          "train_indices_sha256": "985c21b22ae3228542d8fa127324abbb3edb43875fb9efe4fe9b43e92ea2acf8",
+          "test_indices_sha256": "92d1abd7a0e51aeaae46aac76af1950e2cd2190ef42848218cd06e6f9b65b56a",
+          "labels_sha256": "ee9f4392c2ad0bb28b0821d0808de37657635c7f36303566313bc567eef664ac",
+          "archived_npz_sha256": "ee419bf9171f61de44261dc13b68b35557b2743f3cd3c4f17becb198ce15cc05"
+        },
+        "44": {
+          "train_indices_sha256": "3536261da0595216600a180db8d0f3fa9a92d7fa9ac57c419673a5f03a6bc61e",
+          "test_indices_sha256": "ebe783bc1c49d1ec145147355862c941b032331cadf299eddbe729860c52e097",
+          "labels_sha256": "ee9f4392c2ad0bb28b0821d0808de37657635c7f36303566313bc567eef664ac",
+          "archived_npz_sha256": "3538ea9ba238528c086f106e65d6a7b85f90bf9b1a712e2914ed75869dac9111"
+        }
+      }
+    },
+    {
+      "id": "yuan_mixed__nhanes_age_364",
+      "file": "yuan_mixed__nhanes_age_364.mat",
+      "sha256": "69f1e5bdac7113bd443674d9fe720543c2542fe2d8162278d8196507e9859a6b",
+      "rows": 2278,
+      "features": 8,
+      "normal_rows": 1914,
+      "anomaly_rows": 364,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "916ed4e334ae873252157ff081bf2dc393e59f7c7b5b5187fb6a091b28f6498a",
+      "y_sha256": "c224408f762a2bc7e5a8ed4c64980a746edd0cb3f4e53080d486b30c0275b0e0",
+      "source_row_id_sha256": "37e5552bd24a4850a23195bc7815ebf341cfb8635bc1caaa39159593ab225e0d",
+      "normalized_x_sha256": "e099a0ba18e8bfe73ffd6945a6ec76fa39cded7c3637380edd5eaba82d5a92c3",
+      "canonical_npz_sha256": "4783a0b54ad7165eb344307a21a52817e72ebf4d013f9a5048b52c03b2b10f9c",
+      "source_collection": "Zhong Yuan Outlier-detection",
+      "upstream_url": "https://raw.githubusercontent.com/BELLoney/Outlier-detection/209fbdba90ffbd3aa9b20de6944aaa543e012a7c/Mixed/trandata/nhanes_age_364.mat",
+      "label_definition": "The supplied binary label is retained. Original-class mapping is not established by the archived provenance.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "5b539028b3ce2a4d45348f59d1d72e2a471978335dabcbb8db90163f143c4477",
+          "test_indices_sha256": "48b4dff78c4e33884955fff77f9388f0ca9b385e88b9c57af3fbcf7eb44716b5",
+          "labels_sha256": "90bd529cb64503329f73bc32fc73ca2572b5d3357a84aa45e31ad6627bebc78a",
+          "archived_npz_sha256": "4464148d17a0d354f11f0413c1ac2f456eb3a32eabcec3305476c88424e42318"
+        },
+        "43": {
+          "train_indices_sha256": "4867429eb4772a6f32273a440983153dccc554125f2a05a9c0ad9e9407c666a5",
+          "test_indices_sha256": "213ff061c8688c00f25ea0f41a87a2bfbe0969a74e1476e92b59636c833a0245",
+          "labels_sha256": "90bd529cb64503329f73bc32fc73ca2572b5d3357a84aa45e31ad6627bebc78a",
+          "archived_npz_sha256": "02bbbc11e4b3984aba255cfb9eaf6e07767b85ca8a595beecf027aae739cb298"
+        },
+        "44": {
+          "train_indices_sha256": "8cf249ef3c6f683c01466dc21bdfd179f5a2d374fd30d46bbb290e7d4e2b349c",
+          "test_indices_sha256": "a6950db88db384ccf7ce47f423e6fe777b1a7e67d4628dc7b4c9503662dacbf0",
+          "labels_sha256": "90bd529cb64503329f73bc32fc73ca2572b5d3357a84aa45e31ad6627bebc78a",
+          "archived_npz_sha256": "ce9e0313b0f4cbc0d342a974a19c4bdcbf0d25f0522fdf840dc00b3577c61c68"
+        }
+      }
+    },
+    {
+      "id": "yuan_mixed__seismic",
+      "file": "yuan_mixed__seismic.mat",
+      "sha256": "241e77c4c074a55f31b2ea3754cc7abc02d6484f0be65d8d052f23a420c7954e",
+      "rows": 2584,
+      "features": 18,
+      "normal_rows": 2414,
+      "anomaly_rows": 170,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "c47d257dc25b128257cc5be65d4e5d8f85c72860ce18a238a47965cf4214deb4",
+      "y_sha256": "c9a274747f902185d61e698b02dc9323d0281622dce0531039ff926859c94461",
+      "source_row_id_sha256": "3d48d1283df6c4bca19966aedfc998fe30240c5586080a560cf8135d857b1ec5",
+      "normalized_x_sha256": "b5c816f321d5a8e004c8252933ab50bc3d819c63302e11442054536806dbb066",
+      "canonical_npz_sha256": "652975298c531816fc56d16da892fdb83f866990697ef18b5ae63178dc2e00b3",
+      "source_collection": "Zhong Yuan Outlier-detection",
+      "upstream_url": "https://raw.githubusercontent.com/BELLoney/Outlier-detection/209fbdba90ffbd3aa9b20de6944aaa543e012a7c/Mixed/trandata/seismic.mat",
+      "label_definition": "Hazardous state is the outlier class.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "5b783c503e9e1f4c8f9fed90dd0f52b5e09ff75bbc5ba59d2e32f1feee91d867",
+          "test_indices_sha256": "aa88c84795bcc1e7e9a77471d2303a44c670b81f6f26ba7653d913a5f0f3d183",
+          "labels_sha256": "f89b507ec8679944e707c221fa485fa609f2ffc5621f5c1de84768c0c9ac09a1",
+          "archived_npz_sha256": "55ff8be3b54855db10c29429005442b8d27dd9dcd93cb5208e8caaed8539aa65"
+        },
+        "43": {
+          "train_indices_sha256": "5ee68850e2db0cbabc744fd12119a98f903203ede1e0f7482bd8c90fad9a4d1c",
+          "test_indices_sha256": "36969b19eb363101bf03ccf3b6b5cb1629c9207ba5c3afd1a030c0a1356443dc",
+          "labels_sha256": "f89b507ec8679944e707c221fa485fa609f2ffc5621f5c1de84768c0c9ac09a1",
+          "archived_npz_sha256": "66be1641a9737cea310e62b0deedee18ad2e3364842c910542c1fcd957d79351"
+        },
+        "44": {
+          "train_indices_sha256": "05b4bf49a62ba48490f0aa14a11b748cf5e94843c340efbc0ede48a2fff12cf3",
+          "test_indices_sha256": "ee83f55c1f2c6e4c41b1f86a9d0d55dcef8273a75468cdebf8069302396c5fd4",
+          "labels_sha256": "f89b507ec8679944e707c221fa485fa609f2ffc5621f5c1de84768c0c9ac09a1",
+          "archived_npz_sha256": "6c598d477dce6783c31e8f6823c587901e81f974b1aca880153a30d49d9d70d2"
+        }
+      }
+    },
+    {
+      "id": "yuan_nominal__breast_cancer_variant1",
+      "file": "yuan_nominal__breast_cancer_variant1.mat",
+      "sha256": "7b849dd964507ae825b8f3591fe9c900d577e8fea4121caa0b7d7e5eaebb54cb",
+      "rows": 286,
+      "features": 9,
+      "normal_rows": 201,
+      "anomaly_rows": 85,
+      "x_dtype": "uint8",
+      "x_order": "F",
+      "raw_x_sha256": "dcf63ffa27ddc693010a780b7e08d6143fac7631b2b57ac6885b067df1442224",
+      "y_sha256": "5eb7746d3c520d132c23d76187262f5dede859c908019bd2f247aed55591d75f",
+      "source_row_id_sha256": "241df3c0575d64eb9331968677e621a79ef42e6736ce08e88bd71974f247c314",
+      "normalized_x_sha256": "14b8682c8c9106a1ebedb557c586b32c1a60d9381e3349740c71f8e3f0106ddc",
+      "canonical_npz_sha256": "fd81ef3f220d59bdb911448026fe2a15891cab10f0452f44d5e1d32c4551a90d",
+      "source_collection": "Zhong Yuan Outlier-detection",
+      "upstream_url": "https://raw.githubusercontent.com/BELLoney/Outlier-detection/209fbdba90ffbd3aa9b20de6944aaa543e012a7c/Nominal/trandata/breast_cancer_variant1.mat",
+      "label_definition": "Recurrence-events is the outlier class.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "2127798d448fb11f6652513e8b831fa04c8021a89cc31a5135fdcbc09d8dd023",
+          "test_indices_sha256": "1af759ae0c41e32474e208d5bced9adf9fee8b76641aa250370fe4802bfa68f6",
+          "labels_sha256": "a8c4869f9810684d5fa7ae949d5e151fffdb6c314075c7b38efcd9cb6a1975d0",
+          "archived_npz_sha256": "5bfc5f2b221fe5d784622f85257619e317c80c5cc8b0482b3c8a844441a875ae"
+        },
+        "43": {
+          "train_indices_sha256": "c276816499dd7dfff1761b9fc674c93991a06ddaf35fd0695c609c96214c0e23",
+          "test_indices_sha256": "92c1be8a68a3203a915e4cddaa36736cdc8a9a7060c534ffe0db42a6a92a044b",
+          "labels_sha256": "a8c4869f9810684d5fa7ae949d5e151fffdb6c314075c7b38efcd9cb6a1975d0",
+          "archived_npz_sha256": "cd1b1cb4b8bb9103bdac2ce42866a0f2497158e5c2126b599f5ed124d1a505b5"
+        },
+        "44": {
+          "train_indices_sha256": "30a4e59a03784836bde3cb6c4e6aebb7b1f74d014669e301e65e80d957374095",
+          "test_indices_sha256": "68e177f4ba1062301237c1593b3d79c1325cd24328de76dd1c206591e8d28a7a",
+          "labels_sha256": "a8c4869f9810684d5fa7ae949d5e151fffdb6c314075c7b38efcd9cb6a1975d0",
+          "archived_npz_sha256": "9260c69251193984c7c0dab3169ef429f3ef7c356f9358398412452d1659698b"
+        }
+      }
+    },
+    {
+      "id": "yuan_nominal__chess_nowin_227_variant1",
+      "file": "yuan_nominal__chess_nowin_227_variant1.mat",
+      "sha256": "7b6bead35f98c371c673f8307d46351085c799181715fa8ddeb9a7d93bacd51b",
+      "rows": 1896,
+      "features": 36,
+      "normal_rows": 1669,
+      "anomaly_rows": 227,
+      "x_dtype": "uint8",
+      "x_order": "F",
+      "raw_x_sha256": "22b4e7882bd6f69448db1caf5605855ad14289f3fd915c26ea8d0bfd5bf8076c",
+      "y_sha256": "cacb7bb3fa547d61d9936b4931230c5208c0d66b648ee7c4fe84c90d5f2d2632",
+      "source_row_id_sha256": "751b4be9d459e356edeef0861725d66fe9fb20a229a97dea0e1eaff0bc389103",
+      "normalized_x_sha256": "fae78c5b9760dff1f5f4972c544271a1d1b9c435e9c333f18a0fa11a05d0c8cb",
+      "canonical_npz_sha256": "10821da951a2e2d9880589e32e1fbceaff547fbb1fd6d7c925cf4bddebbec046",
+      "source_collection": "Zhong Yuan Outlier-detection",
+      "upstream_url": "https://raw.githubusercontent.com/BELLoney/Outlier-detection/209fbdba90ffbd3aa9b20de6944aaa543e012a7c/Nominal/trandata/chess_nowin_227_variant1.mat",
+      "label_definition": "Original nowin class downsampled to 227 outliers.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "f3da8956ef7e397d8aba6e8ee5efadc45991f2ce926fb4180ef5f325214b72b2",
+          "test_indices_sha256": "e2912f5130a4af61fb96bfe69cc7b28563732212ab5ae5b70abcd60863168e94",
+          "labels_sha256": "4216b0cb83b9f47733b4845a79c8b7bab7df771a6ffa020c898da35b792be2db",
+          "archived_npz_sha256": "eeaf1dfe855ea64156fa147a4f743504c472abfcb487937fb9b6ad6198bcbf05"
+        },
+        "43": {
+          "train_indices_sha256": "d1df56a4ff424761eafa22ac0b59beb197778fad716a768221020d8deb4e9331",
+          "test_indices_sha256": "7d74074d586ccc9df3778addb5270f39977df413b6191bb14a7acc957d0e1f17",
+          "labels_sha256": "4216b0cb83b9f47733b4845a79c8b7bab7df771a6ffa020c898da35b792be2db",
+          "archived_npz_sha256": "48925f36f63ead28309ecda2d4684e9b688895cb7c10fdbf13c369f1716218ca"
+        },
+        "44": {
+          "train_indices_sha256": "f9d0dca4f4a09341b0ab0da1da98ac658c4aa59b4778f6dab87b1236dc45590c",
+          "test_indices_sha256": "778c084a68f88b2a05ed53e51d92fefa2c7974669d396f640fc09536c0e1dad8",
+          "labels_sha256": "4216b0cb83b9f47733b4845a79c8b7bab7df771a6ffa020c898da35b792be2db",
+          "archived_npz_sha256": "03027632f0330b15100cc3b1c956cb4f41ea31d1f1f9cfd8fe21c46311a31603"
+        }
+      }
+    },
+    {
+      "id": "yuan_nominal__monks_0_25_variant1",
+      "file": "yuan_nominal__monks_0_25_variant1.mat",
+      "sha256": "2a5720e536e075baa3b93de6be15e79aae76b931d4b2bee898d5c334ebf9b491",
+      "rows": 253,
+      "features": 6,
+      "normal_rows": 228,
+      "anomaly_rows": 25,
+      "x_dtype": "uint8",
+      "x_order": "F",
+      "raw_x_sha256": "03b51e17cda8cebfe4fea8eb6f4b4e9cd82847b0022e933e2f04f49a3268f550",
+      "y_sha256": "249644daecba6da64e203e6a28530d0ed1664c976e5b77aa94d6ffad285bcc6c",
+      "source_row_id_sha256": "9d45da101dafa23bd64f81f4f6e888e8eca5ee5e91d35e792b56f5bcc7f6b02b",
+      "normalized_x_sha256": "78746068f8017e4f854c85963f9fea08dfb8d6718388431dd2558edaae58d877",
+      "canonical_npz_sha256": "8d40e1363b97c937f64a821183ee15c494b4653b666bbb7dd201b4e782fc2820",
+      "source_collection": "Zhong Yuan Outlier-detection",
+      "upstream_url": "https://raw.githubusercontent.com/BELLoney/Outlier-detection/209fbdba90ffbd3aa9b20de6944aaa543e012a7c/Nominal/trandata/monks_0_25_variant1.mat",
+      "label_definition": "Original class 0 downsampled to 25 outliers.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "e4dd0d7be987143733ff80f6fe86d495481fbfb04e1ad5f30af3c7729f57546e",
+          "test_indices_sha256": "6a801025c12605510ab48d87f7d8ad08e8a3d93571203332dd1c5c63a14e225c",
+          "labels_sha256": "f393e618b982bb2924900b735e3af44861f4dcea6daec1c728d6ffd195f8c652",
+          "archived_npz_sha256": "edb621c9c94c20c5448ba8d2217f835541c873fef38a5cd7c49e1b06e6afe1ed"
+        },
+        "43": {
+          "train_indices_sha256": "cc1d7f384c821d8a6f11476a13e6e070bb599c5a2a887de1d6518e91eca2d0b2",
+          "test_indices_sha256": "9ddfe7c41082f41cbd6bf27eadab7e030590979041571f7c6c27f33f126155e4",
+          "labels_sha256": "f393e618b982bb2924900b735e3af44861f4dcea6daec1c728d6ffd195f8c652",
+          "archived_npz_sha256": "3771235a307dce6b5a9b5a800c0f5d2356ccb409a472764b1e6068beb2f1d841"
+        },
+        "44": {
+          "train_indices_sha256": "4a971d9280c243daf1d8f1ba6ae6f35abc1ad8ad41cddc7a01697da76b4587f1",
+          "test_indices_sha256": "a3323845161a55fffe975b9d065ec51493848ca6cc7bb581e7f88e87d3ed588f",
+          "labels_sha256": "f393e618b982bb2924900b735e3af44861f4dcea6daec1c728d6ffd195f8c652",
+          "archived_npz_sha256": "7e925f492b1800fc8581cdb6b4312ad2f726301bded662904e09466266ab133e"
+        }
+      }
+    },
+    {
+      "id": "yuan_nominal__nursery_variant1",
+      "file": "yuan_nominal__nursery_variant1.mat",
+      "sha256": "29feeb0fb50098acd5ca8189f03c27bc9d95271acd0643d92ce8d72132c0cee5",
+      "rows": 12960,
+      "features": 8,
+      "normal_rows": 12630,
+      "anomaly_rows": 330,
+      "x_dtype": "uint8",
+      "x_order": "F",
+      "raw_x_sha256": "d5e744e5ca671bd7288409dcb9d23f8f1a448f05a4cf14e0a14b74babe72d0b6",
+      "y_sha256": "31e1dc83ecce5d069ce2e2632f8a124cdc056a09b1241938e26f2b1b248cb289",
+      "source_row_id_sha256": "c0b39e79b5f52cc56fa2d09fb8c76af3dc4df94a2d6a2d5f6ca5fd067577155e",
+      "normalized_x_sha256": "c47b5d466a0744e7ac913708d48ead752953214e67572f0618b982351c85ad6a",
+      "canonical_npz_sha256": "ac249ee6497cd8b7f6c944e4739371de11ad88a15a1fbf57cb4c2c4c807fa10e",
+      "source_collection": "Zhong Yuan Outlier-detection",
+      "upstream_url": "https://raw.githubusercontent.com/BELLoney/Outlier-detection/209fbdba90ffbd3aa9b20de6944aaa543e012a7c/Nominal/trandata/nursery_variant1.mat",
+      "label_definition": "Original recommend and very_recom classes form the outlier class.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "206d50dabc9d89b692a8c3167d7d11815f5fa96af907338cfbbcd25dd3209404",
+          "test_indices_sha256": "de11a2a4f181c9429bc3978a231c5729355cd923d3bec636caa6642d93a8ba2c",
+          "labels_sha256": "b64d27c5486609968fe4cb10ca2ea1e43c5aa0ec883b69072d2f87e58d45d1ae",
+          "archived_npz_sha256": "e1bf3681cc71dd2de88db3a60f319e4d427c16ac1821f6b226b781e931c617b3"
+        },
+        "43": {
+          "train_indices_sha256": "15518d606b62a6fddd1b4c508e642a7cf8ca9836d8e62da5729c31ccb562f6af",
+          "test_indices_sha256": "22592f93a8f209331bd1012049468519d61fc6d8489a49bdb5d1e7872e0a9714",
+          "labels_sha256": "b64d27c5486609968fe4cb10ca2ea1e43c5aa0ec883b69072d2f87e58d45d1ae",
+          "archived_npz_sha256": "1f5f7b734f67b264e3ba5085c8c38af8b545f93e4fdc8d4c285fa89caeb82cbf"
+        },
+        "44": {
+          "train_indices_sha256": "ebaf8c9ec8f5e69d8be17dee88522dc2d6e4d02388a85cd804aeb57a5ad02114",
+          "test_indices_sha256": "3b39ae9de57950d996b40cd57c3956c9115b8182b715a9edf5e0b49f61c8741f",
+          "labels_sha256": "b64d27c5486609968fe4cb10ca2ea1e43c5aa0ec883b69072d2f87e58d45d1ae",
+          "archived_npz_sha256": "ad238bcd80d9e8af292a343e613fb520e4dc046b4d00fe0899d3121a0d3a7560"
+        }
+      }
+    },
+    {
+      "id": "yuan_nominal__tic_tac_toe_negative_69_variant1",
+      "file": "yuan_nominal__tic_tac_toe_negative_69_variant1.mat",
+      "sha256": "02542f85523b3a8c76ed3bbab4664768b6e4a6d65c69ac9b342164c43955f5c5",
+      "rows": 695,
+      "features": 9,
+      "normal_rows": 626,
+      "anomaly_rows": 69,
+      "x_dtype": "uint8",
+      "x_order": "F",
+      "raw_x_sha256": "0a73583e33da743555c5ca9f18fa496c779a11a97121087bd5b339cbb3656abf",
+      "y_sha256": "c2a41339634a75e5a7d809eebc6b07c0dd1b63e655d3146475af66ad97966e34",
+      "source_row_id_sha256": "15d8a8fedc6a5942d4c75cedd9dc69390f9a0517f7c63cc163ffb89c0099a3fc",
+      "normalized_x_sha256": "252345cd52a45a6a8b6131f411fc082f11bb9f169dfdbc61d1d5855bf5903e7f",
+      "canonical_npz_sha256": "221690992a43c3ac311740303437d9f6fbfe77636a38028e2581126d330d42aa",
+      "source_collection": "Zhong Yuan Outlier-detection",
+      "upstream_url": "https://raw.githubusercontent.com/BELLoney/Outlier-detection/209fbdba90ffbd3aa9b20de6944aaa543e012a7c/Nominal/trandata/tic_tac_toe_negative_69_variant1.mat",
+      "label_definition": "Original negative class downsampled to 69 outliers.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "ab8bdd5675d1c9ca41083d459c00b233e88ed2a5df42de6bc1545471a078ac5c",
+          "test_indices_sha256": "79225e1befb66c9be03f91d68cbcb5b0adcad102d0354aaa35be9ed87c2324b1",
+          "labels_sha256": "8a46b04d0b0ee71cc5337e31071336918ae88641b9dae81c875a870367252246",
+          "archived_npz_sha256": "218ff207eef404ce31514a76f503751c183a6e042f3d25079e8f97e98a653b91"
+        },
+        "43": {
+          "train_indices_sha256": "301686c49cce2a07f73cd24e52a00b5bdd72afd5e41be7ed04b3ae1b4d139fdf",
+          "test_indices_sha256": "3c8903eabea65e5b43e49d2e3d2df4f4f3bb40acf9a25611ea7c81e04447b9ba",
+          "labels_sha256": "8a46b04d0b0ee71cc5337e31071336918ae88641b9dae81c875a870367252246",
+          "archived_npz_sha256": "8fd5d6f2da4904cec85e2d71165203fb3362a6ab7fdff652c46f4ecb0453e797"
+        },
+        "44": {
+          "train_indices_sha256": "1de4e8385866b2ef736f606810d8920a4eed372f80b0a935415740430d5669b0",
+          "test_indices_sha256": "ec9ac6913e7d3a99d404572b5eb18198b10a0654b19bdb2912d1037665c113bf",
+          "labels_sha256": "8a46b04d0b0ee71cc5337e31071336918ae88641b9dae81c875a870367252246",
+          "archived_npz_sha256": "f46cf29ac85936fe0ca9c257a05615f8afe5c83ecb03ab85be2621effb01e653"
+        }
+      }
+    },
+    {
+      "id": "yuan_numerical__iris_irisvirginica_11_variant1",
+      "file": "yuan_numerical__iris_irisvirginica_11_variant1.mat",
+      "sha256": "30a751dac9738b05436b1f445dc4f47c514adf550c03246a81ce87b40e1cf4e4",
+      "rows": 111,
+      "features": 4,
+      "normal_rows": 100,
+      "anomaly_rows": 11,
+      "x_dtype": "float64",
+      "x_order": "F",
+      "raw_x_sha256": "69099c3c255e481fec9f6013c97c4b5efc0138f9c3046461b9254da1617752c0",
+      "y_sha256": "da191da8240c09aaec624831dd4fca13debe73fd2154d898fa1439878102dcc4",
+      "source_row_id_sha256": "257cb10412bb00f55ce9ed9daec922fc874c4f5bbcfb1468b7defe3784a7ff7e",
+      "normalized_x_sha256": "66d6c11b6bea008829bcd0d9f9dbfd482b29343f5d072153f1ca03cc72d20c96",
+      "canonical_npz_sha256": "42f5a20b0387735c022f1215251f0b4e5d46a0ef6e8af516baf66efa12a98078",
+      "source_collection": "Zhong Yuan Outlier-detection",
+      "upstream_url": "https://raw.githubusercontent.com/BELLoney/Outlier-detection/209fbdba90ffbd3aa9b20de6944aaa543e012a7c/Numerical/trandata/iris_Irisvirginica_11_variant1.mat",
+      "label_definition": "Original Iris-virginica class downsampled to 11 outliers.",
+      "splits": {
+        "42": {
+          "train_indices_sha256": "9b6d7b6a06b8b8d2a43983204bdcc7a3305a699ba4becdd18fda0a7c6e226ff8",
+          "test_indices_sha256": "97d04e4d4774f02e8ceba6a88c19533adc7f865f2740b17e3e3979c5605ba849",
+          "labels_sha256": "524741dbc99ed5352b2b79ceca64b31e3846976c3addf7cc1f7e6a7d568eb9bc",
+          "archived_npz_sha256": "959a70249c996f2b4a2d50b95cb61e1398c374521d6aa0f0d3a0f59bae143e3a"
+        },
+        "43": {
+          "train_indices_sha256": "ebee211f3738b890358726d4f9f9a76864f723dfc7889657107ba1812519c4ae",
+          "test_indices_sha256": "939784f1b90acfb998e1cb9a0c05a27f5596f65fa1a5017f8caf626967575ac4",
+          "labels_sha256": "524741dbc99ed5352b2b79ceca64b31e3846976c3addf7cc1f7e6a7d568eb9bc",
+          "archived_npz_sha256": "ba425ed4419d766d475fa875f7fceb9490579d6c226abb16435a23afdbc25663"
+        },
+        "44": {
+          "train_indices_sha256": "d492b9f3f42b54cf749b9def098a66748bd22dcdfd74024227f4d2cfaf693fa6",
+          "test_indices_sha256": "43b3d9420851c58239eeef99d73fcc779fcadab8dd403f3e6d88ac3325a47cf6",
+          "labels_sha256": "524741dbc99ed5352b2b79ceca64b31e3846976c3addf7cc1f7e6a7d568eb9bc",
+          "archived_npz_sha256": "736d4f87033fee278ebe38c2e6b0e0b2b14b8a4893f9e1045a5ccfdae13615a7"
+        }
+      }
+    }
+  ]
+}

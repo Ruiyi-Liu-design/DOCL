@@ -1,0 +1,155 @@
+{
+  "recipe": "DOCL_K04",
+  "parent_commit": "88d217f4c096ce3392a676f9096b04ca9a294bcf",
+  "derivations": {
+    "model/core.py": {
+      "source_commit": "88d217f4c096ce3392a676f9096b04ca9a294bcf",
+      "previous_path": "src/core.py",
+      "previous_sha256": "5e421d4b2a7cdca5271077b537052f3e1ff9d9c3710f4a9b6fc08fcc83646f01",
+      "changes": "package import only"
+    },
+    "model/docl.py": {
+      "source_commit": "88d217f4c096ce3392a676f9096b04ca9a294bcf",
+      "previous_path": "src/experiments/docl.py",
+      "previous_sha256": "20daccc4c05b5be60cd11b6044b81bfc05ef13c90b1536b307c9681568e9154f",
+      "changes": "byte-identical move"
+    },
+    "data/schemas/input_audit.csv": {
+      "source_commit": "88d217f4c096ce3392a676f9096b04ca9a294bcf",
+      "previous_path": "src/input_audit.csv",
+      "previous_sha256": "ee389b35821da90735c321d207c560043a7fa3718e2dbc09ab1b4f44e54b62c1",
+      "changes": "line endings only"
+    },
+    "vendor/__init__.py": {
+      "source_commit": "88d217f4c096ce3392a676f9096b04ca9a294bcf",
+      "previous_path": "src/vendor/__init__.py",
+      "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "changes": "byte-identical move"
+    },
+    "vendor/AnoDDAE/LICENSE": {
+      "source_commit": "88d217f4c096ce3392a676f9096b04ca9a294bcf",
+      "previous_path": "src/vendor/AnoDDAE/LICENSE",
+      "previous_sha256": "1e848621635bef1e44146e12c73739d95a98b7df041f7f94cbb525c69e5c48a8",
+      "changes": "byte-identical move"
+    },
+    "vendor/AnoDDAE/__init__.py": {
+      "source_commit": "88d217f4c096ce3392a676f9096b04ca9a294bcf",
+      "previous_path": "src/vendor/AnoDDAE/__init__.py",
+      "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "changes": "byte-identical move"
+    },
+    "vendor/AnoDDAE/src/model.py": {
+      "source_commit": "88d217f4c096ce3392a676f9096b04ca9a294bcf",
+      "previous_path": "src/vendor/AnoDDAE/src/model.py",
+      "previous_sha256": "1004991bf4e6ee5b65215773a095ed79764b1b1526da406c0978bdb5c9d12cc7",
+      "changes": "byte-identical move"
+    },
+    "vendor/AnoDDAE/src/utils.py": {
+      "source_commit": "88d217f4c096ce3392a676f9096b04ca9a294bcf",
+      "previous_path": "src/vendor/AnoDDAE/src/utils.py",
+      "previous_sha256": "ae2c18d7bcf226f67ca13f9c2f32f336d36c98d6ae7799df39305830369327e8",
+      "changes": "byte-identical move"
+    },
+    "vendor/AnoDDAE/src/__init__.py": {
+      "source_commit": "88d217f4c096ce3392a676f9096b04ca9a294bcf",
+      "previous_path": "src/vendor/AnoDDAE/src/__init__.py",
+      "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "changes": "byte-identical move"
+    },
+    "vendor/DTE/ddpm.py": {
+      "archived_source": "design/remaining_sources/diffusion/ddpm.py",
+      "previous_sha256": "5d2d56df3cdd19c49ce3d783b6805a4e4203877cda6b3146519f6abf49d4cc52",
+      "changes": "byte-identical copy"
+    },
+    "vendor/DIF/dif.py": {
+      "archived_source": "design/remaining_sources/baselines/deep_iforest/dif.py",
+      "previous_sha256": "3c0e454925286f2d052e0a48e43a6246ebebe9e59b733387a914edf51a06fbb0",
+      "changes": "relative import only"
+    },
+    "vendor/DIF/net_torch.py": {
+      "archived_source": "design/remaining_sources/baselines/deep_iforest/net_torch.py",
+      "previous_sha256": "33bf74cf2d9d03e37648a89d96f7f4adcab05d90c4027f096e5091d2e8a60dca",
+      "changes": "byte-identical copy"
+    },
+    "baselines/ae.py": {
+      "source_commit": "e23a8a1c35107deac3743362d25a4392f7adc093",
+      "previous_path": "baselines/ae.py",
+      "previous_sha256": "826b6042851e6f61b5481adf7543c52b016df43bb4988974b3c4fa2a4718f84a",
+      "changes": "same current fixed adapter"
+    },
+    "baselines/ddae_c.py": {
+      "source_commit": "e23a8a1c35107deac3743362d25a4392f7adc093",
+      "previous_path": "baselines/ddae_c.py",
+      "previous_sha256": "c08b3a28efb4dd7d52db110ea50339eb379ae3269f23f1179c26f6f70849253b",
+      "changes": "same current fixed adapter"
+    },
+    "baselines/drl.py": {
+      "source_commit": "e23a8a1c35107deac3743362d25a4392f7adc093",
+      "previous_path": "baselines/drl.py",
+      "previous_sha256": "3665e64d25b83742598c4260f117dc4249796a0236d5d18e7f07403404fc3f12",
+      "changes": "same current fixed adapter"
+    },
+    "baselines/vae.py": {
+      "source_commit": "e23a8a1c35107deac3743362d25a4392f7adc093",
+      "previous_path": "baselines/vae.py",
+      "previous_sha256": "6fd643cd70e468709b0b1af879be4353cc21c9d94ebaa1e9f40ed85c62c2ec47",
+      "changes": "same current fixed adapter"
+    },
+    "baselines/deepsvdd.py": {
+      "source_commit": "e23a8a1c35107deac3743362d25a4392f7adc093",
+      "previous_path": "baselines/deepsvdd.py",
+      "previous_sha256": "9cc0d284fb8589301b04be980c4681361a5b9ece3db0bdfeba280ee7735eacbb",
+      "changes": "same current fixed adapter"
+    }
+  },
+  "current_files": {
+    "model/__init__.py": "015475cde3a05f0339ca629823a0601011450120b65306ef39cb5ab6ef49a053",
+    "model/core.py": "349cfcac743ae6bec513b67f05d5046a9880c8bf5b660ec09f78010069c850d4",
+    "model/docl.py": "20daccc4c05b5be60cd11b6044b81bfc05ef13c90b1536b307c9681568e9154f",
+    "model/scoring.py": "b9db2252a75b1ca1ede4c7c525f36419f603c5f9f9339f9dacba7a48f563b87a",
+    "model/training.py": "e86fc464dd88714cc58a0448d4781e4aedb9bdf48531534eff408ff8e0996338",
+    "baselines/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baselines/ae.py": "826b6042851e6f61b5481adf7543c52b016df43bb4988974b3c4fa2a4718f84a",
+    "baselines/dae.py": "ab0bb27343243f60e8d02a4fb54a2c56197702cc11a44b67a6824168f588b86f",
+    "baselines/ddae.py": "5cb7956ddecc832527dbc140b4410167e7fc0b156bfc3b9aece046cea48bee16",
+    "baselines/ddae_c.py": "c08b3a28efb4dd7d52db110ea50339eb379ae3269f23f1179c26f6f70849253b",
+    "baselines/ddpm.py": "e16535ef8cf2f992775e811c93357bc20f0b1f28052661e0feba99ba09829190",
+    "baselines/deepsvdd.py": "9cc0d284fb8589301b04be980c4681361a5b9ece3db0bdfeba280ee7735eacbb",
+    "baselines/dif.py": "60ac78ab741c50707018d416d74ef76543eaabd1f6d9f3593975ae90f2d7a630",
+    "baselines/drl.py": "3665e64d25b83742598c4260f117dc4249796a0236d5d18e7f07403404fc3f12",
+    "baselines/pyod_runtime.py": "4ade32becae1a164746ca2fe2cf1a93c2206532c1d4c9ae30da51ee5e6c58bbf",
+    "baselines/vae.py": "6fd643cd70e468709b0b1af879be4353cc21c9d94ebaa1e9f40ed85c62c2ec47",
+    "utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "utils/data.py": "51f2dacdb550710b61eebb709a382dff7e1c59d0ee173082347adad0f91f1226",
+    "utils/records.py": "4921b5841c1bced3ca47192be673118f5837f62b49382b6922a7a7f371c1022d",
+    "utils/runtime.py": "98345b7f807c75e9e6a9f9b38e6144871e14e8c37d1fe0c0a878110ade93e50d",
+    "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/AnoDDAE/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/AnoDDAE/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/AnoDDAE/src/model.py": "1004991bf4e6ee5b65215773a095ed79764b1b1526da406c0978bdb5c9d12cc7",
+    "vendor/AnoDDAE/src/utils.py": "ae2c18d7bcf226f67ca13f9c2f32f336d36c98d6ae7799df39305830369327e8",
+    "vendor/DIF/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/DIF/dif.py": "0da89675656ac0c50a4782f2b3a8f6b4c848f62d184f376bc63340fab234d9eb",
+    "vendor/DIF/net_torch.py": "33bf74cf2d9d03e37648a89d96f7f4adcab05d90c4027f096e5091d2e8a60dca",
+    "vendor/DRL/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/DRL/model.py": "69df5f2cf23a3697d23700d9b73c0dd7d6664fa21bc1f8a94bcbaa7ba2fc1e8a",
+    "vendor/DTE/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/DTE/ddpm.py": "5d2d56df3cdd19c49ce3d783b6805a4e4203877cda6b3146519f6abf49d4cc52",
+    "vendor/PyOD/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/PyOD/requirements.txt": "dd6b13c84a0b9d3807bae9bbda139798307d66db7b51943bc5694151f5aead17",
+    "vendor/PyOD/worker.py": "1bab9f5807cc948951410549dd1effd62683b25a6b6118ed898f8e9b3d0f6b16",
+    "scripts/import_local_data.py": "5411ce05c3a2a07f721b21416b36ceb908cd1fcb8bb94c71558aabf531c5aac0",
+    "scripts/run_server.sh": "688cb1a5d5da553a78a9226cfd194ef195af017db40cdf12de199eafda29c3ac",
+    "scripts/run_slurm.sh": "236173f43d807c92a9cce22072cf01ac01dff5a8101332184c32d925a1bbba46",
+    "scripts/run_windows.ps1": "d5e20167892dff2c9e53f41f9dd47cc8891797dbcb929f417e42512758278408",
+    "scripts/verify_source.py": "d226d8bfa5415ddf4bd7f193d8751b42a9ed6ae2d78d2db04538d42bb5a24347",
+    "tests/test_protocol.py": "78c4dfcb1d34236eb69d520ef77d8dbb718aa811896d9cb4bd1297d96fad225c",
+    "run_unified_benchmark.py": "63bdc400fd108b12d2d9b6c6aea12c036ec9a24176208562fab64bb08d270ff7",
+    "analyze_results.py": "08c62a84393acdd6458a063daf1de8c674e812c273f874e99d8529c41a663423",
+    "docl_fixed_params.json": "4b3dbeab7dcf152a0189ea81ad5c52f0f93d43bd09ef3817958dda982c3d6505",
+    "requirements.txt": "52bb38c7f631796ddf765b56f2a61986056ebebee43979481514f3a0c7450e04",
+    "data/schemas/datasets.json": "22e8356a8d56aed5ac7a8eb139d25564697f4467021accf05a799c9934560378",
+    "data/schemas/datasets.csv": "ff91b1904991fa7263a400787fd23a82e81641aa2051be5760c686af620a653b",
+    "data/schemas/input_audit.csv": "d79d83ccf0d0593a47b3ce08fb4060b8c8ceeecb6a7edee3248219d1d81d12f6"
+  }
+}

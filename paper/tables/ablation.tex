@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\captionsetup{labelsep=newline,justification=centering}
+\caption{Ablations on the 24 selected datasets (\%, mean$\pm$sample SD across three seed-level macro scores after A/B averaging). Bold marks the highest unrounded mean in each column.}
+\label{tab:ablation}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Study & Training configuration & AUC-ROC & AUC-PR \\
+\midrule
+Matched backbone & Reconstruction only & 83.92$\pm$1.04 & 57.99$\pm$2.41 \\
+Margin & DOCL, zero margin & 84.13$\pm$0.77 & 58.37$\pm$1.96 \\
+Margin & DOCL, fixed margin & 84.09$\pm$0.84 & 58.41$\pm$1.74 \\
+Noise coupling & DOCL, independent noise & 84.09$\pm$0.77 & \textbf{58.56$\pm$1.79} \\
+Pair sampling & DOCL, curriculum & 84.11$\pm$0.98 & 58.50$\pm$1.93 \\
+Full model & DOCL, uniform & \textbf{84.14$\pm$0.99} & 58.47$\pm$2.00 \\
+\bottomrule
+\end{tabular}
+\end{table}

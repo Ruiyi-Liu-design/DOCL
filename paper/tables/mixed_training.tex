@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\captionsetup{labelsep=newline,justification=centering}
+\caption{Transductive mixed training on the earlier 24 selected datasets. Macro percentages over three seeds and both scoring banks.}
+\label{tab:mixed}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & AUC-ROC & AUC-PR & AP \\
+\midrule
+DDAE-C & \textbf{82.55} & \textbf{31.88} & \textbf{32.66} \\
+DOCL & \underline{78.03} & \underline{29.60} & \underline{30.52} \\
+\bottomrule
+\end{tabular}
+\end{table}

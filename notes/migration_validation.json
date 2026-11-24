@@ -1,0 +1,83 @@
+{
+  "scope": "Synthetic arrays only; not new experimental results",
+  "device": "CPU",
+  "checks": {
+    "DOCL": {
+      "full100": true,
+      "parameters": "bitwise_equal",
+      "trace": "equal",
+      "AB_scores": "bitwise_equal"
+    },
+    "DDAE": {
+      "full100": true,
+      "parameters": "bitwise_equal",
+      "trace": "equal",
+      "AB_scores": "bitwise_equal"
+    },
+    "DAE": {
+      "full100": true,
+      "parameters": "bitwise_equal",
+      "AB_scores": "bitwise_equal"
+    },
+    "DDAE-C": {
+      "full100": true,
+      "parameters": "bitwise_equal",
+      "AB_scores": "bitwise_equal"
+    },
+    "DRL": {
+      "full100": true,
+      "parameters": "bitwise_equal",
+      "AB_scores": "bitwise_equal"
+    },
+    "DDPM": {
+      "full100": true,
+      "parameters": "bitwise_equal",
+      "AB_scores": "bitwise_equal",
+      "singleton_tail": "all_rows_once"
+    },
+    "DIF": {
+      "equal_row_queries": "distinct",
+      "serialization": "scores_bitwise_equal",
+      "gradient_training": false
+    }
+  },
+  "integration": {
+    "methods": [
+      "DOCL",
+      "AE",
+      "VAE",
+      "DeepSVDD"
+    ],
+    "full100": true,
+    "verified_resume": true,
+    "raw_metric_audit": true,
+    "closeout_hashes_verified": true,
+    "source": "synthetic fixture, not benchmark data"
+  },
+  "data": {
+    "mat_files": 24,
+    "archived_seed_splits_verified": 72,
+    "preserved_raw_dtype_values_row_order": true,
+    "normalization_roundtrip_exact": true,
+    "downloads": 0
+  },
+  "paper": {
+    "main_file": "paper/IJAR.tex",
+    "table_blocks_moved_verbatim": 4,
+    "expanded_source_equals_approved_source": true,
+    "tectonic_compile": "PASS",
+    "desktop_editor_compile": "PASS"
+  },
+  "unit_tests": {
+    "passed": 7,
+    "includes": [
+      "legacy_split",
+      "AB_then_seed_aggregation",
+      "raw_score_metric_recomputation",
+      "artifact_tampering",
+      "failed_attempt_preservation",
+      "missing_coverage",
+      "AP_distinct_from_PR_AUC"
+    ]
+  }
+}

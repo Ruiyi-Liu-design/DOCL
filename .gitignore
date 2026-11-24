@@ -20,18 +20,16 @@ venv/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
-/manuscript/build/
+/paper/build/
 
-# Local datasets, models and run outputs
-*.mat
+# The fixed current24 MAT inputs are tracked under data/.
+# Model checkpoints and generated runs remain local.
 *.npz
 *.npy
 *.pt
 *.pth
-/data/
-/results/
+/results/*
+!/results/README.md
 /outputs/
 /output/
 /versions/
-/paper/
-/notes/

@@ -1,38 +1,116 @@
-# DOCL / IJAR
+# DOCL
 
-本仓库保留当前 DOCL 算法源码和 IJAR 论文源码。
+Diffusion-Ordered Contrastive Learning for Tabular Anomaly Detection.
 
-| 目录 | 内容 |
-| --- | --- |
-| [src/](src/README.md) | DOCL 训练、原始 R49 评分及配对的重构参照实现 |
-| [manuscript/](manuscript/README.md) | 固定维护的 `IJAR.tex`、参考文献、期刊样式和当前图形源文件 |
-| [docs/datasets.csv](docs/datasets.csv) | 当前 24 个选定的数据集及输入来源 |
-| [docs/source_integrity.json](docs/source_integrity.json) | 冻结算法源码的来源与 SHA-256 |
+本仓库维护当前 DOCL 实现、24 个数据集、主表对照算法和 IJAR 论文源码。
+论文固定编辑 `paper/IJAR.tex`，编译输出 `paper/IJAR.pdf`。
 
-## 当前算法设置
+## 目录
 
-DOCL 使用 λ = 0.1、c = 0.25、学习率 0.002、隐藏层宽度 1024/512、扩散末端 β = 0.02 和 R49 评分。训练共 100 轮，前 20 轮为重构预热；训练种子为 42、43、44，分别使用 A/B 两组评分噪声。`--method DDAE` 是同设置的重构参照，不是 DDAE-C。
-
-使用 Python 3.12。先安装适配设备的 PyTorch，再安装固定依赖：
-
-```sh
-python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu124
-python -m pip install -r src/requirements.txt
-python src/run_one.py --help
-python src/run_one.py /path/to/dataset.npz results/docl42 --method DOCL --seed 42 --device cuda
+```text
+DOCL/
+├─ run_unified_benchmark.py   # 统一实验入口
+├─ analyze_results.py         # 独立指标复算、配对差值、稳定性与耗时
+├─ docl_fixed_params.json     # 当前固定配置，种子 42/43/44
+├─ requirements.txt
+├─ README.md
+├─ AGENTS.md
+├─ data/
+│  ├─ *.mat                  # 当前 24 集，未划分的原始特征和二元标签
+│  ├─ source_csv/            # 原始 CSV 导入位置及说明
+│  └─ schemas/               # 数据来源、字段、标签、SHA256 和划分校验
+├─ model/                    # DOCL 网络、损失、训练与 R49 评分
+├─ baselines/                # 当前主表的 8 个对照及匹配 DDAE 接口
+├─ utils/                    # 数据、环境、计时、保存、校验和续跑
+├─ vendor/                   # 带来源记录的基础实现
+├─ scripts/                  # 本地导入、服务器、Windows 和 Slurm 入口
+├─ tests/                    # 协议、汇总与失败保留检查
+├─ results/                  # 运行时生成，完整格式见该目录 README
+├─ paper/
+│  ├─ IJAR.tex
+│  ├─ references.bib
+│  ├─ figures/               # 当前矢量 SVG 图源
+│  ├─ tables/                # 当前表格 LaTeX 源码
+│  └─ tools/                 # 论文构建和图源转换工具
+└─ notes/                    # 当前配置、来源和迁移验证记录
 ```
 
-输入 NPZ 包含二维特征 `X` 和二元标签 `y`（0 正常、1 异常），保留原始特征 dtype 和行序。源码按原协议先归一化全体 X，再划分正常训练样本和测试样本。数据准备、配对运行和聚合规则见 [源码说明](src/README.md)。
+## 环境
 
-## 论文编辑与编译
-
-以后统一编辑 [manuscript/IJAR.tex](manuscript/IJAR.tex)，编译为本地 `manuscript/IJAR.pdf`。文件名和路径固定，不再新增编号版本。
-
-安装 [Tectonic](https://tectonic-typesetting.github.io/) 并放入 PATH，然后运行：
+使用 Python 3.12。先安装与机器匹配的 PyTorch 2.5.1（记录环境为 CUDA 12.4），再安装：
 
 ```sh
-python -m pip install -r manuscript/requirements.txt
-python manuscript/build.py
+python -m pip install -r requirements.txt
 ```
 
-GitHub 保存算法、LaTeX 和 SVG 源文件。编译产生的 PDF、日志、实验数据、模型和旧版交付包由 `.gitignore` 排除。历史提交可从 Git 记录查阅。
+VAE 和 DeepSVDD 使用独立的 TensorFlow/PyOD 环境：
+
+```sh
+python -m venv .venv-pyod
+.venv-pyod/bin/python -m pip install -r vendor/PyOD/requirements.txt
+```
+
+Windows 将上面的解释器改为 `.venv-pyod\Scripts\python.exe`。
+运行时用 `--pyod-python PATH` 指定；也可设置 `DOCL_PYOD_PYTHON`。
+
+## 核验和运行
+
+```sh
+# 列出当前 24 集；核验全部数据和 72 份划分
+python run_unified_benchmark.py --list
+python run_unified_benchmark.py --verify
+
+# 查看当前主表完整运行计划；不启动训练
+python run_unified_benchmark.py --all-methods
+
+# 当前主表：24 集 × 3 种子 × 9 方法
+python run_unified_benchmark.py --name main_table --all-methods --device cuda --run
+
+# 默认配对：同主表设置的 DDAE 重构对照与完整 DOCL
+python run_unified_benchmark.py --name matched_ablation --run
+
+# 仅运行指定方法、数据集和种子
+python run_unified_benchmark.py --name example --dataset old__glass --seed 42 --method DOCL --run
+
+# 核验成功记录并接续未启动项；失败或中断尝试保留，自动跳过
+python run_unified_benchmark.py --name main_table --all-methods --device cuda --run --resume
+
+# 从原始评分复算指标并检查覆盖
+python analyze_results.py results/main_table
+```
+
+当前主表方法是 **DOCL、AE、VAE、DeepSVDD、DRL、DIF、DAE、DDPM、DDAE-C**。
+`DDAE` 是额外的同设置重构对照，与 `DDAE-C` 分开保存。各 baseline 沿用自己的固定配方。
+
+DOCL 使用 λ=0.1、c=0.25、学习率 0.002、宽度 1024/512、β 末端 0.02；
+100 总轮包含 20 轮辅助目标预热，使用 R49 评分和 A/B 两组评分噪声。
+DDAE 对照使用相同骨干、学习率、噪声日程和评分，排序权重为零。
+实际配方与来源见 [notes/protocol.md](notes/protocol.md) 和各适配器的 `PARAMETERS`。
+
+数据沿用论文实验的原协议：保留输入 dtype，对完整原始 X 归一化，然后按 NumPy legacy 随机流程划分。
+正常样本的一半用于训练；其余正常样本和全部异常样本用于测试。实际行索引写入每个 seed 的 `split.json`。
+每集内先平均 A/B，再平均三个种子，最后对数据集等权平均。AP 与梯形 PR-AUC 分开报告。
+
+成功产物在续跑前核对哈希；失败和中断记录保留在 `.方法名.inprogress/`，不会自动重试。
+汇总同时输出覆盖和失败表，覆盖不完整的方法不生成全范围平均值。
+运行目录的配置、源码哈希和环境记录必须匹配，才能继续。
+
+## 论文
+
+```sh
+python -m pip install -r paper/requirements.txt
+python paper/tools/build_paper.py
+```
+
+需在 PATH 中安装 Tectonic。图件由当前 SVG 源文件生成编译用 PDF。
+GitHub 保存当前源码、固定数据和来源记录；论文 PDF、模型、评分和运行日志在本地生成。
+后续在同一份 `paper/IJAR.tex` 上修改和编译，不增加编号版本目录。
+
+## 验证
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+数据来源与字段见 [data/schemas/README.md](data/schemas/README.md)。
+迁移与等价检查见 [notes/README.md](notes/README.md)。

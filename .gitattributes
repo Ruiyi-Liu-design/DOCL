@@ -1,4 +1,7 @@
-* text=auto
+* text=auto eol=lf
 *.svg text eol=lf
 # Preserve the exact bytes of the frozen training implementation and its audit.
-src/** -text
+model/** -text whitespace=cr-at-eol
+vendor/** -text -whitespace
+data/*.mat binary
+*.sh text eol=lf

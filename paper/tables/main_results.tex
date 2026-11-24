@@ -1,0 +1,87 @@
+\begin{table}[!p]
+\centering
+\captionsetup{font=footnotesize,labelsep=newline,justification=centering}
+\caption{AUC-ROC results (\%, mean$\pm$sample standard deviation across three training seeds after A/B averaging). Bold denotes the best and underline the second-best unrounded mean.}
+\label{tab:main-roc}
+{\fontfamily{ptm}\fontsize{7.3}{9.2}\selectfont
+\setlength{\tabcolsep}{1.0pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Datasets & AE & VAE & DeepSVDD & DRL & DIF & DAE & DDPM & DDAE-C & DOCL \\
+\midrule
+AIDS Censoring & 70.92\textpm{}0.83 & 64.01\textpm{}0.19 & 45.23\textpm{}17.88 & \underline{74.03\textpm{}3.16} & 58.39\textpm{}4.56 & 73.57\textpm{}1.18 & 56.36\textpm{}0.78 & 66.02\textpm{}0.12 & \textbf{74.06\textpm{}1.82} \\
+Arrhythmia & 78.51\textpm{}0.50 & 77.93\textpm{}0.46 & 75.73\textpm{}1.21 & 77.23\textpm{}3.00 & 60.81\textpm{}1.89 & \underline{78.52\textpm{}0.57} & 71.93\textpm{}1.45 & 78.39\textpm{}0.24 & \textbf{78.55\textpm{}0.38} \\
+Breast cancer & 62.45\textpm{}7.69 & 66.78\textpm{}0.63 & 62.51\textpm{}0.93 & \underline{68.90\textpm{}4.55} & 66.79\textpm{}0.93 & 68.00\textpm{}2.52 & 58.97\textpm{}1.08 & 63.66\textpm{}0.50 & \textbf{68.95\textpm{}1.87} \\
+Chess (nowin) & 95.33\textpm{}0.41 & 84.41\textpm{}0.93 & 73.10\textpm{}5.51 & 95.73\textpm{}0.36 & 76.18\textpm{}0.68 & \underline{96.32\textpm{}0.78} & 72.36\textpm{}0.36 & 87.67\textpm{}1.02 & \textbf{97.94\textpm{}0.16} \\
+Fault & \underline{78.01\textpm{}0.84} & 57.47\textpm{}0.36 & 46.93\textpm{}0.59 & 76.26\textpm{}1.50 & 73.16\textpm{}1.28 & 75.31\textpm{}1.93 & 58.20\textpm{}2.93 & 69.61\textpm{}0.43 & \textbf{78.19\textpm{}1.21} \\
+German & 91.30\textpm{}0.42 & \underline{93.80\textpm{}0.39} & 50.84\textpm{}9.09 & 90.12\textpm{}2.25 & 72.59\textpm{}2.12 & 92.73\textpm{}2.44 & 57.81\textpm{}2.83 & 90.99\textpm{}0.51 & \textbf{94.10\textpm{}1.41} \\
+Glass & 85.01\textpm{}0.88 & 69.22\textpm{}1.65 & \underline{91.55\textpm{}2.87} & \textbf{91.66\textpm{}0.78} & 89.68\textpm{}2.37 & 80.40\textpm{}9.24 & 78.05\textpm{}6.63 & 73.98\textpm{}3.00 & 88.57\textpm{}1.06 \\
+Horse & 92.30\textpm{}4.54 & \textbf{94.13\textpm{}0.92} & 84.36\textpm{}5.57 & 89.09\textpm{}7.04 & 63.57\textpm{}16.17 & 92.24\textpm{}3.82 & 67.92\textpm{}4.86 & 90.35\textpm{}3.44 & \underline{92.90\textpm{}3.47} \\
+Iris (virginica) & 96.48\textpm{}2.83 & \textbf{99.15\textpm{}0.28} & 97.03\textpm{}3.00 & 92.91\textpm{}3.40 & 82.00\textpm{}1.59 & 87.15\textpm{}17.85 & 81.91\textpm{}5.51 & 97.61\textpm{}0.59 & \underline{98.61\textpm{}1.45} \\
+Landsat & \underline{70.99\textpm{}0.63} & 57.51\textpm{}0.75 & 65.41\textpm{}2.21 & 70.61\textpm{}5.99 & 66.99\textpm{}0.87 & 66.98\textpm{}0.82 & 51.62\textpm{}0.71 & 53.32\textpm{}0.38 & \textbf{73.41\textpm{}0.60} \\
+Letter & 94.03\textpm{}1.24 & 52.34\textpm{}0.88 & 64.01\textpm{}2.22 & 91.26\textpm{}0.68 & 74.99\textpm{}2.59 & \underline{94.71\textpm{}0.82} & 59.51\textpm{}2.62 & 77.99\textpm{}1.12 & \textbf{96.12\textpm{}0.16} \\
+MAGIC Gamma & 81.83\textpm{}0.85 & 67.16\textpm{}0.25 & 66.56\textpm{}1.23 & 77.38\textpm{}1.15 & 72.69\textpm{}1.88 & \underline{82.58\textpm{}4.06} & 71.44\textpm{}0.20 & 77.07\textpm{}0.53 & \textbf{83.73\textpm{}1.28} \\
+MNIST & 93.73\textpm{}0.81 & 87.92\textpm{}2.20 & 62.44\textpm{}15.77 & 91.92\textpm{}1.00 & 66.35\textpm{}3.92 & \underline{94.41\textpm{}0.28} & 79.57\textpm{}1.57 & 90.75\textpm{}0.20 & \textbf{94.87\textpm{}0.29} \\
+Monks (0/25) & 84.37\textpm{}1.60 & 94.90\textpm{}0.54 & 70.36\textpm{}4.11 & \textbf{96.60\textpm{}2.04} & 86.26\textpm{}2.96 & 87.04\textpm{}13.67 & 68.38\textpm{}1.97 & 54.89\textpm{}5.86 & \underline{95.50\textpm{}2.23} \\
+NHANES Age & 83.80\textpm{}2.39 & 67.17\textpm{}0.72 & 62.61\textpm{}24.83 & \underline{84.56\textpm{}4.82} & 63.34\textpm{}5.16 & 79.77\textpm{}7.40 & 60.00\textpm{}0.60 & 80.42\textpm{}2.30 & \textbf{88.75\textpm{}1.76} \\
+Nursery & 68.80\textpm{}6.70 & 58.70\textpm{}1.77 & 46.49\textpm{}12.12 & 48.42\textpm{}12.87 & 62.11\textpm{}8.80 & \textbf{71.34\textpm{}10.45} & 52.93\textpm{}2.18 & \underline{69.76\textpm{}2.93} & 67.20\textpm{}10.47 \\
+Optdigits & 94.05\textpm{}0.39 & 52.94\textpm{}0.77 & 59.78\textpm{}18.16 & 90.57\textpm{}5.81 & 50.98\textpm{}4.07 & \underline{94.10\textpm{}1.18} & 59.59\textpm{}2.02 & 76.24\textpm{}1.76 & \textbf{96.23\textpm{}0.45} \\
+Pendigits & \underline{99.75\textpm{}0.09} & 94.04\textpm{}0.02 & 41.01\textpm{}9.08 & 96.40\textpm{}3.43 & 93.63\textpm{}3.22 & 99.21\textpm{}0.24 & 83.24\textpm{}0.56 & 93.41\textpm{}1.36 & \textbf{99.86\textpm{}0.07} \\
+Seismic & \underline{71.77\textpm{}0.29} & 68.21\textpm{}0.38 & 52.27\textpm{}8.30 & 67.51\textpm{}2.01 & \textbf{72.29\textpm{}0.56} & 67.18\textpm{}2.05 & 63.02\textpm{}1.94 & 70.67\textpm{}0.58 & 71.15\textpm{}0.46 \\
+Speech & 54.65\textpm{}1.27 & 46.39\textpm{}0.50 & 53.88\textpm{}6.13 & \textbf{55.14\textpm{}3.90} & 51.18\textpm{}2.53 & 54.17\textpm{}1.46 & 49.85\textpm{}4.14 & 46.82\textpm{}0.62 & \underline{55.12\textpm{}0.62} \\
+Tic-tac-toe & 80.40\textpm{}3.31 & 73.98\textpm{}0.44 & 56.29\textpm{}1.07 & 79.78\textpm{}2.97 & 72.44\textpm{}4.33 & \underline{83.49\textpm{}3.80} & 52.57\textpm{}1.33 & 71.18\textpm{}2.33 & \textbf{86.50\textpm{}3.46} \\
+Vertebral & 54.81\textpm{}14.02 & 41.70\textpm{}3.58 & 32.96\textpm{}3.48 & \textbf{67.17\textpm{}8.59} & 48.44\textpm{}4.57 & 57.43\textpm{}4.10 & 52.32\textpm{}2.84 & 50.51\textpm{}2.44 & \underline{63.02\textpm{}5.89} \\
+Vowels & 98.00\textpm{}1.00 & 62.54\textpm{}0.11 & 70.70\textpm{}6.23 & 99.14\textpm{}0.19 & 91.76\textpm{}1.44 & \underline{99.27\textpm{}0.50} & 77.59\textpm{}0.60 & 88.82\textpm{}1.43 & \textbf{99.40\textpm{}0.09} \\
+Waveform & 71.09\textpm{}1.64 & 64.00\textpm{}0.50 & 61.26\textpm{}7.01 & \underline{75.96\textpm{}0.83} & 59.14\textpm{}8.42 & 74.87\textpm{}1.27 & 51.45\textpm{}0.98 & 54.53\textpm{}3.57 & \textbf{76.55\textpm{}0.86} \\
+\midrule
+Average & \underline{81.35} & 70.68 & 62.22 & 81.18 & 69.82 & 81.28 & 64.02 & 73.94 & \textbf{84.14} \\
+Average rank & 3.583 & 5.917 & 7.375 & 3.583 & 6.125 & 3.375 & 7.833 & 5.667 & 1.542 \\
+Wins & 0 & 2 & 0 & 4 & 1 & 1 & 0 & 0 & 16 \\
+Average std & 2.30 & 0.80 & 7.03 & 3.43 & 3.62 & 3.85 & 2.11 & 1.55 & 1.73 \\
+\bottomrule
+\end{tabular}}
+\par\vspace{8pt}
+\centering
+\captionsetup{font=footnotesize,labelsep=newline,justification=centering}
+\caption{AUC-PR results (\%, mean$\pm$sample standard deviation across three training seeds after A/B averaging). Bold denotes the best and underline the second-best unrounded mean.}
+\label{tab:main-pr}
+{\fontfamily{ptm}\fontsize{7.3}{9.2}\selectfont
+\setlength{\tabcolsep}{1.0pt}
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Datasets & AE & VAE & DeepSVDD & DRL & DIF & DAE & DDPM & DDAE-C & DOCL \\
+\midrule
+AIDS Censoring & 57.07\textpm{}0.93 & 50.56\textpm{}0.73 & 39.78\textpm{}12.63 & \textbf{62.92\textpm{}5.55} & 45.22\textpm{}4.66 & 59.14\textpm{}1.18 & 44.66\textpm{}0.42 & 51.83\textpm{}0.89 & \underline{61.14\textpm{}1.89} \\
+Arrhythmia & 53.08\textpm{}1.82 & \underline{54.30\textpm{}0.90} & 52.77\textpm{}4.01 & 52.44\textpm{}4.07 & 32.47\textpm{}1.15 & 53.42\textpm{}1.32 & 49.98\textpm{}0.49 & 54.13\textpm{}1.54 & \textbf{54.76\textpm{}0.37} \\
+Breast cancer & 57.81\textpm{}7.50 & \underline{64.17\textpm{}0.32} & 57.26\textpm{}2.62 & 63.95\textpm{}7.74 & 63.31\textpm{}1.26 & 60.85\textpm{}2.79 & 54.29\textpm{}1.95 & 57.19\textpm{}0.48 & \textbf{64.28\textpm{}3.38} \\
+Chess (nowin) & 82.03\textpm{}1.24 & 48.19\textpm{}1.99 & 56.92\textpm{}7.75 & 85.62\textpm{}2.16 & 43.79\textpm{}1.87 & \underline{86.06\textpm{}1.57} & 44.88\textpm{}0.79 & 58.43\textpm{}1.20 & \textbf{90.24\textpm{}0.57} \\
+Fault & \textbf{76.73\textpm{}1.29} & 59.14\textpm{}1.28 & 52.99\textpm{}1.45 & 74.99\textpm{}1.24 & 70.20\textpm{}2.93 & 75.16\textpm{}1.00 & 59.16\textpm{}2.41 & 68.32\textpm{}0.68 & \underline{76.66\textpm{}0.33} \\
+German & 27.29\textpm{}1.11 & \underline{37.80\textpm{}1.92} & 3.99\textpm{}0.58 & 28.17\textpm{}13.02 & 7.77\textpm{}0.70 & 29.55\textpm{}1.91 & 6.60\textpm{}1.68 & 26.74\textpm{}6.94 & \textbf{38.29\textpm{}4.22} \\
+Glass & 24.75\textpm{}6.67 & 14.77\textpm{}1.37 & \textbf{42.64\textpm{}5.22} & \underline{41.93\textpm{}1.59} & 35.08\textpm{}6.86 & 24.10\textpm{}2.58 & 32.06\textpm{}4.51 & 25.05\textpm{}6.54 & 32.69\textpm{}7.07 \\
+Horse & \underline{52.80\textpm{}25.93} & 51.83\textpm{}2.06 & 31.86\textpm{}14.65 & 36.91\textpm{}17.03 & 19.64\textpm{}11.33 & 51.72\textpm{}22.63 & 21.12\textpm{}3.90 & 39.18\textpm{}6.43 & \textbf{54.28\textpm{}18.76} \\
+Iris (virginica) & 83.19\textpm{}15.37 & \textbf{95.99\textpm{}1.48} & 90.84\textpm{}9.80 & 67.80\textpm{}20.45 & 41.50\textpm{}9.91 & 75.93\textpm{}26.98 & 54.08\textpm{}13.78 & 86.80\textpm{}4.85 & \underline{93.40\textpm{}6.36} \\
+Landsat & 53.88\textpm{}0.44 & 36.78\textpm{}0.32 & 55.14\textpm{}2.27 & \underline{55.83\textpm{}9.87} & 43.98\textpm{}0.35 & 52.52\textpm{}0.78 & 33.48\textpm{}0.41 & 36.78\textpm{}0.34 & \textbf{59.93\textpm{}0.41} \\
+Letter & 67.63\textpm{}5.80 & 13.50\textpm{}0.36 & 31.68\textpm{}1.59 & 69.14\textpm{}3.00 & 28.04\textpm{}4.06 & \underline{74.33\textpm{}4.37} & 17.22\textpm{}1.71 & 32.44\textpm{}0.67 & \textbf{77.94\textpm{}1.54} \\
+MAGIC Gamma & 85.44\textpm{}1.17 & 72.58\textpm{}0.23 & 73.28\textpm{}0.97 & 81.72\textpm{}0.83 & 78.58\textpm{}1.06 & \underline{85.79\textpm{}3.63} & 76.27\textpm{}0.14 & 81.56\textpm{}0.44 & \textbf{86.90\textpm{}1.00} \\
+MNIST & 75.89\textpm{}2.65 & 58.63\textpm{}3.71 & 46.77\textpm{}11.00 & 72.63\textpm{}4.31 & 28.20\textpm{}2.75 & \underline{77.04\textpm{}1.65} & 51.14\textpm{}1.45 & 65.38\textpm{}0.86 & \textbf{77.55\textpm{}1.52} \\
+Monks (0/25) & 64.63\textpm{}2.36 & 77.22\textpm{}2.05 & 43.16\textpm{}5.06 & \underline{87.86\textpm{}2.27} & 66.57\textpm{}7.82 & 73.47\textpm{}24.01 & 33.43\textpm{}4.89 & 22.68\textpm{}2.33 & \textbf{89.45\textpm{}1.14} \\
+NHANES Age & 57.79\textpm{}5.19 & 37.82\textpm{}1.01 & 45.01\textpm{}19.19 & \underline{58.39\textpm{}6.91} & 35.41\textpm{}4.31 & 53.49\textpm{}10.42 & 34.72\textpm{}0.90 & 48.46\textpm{}3.06 & \textbf{66.51\textpm{}4.28} \\
+Nursery & \textbf{17.44\textpm{}4.33} & 7.96\textpm{}1.19 & 4.95\textpm{}1.67 & 5.15\textpm{}2.00 & 7.72\textpm{}3.07 & \underline{14.34\textpm{}4.48} & 5.45\textpm{}0.46 & 12.54\textpm{}2.74 & 9.94\textpm{}4.12 \\
+Optdigits & 30.63\textpm{}1.26 & 5.31\textpm{}0.08 & 7.62\textpm{}3.06 & 26.86\textpm{}10.95 & 5.51\textpm{}0.47 & \underline{31.34\textpm{}3.88} & 7.07\textpm{}0.23 & 10.36\textpm{}0.69 & \textbf{40.96\textpm{}2.49} \\
+Pendigits & \underline{91.99\textpm{}1.88} & 35.49\textpm{}0.80 & 5.86\textpm{}2.64 & 52.08\textpm{}19.33 & 40.71\textpm{}15.33 & 81.84\textpm{}2.69 & 20.51\textpm{}1.53 & 28.00\textpm{}5.22 & \textbf{94.98\textpm{}2.43} \\
+Seismic & \textbf{24.20\textpm{}0.62} & 21.58\textpm{}0.66 & 17.08\textpm{}3.46 & 21.37\textpm{}1.29 & \underline{23.95\textpm{}2.15} & 20.90\textpm{}1.17 & 18.91\textpm{}1.36 & 22.27\textpm{}1.00 & 21.89\textpm{}0.72 \\
+Speech & \underline{5.13\textpm{}0.92} & 3.28\textpm{}0.03 & 4.12\textpm{}1.25 & 3.96\textpm{}0.85 & 3.27\textpm{}0.25 & 4.93\textpm{}0.98 & 3.17\textpm{}0.37 & 3.32\textpm{}0.01 & \textbf{5.15\textpm{}0.89} \\
+Tic-tac-toe & 53.70\textpm{}4.78 & 26.90\textpm{}0.34 & 25.20\textpm{}2.20 & 49.72\textpm{}7.72 & 37.35\textpm{}4.07 & \underline{61.09\textpm{}6.60} & 20.51\textpm{}0.23 & 31.04\textpm{}3.17 & \textbf{62.38\textpm{}5.29} \\
+Vertebral & 26.18\textpm{}9.29 & 17.98\textpm{}1.22 & 17.12\textpm{}1.25 & \textbf{37.71\textpm{}18.00} & 21.63\textpm{}2.23 & 24.77\textpm{}3.15 & 24.19\textpm{}5.00 & 20.58\textpm{}1.34 & \underline{29.62\textpm{}5.77} \\
+Vowels & 87.02\textpm{}4.37 & 12.27\textpm{}0.70 & 33.65\textpm{}12.82 & 91.11\textpm{}1.65 & 48.75\textpm{}9.30 & \underline{93.70\textpm{}3.32} & 24.69\textpm{}1.92 & 36.00\textpm{}9.34 & \textbf{95.39\textpm{}1.24} \\
+Waveform & \underline{20.52\textpm{}2.83} & 8.35\textpm{}0.12 & 14.59\textpm{}5.84 & \textbf{38.07\textpm{}11.46} & 12.97\textpm{}8.62 & 20.22\textpm{}0.63 & 6.20\textpm{}0.20 & 6.54\textpm{}0.32 & 18.84\textpm{}2.45 \\
+\midrule
+Average & 53.20 & 38.02 & 35.59 & 52.76 & 35.07 & \underline{53.57} & 30.99 & 38.57 & \textbf{58.47} \\
+Average rank & 3.458 & 6.000 & 6.708 & 3.750 & 6.417 & 3.542 & 7.792 & 5.667 & 1.667 \\
+Wins & 3 & 1 & 1 & 3 & 0 & 0 & 0 & 0 & 16 \\
+Average std & 4.57 & 1.04 & 5.54 & 7.22 & 4.44 & 5.57 & 2.11 & 2.55 & 3.26 \\
+\bottomrule
+\end{tabular}}
+\end{table}
