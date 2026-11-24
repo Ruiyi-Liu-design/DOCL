@@ -18,11 +18,6 @@
     },
     {
       "paper_location": "Table IV",
-      "latex_label": "tab:mixed",
-      "source": "mixed/summary.csv"
-    },
-    {
-      "paper_location": "Table V",
       "latex_label": "tab:ablation",
       "source": "ablation/summary.csv"
     },

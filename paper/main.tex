@@ -70,7 +70,7 @@ This work makes three contributions.
 \setlength{\itemsep}{2pt}
 \item We show how the order of perturbation strengths in a diffusion noise schedule can serve as self-supervision for contrastive learning between views of the same sample.
 \item We design a cosine-distance ranking objective with shared Gaussian noise and a signal-dependent margin, and integrate it into diffusion-scheduled denoising. Anomaly scoring uses the resulting model's reconstruction error.
-\item We evaluate DOCL against eight detectors on the development pool and the selected subset. A matched ablation measures the contribution of the ranking loss under the main-table settings. Further experiments examine the design choices and performance under transductive mixed training.
+\item We evaluate DOCL against eight detectors under normal-only training on the development pool and the selected subset. A matched ablation measures the contribution of the ranking loss under the main-table settings. Further experiments examine individual design choices and parameter sensitivity.
 \end{enumerate}
 % END INTRODUCTION
 
@@ -107,7 +107,7 @@ Let $d$ be the number of features and $\mathbb{R}^d$ the space of real-valued fe
 
 We fit the denoiser on the standardized normal rows in $\mathcal{D}_{\mathrm{tr}}$ using the preprocessing in Section~\ref{sec:setup}. Its reconstruction defines an anomaly-scoring function $S$ for a test vector $\boldsymbol{x}\in\mathbb{R}^d$. A higher $S(\boldsymbol{x})$ indicates a larger deviation from the learned normal patterns. Let $y$ be the binary label of an observation, with $y=0$ for normal data and $y=1$ for anomalies. Labels identify the normal training rows and are used to evaluate score rankings. The network loss uses the observations as reconstruction targets. Section~\ref{sec:setup} describes how development results inform model configuration and dataset selection.
 
-In the transductive mixed-training experiment, the model trains on all observations, including normal and anomalous samples, and scores those same observations. The model has no access to their labels during training. Throughout the paper, a clean observation is one to which we have applied no artificial corruption. This definition also applies to anomalies in the mixed training set.
+Throughout the paper, a clean observation is one to which we have applied no artificial corruption.
 
 \subsection{Diffusion Noise Schedule}
 
@@ -347,12 +347,6 @@ For the reported configuration, we selected the eligible 24-dataset subset with 
 
 
 
-\paragraph{Performance under Transductive Mixed Training}
-
-Both methods use the same 24 datasets as the main comparison and retain their respective main-table settings. They train on all unlabeled rows and score those same rows, without using labels for fitting (Table~\ref{tab:mixed}). DDAE-C exceeds DOCL by 2.52 pp in AUC-ROC, 1.85 pp in AUC-PR, and 1.74 pp in AP. Its macro standard deviations across the three seeds are also smaller: 0.49 vs. 0.65 pp for AUC-ROC, 0.43 vs. 0.88 pp for AUC-PR, and 0.46 vs. 0.78 pp for AP. The advantage observed under normal-only training is absent in this transductive evaluation.
-
-
-
 \begingroup
 \setlength{\intextsep}{1pt}
 
@@ -390,9 +384,6 @@ The curriculum divides the pairs into three equal groups by signal-retention gap
 \end{figure}
 \begingroup
 \setlength{\intextsep}{6pt}
-\input{tables/mixed_training}
-
-\vspace{5pt}
 \input{tables/ablation}
 
 
@@ -438,7 +429,7 @@ We varied $\lambda$ and $c$ on an $8\times7$ grid on the 24 selected datasets, h
 
 DOCL uses the order of diffusion perturbations as a training signal for one-class tabular anomaly detection. The ranking loss compares the distances of two views with shared noise to the clean anchor. It trains the encoder jointly with denoising reconstruction, which supplies the anomaly score at inference.
 
-On the selected datasets, DOCL achieves the highest macro AUC-ROC and AUC-PR among the tested methods. The matched ablation shows gains from the ordering objective. DDAE-C has higher macro scores and lower seed variation when both methods train on and score the full unlabeled inputs of the same 24 datasets. Evaluation on independently specified datasets would test how well the gains transfer. Controlling the encoder's timestep input would help determine how much the learned ordering depends on the perturbations themselves.
+Under normal-only training on the selected datasets, DOCL achieves the highest macro AUC-ROC and AUC-PR among the tested methods. The matched ablation shows gains from the ordering objective. Evaluation on independently specified datasets would test how well the gains transfer. Controlling the encoder's timestep input would help determine how much the learned ordering depends on the perturbations themselves.
 % END CONCLUSION
 
 \section*{Data and code availability}

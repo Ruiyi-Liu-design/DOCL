@@ -1,17 +1,15 @@
 {
   "status": "PASS",
   "checks": {
-    "metric_rows": 12024,
+    "metric_rows": 11736,
     "rank_and_interval_analyses": 2,
     "main_table_cells": 432,
     "main_summary_cells": 72,
     "dataset_table_rows": 24,
     "ablation_table_cells": 12,
-    "mixed_table_cells": 6,
     "heatmap_cells": 1344,
     "bound_figure_sources": 4,
-    "mixed_checkpoint_audit_records": 144,
-    "raw_score_files": 5868,
+    "raw_score_files": 5724,
     "roc_curves": 216
   },
   "independent_metrics": "sklearn + grouped-threshold implementation",

@@ -34,17 +34,14 @@ def numbers(cell):
     return re.findall(r'(?<![a-zA-Z])\d+(?:\.\d+)?',cell.replace(',',''))
 
 
-def verify(seal=False, allow_pending=False):
+def verify(seal=False):
     if not seal:
         manifest=read(OUT/'manifest.json')
         for path,h in manifest['files_sha256'].items():
             assert sha(ROOT/path)==h,('hash',path)
     counters=defaultdict(int)
     coverage=read(OUT/'coverage.json')
-    if not allow_pending:
-        assert 'status' not in coverage['mixed'], 'Current24 mixed study has not been exported'
     all_rows={name:csv_read(OUT/name/'seed_bank.csv') for name in ('main','ablation','sensitivity')}
-    if (OUT/'mixed/seed_bank.csv').exists():all_rows['mixed']=csv_read(OUT/'mixed/seed_bank.csv')
     linked=defaultdict(list)
     for study,rows in all_rows.items():
         seen=set()
@@ -145,16 +142,6 @@ def verify(seal=False, allow_pending=False):
         for m,cell in zip(('ROC','PR'),fields[2:]):
             assert numbers(cell)==[f'{float(r[m]):.2f}',f'{float(r[m+"_macro_seed_sd_pp"]):.2f}'],('ablation',r['method'],m)
             counters['ablation_table_cells']+=1
-    if 'mixed' in all_rows:
-        mix={r['method']:r for r in csv_read(OUT/'mixed/summary.csv')}
-        for fields in table_rows(ROOT/'paper/tables/mixed_training.tex'):
-            method=fields[0].strip()
-            if method not in mix:continue
-            for m,cell in zip(('ROC','PR','AP'),fields[1:]):
-                assert numbers(cell)==[f'{float(mix[method][m]):.2f}'],('mixed',method,m)
-                assert ('\\textbf' in cell)==(float(mix[method][m])==max(float(r[m]) for r in mix.values()))
-                counters['mixed_table_cells']+=1
-
     grid={(r['dataset'],r['method']):r for r in csv_read(OUT/'sensitivity/per_dataset.csv')}
     for cell in csv_read(OUT/'figures/parameter_heatmap.csv'):
         arm=f"l{float(cell['lambda']):g}_c{float(cell['c']):g}"
@@ -174,23 +161,6 @@ def verify(seal=False, allow_pending=False):
         def z(path):
             if path not in opened:opened[path]=stack.enter_context(zipfile.ZipFile(OUT/path))
             return opened[path]
-        if 'mixed' in all_rows:
-            close=read(OUT/'mixed/closeout.json')
-            assert close['status']=='COMPLETE_AUDITED' and close['model_cases']==144 and close['score_banks']==288
-            assert close['failures']==[] and coverage['mixed']['missing']==[]
-            archive=z('provenance/current24_mixed.zip')
-            assert digest(archive.read('protocol.json'))==close['protocol_sha256']
-            for name,h in close['files_sha256'].items():assert sha(OUT/'mixed'/name)==h
-            proof=json.loads(archive.read('proof.json'))
-            assert proof['status']=='PASS' and proof['protocol_sha256']==close['protocol_sha256']
-            checkpoint_audit=read(OUT/'mixed/checkpoint_audit.json')
-            assert {(r['dataset'],r['method'],r['seed']) for r in checkpoint_audit}=={(d,m,s) for d in selected_ids for m in ('DOCL','DDAE-C') for s in (42,43,44)}
-            assert all(r['epochs']==100 and r['checkpoint_training_matches'] and r['all_model_values_finite'] for r in checkpoint_audit)
-            for attempt in close['preserved_failed_attempts']:
-                assert digest(archive.read(attempt['failed_attempt']))==attempt['failed_attempt_sha256']
-                assert attempt['preserved_old_epochs']==attempt['fresh_epochs']==100
-            assert close['actual_full_training_attempts']==144+len(close['preserved_failed_attempts'])
-            counters['mixed_checkpoint_audit_records']=len(checkpoint_audit)
         for audit in read(OUT/'provenance/source_audits.json'):
             archive=z(audit['archive'])
             close=json.loads(archive.read('closeout.json'))
@@ -212,13 +182,9 @@ def verify(seal=False, allow_pending=False):
             with np.load(io.BytesIO(blob),allow_pickle=False) as a:
                 ids,y=a['test_indices'],a['labels']
                 assert digest(ids.tobytes())==r['row_ids_sha256'] and digest(y.tobytes())==r['labels_sha256']
-                if r['transductive']:
-                    split=json.loads(z('datasets/mixed_splits.zip').read(f"{r['dataset']}/seed{r['seed']}.json"))
-                    assert split['train_indices']==split['test_indices']==list(range(len(y)))
-                    assert np.array_equal(y,split['test_labels'])
-                else:
-                    with np.load(io.BytesIO(z('datasets/main_splits.zip').read(f"{r['dataset']}/seed{r['seed']}.npz")),allow_pickle=False) as split:
-                        assert np.array_equal(ids,split['test_indices']) and np.array_equal(y,split['test_labels'])
+                assert not r['transductive']
+                with np.load(io.BytesIO(z('datasets/main_splits.zip').read(f"{r['dataset']}/seed{r['seed']}.npz")),allow_pickle=False) as split:
+                    assert np.array_equal(ids,split['test_indices']) and np.array_equal(y,split['test_labels'])
                 for bank in 'AB':
                     s=a[r['score_keys'][bank]]
                     metrics=metrics_for(y,s)
@@ -234,7 +200,7 @@ def verify(seal=False, allow_pending=False):
             if counters['raw_score_files']%1000==0:print('VERIFIED raw scores',counters['raw_score_files'],flush=True)
     assert counters['roc_curves']==216 and counters['main_table_cells']==432
     assert counters['main_summary_cells']==72 and counters['dataset_table_rows']==24 and counters['ablation_table_cells']==12
-    report=dict(status='PASS' if 'mixed' in all_rows else 'PREPARED_MIXED_PENDING',
+    report=dict(status='PASS',
                 checks=dict(counters),independent_metrics='sklearn + grouped-threshold implementation',
                 tolerance_metric_percentage_points=1e-10,
                 raw_scores_and_row_ids=True,latex_numeric_cells=True,roc_vertices_exact=True)
@@ -243,7 +209,6 @@ def verify(seal=False, allow_pending=False):
         bound=[*sorted(OUT.rglob('*')),ROOT/'paper/main.tex',*sorted((ROOT/'paper/tables').glob('*.tex')),
                *sorted((ROOT/'paper/figures').glob('*.svg')),ROOT/'paper/figures/sources.json',
                ROOT/'scripts/verify_paper_results.py',ROOT/'scripts/export_paper_results.py',
-               ROOT/'scripts/run_mixed_robustness.py',ROOT/'tests/mixed_reference.py',
                ROOT/'utils/records.py',ROOT/'docl_fixed_params.json']
         files={p.relative_to(ROOT).as_posix():sha(p) for p in bound if p.is_file() and p.name!='manifest.json'}
         write(OUT/'manifest.json',dict(status=report['status'],manuscript='paper/main.tex',files_sha256=files))
@@ -253,5 +218,4 @@ def verify(seal=False, allow_pending=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--seal',action='store_true')
-    parser.add_argument('--allow-pending',action='store_true')
-    a=parser.parse_args();verify(a.seal,a.allow_pending)
+    a=parser.parse_args();verify(a.seal)

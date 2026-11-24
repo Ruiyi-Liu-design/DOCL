@@ -90,7 +90,7 @@ def aggregate(rows):
     return datasets,summaries
 
 
-def export(archive, mixed=None):
+def export(archive):
     out=ROOT/'results/paper'
     out.mkdir(parents=True,exist_ok=True)
     v3=archive/'DOCL_Search40_20261112/followup_shared_v3'
@@ -281,95 +281,11 @@ def export(archive, mixed=None):
                     random_seed=20261112,replicates=50000,percentile_95_pp=np.quantile(delta[samples].mean(1),[.025,.975]).tolist()))
         write(out/'figures/critical_difference.json',stats)
 
-        if mixed:
-            import torch
-            state=read(mixed/'status.json')
-            replacements={}
-            recovery=mixed/'authorized_recovery'
-            if (recovery/'replacement_cases.json').exists():
-                assert read(recovery/'status.json')['state']=='COMPLETE_AUDIT_PENDING'
-                for r in read(recovery/'replacement_cases.json'):
-                    assert sha(mixed/r['receipt'])==r['receipt_sha256']
-                    assert sha(mixed/r['failed_attempt'])==r['failed_attempt_sha256']
-                    assert r['fresh_epochs']==100 and r['preserved_old_epochs']==100
-                    replacements[r['dataset'],r['method'],r['seed']]=r
-                recovery_proof=read(recovery/'proof.json')
-                assert recovery_proof['status']=='PASS' and recovery_proof['protocol_sha256']==sha(mixed/'protocol.json')
-                binding=read(recovery/'entry_binding.json')
-                assert sha(recovery/'recover_one.py')==binding['script_sha256']
-                assert sha(recovery/'authorization.json')==binding['authorization_sha256']
-            assert state['state']=='TRAINING_COMPLETE_AUDIT_PENDING'
-            assert state['completed']+len(replacements)==144 and state['failures']==len(replacements)
-            protocol=read(mixed/'protocol.json');assert set(protocol['datasets'])==selected
-            registration=read(mixed/'registration.json')
-            for name,h in registration['code_hashes'].items():assert sha(mixed/'source'/name)==h
-            for name,h in protocol['code_sha256'].items():assert sha(mixed/'source'/name)==h
-            proof=read(mixed/'proof.json')
-            assert proof['status']=='PASS' and proof['protocol_sha256']==sha(mixed/'protocol.json')
-            assert {(r['device'],r['method']) for r in proof['checks']}=={(d,m) for d in ('cpu','cuda') for m in ('DOCL','DDAE-C')}
-            assert all(r['epochs']==100 and r['model_optimizer_scores_bitwise_equal'] and r['serialization_pass'] for r in proof['checks'])
-            mixed_rows=[]
-            checkpoint_audit=[]
-            for dataset in sorted(selected):
-                for seed in SEEDS:
-                    folder=mixed/dataset/f'seed{seed}'
-                    split=read(folder/'split.json')
-                    zfile('datasets/mixed_splits.zip').write(folder/'split.json',f'{dataset}/seed{seed}.json')
-                    for method in ('DOCL','DDAE-C'):
-                        replacement=replacements.get((dataset,method,seed))
-                        p=mixed/replacement['receipt'] if replacement else folder/method/'metrics.json'
-                        r=read(p)
-                        assert r['protocol_sha256']==sha(mixed/'protocol.json')
-                        assert sha(folder/'split.json')==r['split_sha256']
-                        for artifact,h in r['artifacts'].items():assert sha(p.parent/artifact)==h
-                        info=read(p.parent/'training.json')
-                        assert info['epochs']==info['visits_min']==info['visits_max']==100
-                        assert info['rows_per_epoch']==len(split['test_labels'])
-                        assert [t['epoch'] for t in info['trace']]==list(range(1,101))
-                        assert all(t['rows']==info['rows_per_epoch'] for t in info['trace'])
-                        checkpoint=torch.load(p.parent/'model.pt',map_location='cpu',weights_only=True)
-                        assert checkpoint['training']==info
-                        expected_steps=100*((len(split['test_labels'])+split['batch_size']-1)//split['batch_size'])
-                        assert info['steps']==expected_steps
-                        assert {int(v['step']) for v in checkpoint['optimizer']['state'].values()}=={expected_steps}
-                        assert all(torch.isfinite(v).all() for v in checkpoint['model'].values())
-                        checkpoint_audit.append(dict(dataset=dataset,seed=seed,method=method,epochs=100,
-                            optimizer_steps=expected_steps,model_sha256=r['artifacts']['model.pt'],
-                            checkpoint_training_matches=True,all_model_values_finite=True))
-                        del checkpoint
-                        case=f'mixed/{method}/{dataset}/seed{seed}'
-                        values=raw(case,p,f'raw/mixed/{dataset}.zip',f'{method}/seed{seed}.npz',transductive=True)
-                        zfile('provenance/receipts.zip').write(p.parent/'training.json',case+'.training.json')
-                        mixed_rows+=rows_for(dataset,method,seed,case,values)
-            ds,summary=aggregate(mixed_rows)
-            csv_write(out/'mixed/seed_bank.csv',mixed_rows);csv_write(out/'mixed/per_dataset.csv',ds);csv_write(out/'mixed/summary.csv',summary)
-            for filename in ('protocol.json','environment.json','registration.json','proof.json','failures.json'):
-                zfile('provenance/current24_mixed.zip').write(mixed/filename,filename)
-            if (mixed/'overlap_ddae_c_check.json').exists():
-                zfile('provenance/current24_mixed.zip').write(mixed/'overlap_ddae_c_check.json','overlap_ddae_c_check.json')
-            if replacements:
-                for name in ('authorization.json','entry_binding.json','recover_one.py','proof.json','replacement_cases.json','status.json'):
-                    zfile('provenance/current24_mixed.zip').write(recovery/name,'authorized_recovery/'+name)
-                for record in replacements.values():
-                    zfile('provenance/current24_mixed.zip').write(mixed/record['failed_attempt'],record['failed_attempt'])
-                for p in sorted((mixed/'operational_incident_20261124_cuda').iterdir()):
-                    if p.is_file():zfile('provenance/current24_mixed.zip').write(p,p.relative_to(mixed).as_posix())
-            write(out/'mixed/checkpoint_audit.json',checkpoint_audit)
-            write(out/'mixed/closeout.json',dict(status='COMPLETE_AUDITED',model_cases=144,score_banks=288,
-                datasets=24,methods=2,failures=[],protocol_sha256=sha(mixed/'protocol.json'),
-                preserved_failed_attempts=list(replacements.values()),
-                actual_full_training_attempts=144+len(replacements),
-                actual_full_data_training_epochs=100*(144+len(replacements)),
-                reference_proof_training_attempts=len(proof['checks'])+(len(recovery_proof['checks']) if replacements else 0),
-                independent_metrics='sklearn and independent grouped-threshold implementation',
-                files_sha256={f:sha(out/'mixed'/f) for f in ('seed_bank.csv','per_dataset.csv','summary.csv','checkpoint_audit.json')}))
         write(out/'provenance/source_audits.json',audits)
     write(out/'raw_score_index.json',raw_records)
     write(out/'coverage.json',dict(main=dict(full_pool_datasets=52,main_table_datasets=24,methods=9,model_cases=1404,score_banks=2808,failures=[],missing=[]),
         ablation=dict(datasets=24,arms=6,model_cases=432,score_banks=864,failures=[],missing=[]),
         sensitivity=dict(datasets=24,configurations=56,model_cases=4032,score_banks=8064,failures=[],missing=[]),
-        mixed=dict(datasets=24,methods=2,model_cases=144,score_banks=288,failures=[],missing=[],
-                   preserved_failed_attempts=len(replacements),recovered_cases=len(replacements)) if mixed else {'status':'PENDING_NEW_CURRENT24_RUN'},
         unique_raw_score_files=len(raw_records),
         note='The uniform DOCL arm and grid anchor reuse the exact main-table scores. Failed historical search attempts remain in the main_search audit archive; they are not replaced by zeros.'))
     print('PACKAGE EXPORTED',len(raw_records),'unique score files',flush=True)
@@ -378,6 +294,5 @@ def export(archive, mixed=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive-root',type=Path,required=True)
-    parser.add_argument('--mixed-root',type=Path)
     args=parser.parse_args()
-    export(args.archive_root,args.mixed_root)
+    export(args.archive_root)
