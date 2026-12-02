@@ -38,7 +38,9 @@
         609.4487915039062
       ],
       "original_pdf_sha256": "f839926b3baff0d22fa08a9fed550d2dab24e98a3ace833317196f3838094f11",
-      "svg_sha256": "a151c34048010a79fc4e2e0336b5ec6706c6214def59a77f8ccc2ca501e136cf"
+      "svg_sha256": "aac856e4b9e7148c34b0120a6166c50680b2b078641088d7c498453d35519808",
+      "layout": "Original heatmaps, coordinates, colour scales and values preserved; panel titles and shared note supplied by LaTeX captions and prose.",
+      "previous_svg_sha256": "a151c34048010a79fc4e2e0336b5ec6706c6214def59a77f8ccc2ca501e136cf"
     }
   ]
 }

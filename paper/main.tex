@@ -407,7 +407,177 @@ Figure~\ref{fig:cd} shows the Nemenyi comparisons across the 24 datasets. The cr
 % Register the tall sensitivity figure early to keep its float near the analysis.
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\linewidth,height=.76\textheight,keepaspectratio]{figures/parameter_sensitivity.pdf}
+\captionsetup[subfigure]{font={footnotesize,stretch=0.9},skip=0pt,justification=centering}
+% Crop the approved vector master; subfigure captions supply labels (a)--(x).
+% 中文：裁取已确认的矢量原图，由 subfigure 统一生成 (a)--(x) 子图编号。
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=12.00000bp 533.08428bp 329.58621bp 13.06451bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{AIDS Censoring}
+% 中文：子图数据集为 AIDS Censoring。
+\label{fig:parameters-aids-censoring}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=180.65000bp 533.08460bp 169.28621bp 13.06419bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Arrhythmia}
+% 中文：子图数据集为 Arrhythmia。
+\label{fig:parameters-arrhythmia}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=340.95000bp 533.08494bp 7.73621bp 13.06385bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Breast cancer}
+% 中文：子图数据集为 Breast cancer。
+\label{fig:parameters-breast-cancer}
+\end{subfigure}\par\vspace{0pt}
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=12.00000bp 459.27028bp 329.58621bp 86.87851bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Chess (nowin)}
+% 中文：子图数据集为 Chess (nowin)。
+\label{fig:parameters-chess-nowin}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=180.65000bp 459.27082bp 169.28621bp 86.87797bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Fault}
+% 中文：子图数据集为 Fault。
+\label{fig:parameters-fault}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=340.95000bp 459.27129bp 7.73621bp 86.87750bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{German}
+% 中文：子图数据集为 German。
+\label{fig:parameters-german}
+\end{subfigure}\par\vspace{0pt}
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=12.00000bp 385.45696bp 329.58621bp 160.69183bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Glass}
+% 中文：子图数据集为 Glass。
+\label{fig:parameters-glass}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=180.65000bp 385.45798bp 169.28621bp 160.69081bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Horse}
+% 中文：子图数据集为 Horse。
+\label{fig:parameters-horse}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=340.95000bp 385.45888bp 7.73621bp 160.68991bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Iris (virginica)}
+% 中文：子图数据集为 Iris (virginica)。
+\label{fig:parameters-iris-virginica}
+\end{subfigure}\par\vspace{0pt}
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=12.00000bp 311.64958bp 329.58621bp 234.49921bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Landsat}
+% 中文：子图数据集为 Landsat。
+\label{fig:parameters-landsat}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=180.65000bp 311.64513bp 169.28621bp 234.50366bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Letter}
+% 中文：子图数据集为 Letter。
+\label{fig:parameters-letter}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=340.95000bp 311.64739bp 7.73621bp 234.50140bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{MAGIC Gamma}
+% 中文：子图数据集为 MAGIC Gamma。
+\label{fig:parameters-magic-gamma}
+\end{subfigure}\par\vspace{0pt}
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=12.00000bp 237.83739bp 329.58621bp 308.31140bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{MNIST}
+% 中文：子图数据集为 MNIST。
+\label{fig:parameters-mnist}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=180.65000bp 237.83989bp 169.28621bp 308.30890bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Monks (0/25)}
+% 中文：子图数据集为 Monks (0/25)。
+\label{fig:parameters-monks}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=340.95000bp 237.84240bp 7.73621bp 308.30640bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{NHANES Age}
+% 中文：子图数据集为 NHANES Age。
+\label{fig:parameters-nhanes-age}
+\end{subfigure}\par\vspace{0pt}
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=12.00000bp 164.03066bp 329.58621bp 382.11813bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Nursery}
+% 中文：子图数据集为 Nursery。
+\label{fig:parameters-nursery}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=180.65000bp 164.03185bp 169.28621bp 382.11694bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Optdigits}
+% 中文：子图数据集为 Optdigits。
+\label{fig:parameters-optdigits}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=340.95000bp 164.03298bp 7.73621bp 382.11581bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Pendigits}
+% 中文：子图数据集为 Pendigits。
+\label{fig:parameters-pendigits}
+\end{subfigure}\par\vspace{0pt}
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=12.00000bp 90.22002bp 329.58621bp 455.92877bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Seismic}
+% 中文：子图数据集为 Seismic。
+\label{fig:parameters-seismic}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=180.65000bp 90.22438bp 169.28621bp 455.92441bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Speech}
+% 中文：子图数据集为 Speech。
+\label{fig:parameters-speech}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=340.95000bp 90.22866bp 7.73621bp 455.92014bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Tic-tac-toe}
+% 中文：子图数据集为 Tic-tac-toe。
+\label{fig:parameters-tic-tac-toe}
+\end{subfigure}\par\vspace{0pt}
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=12.00000bp 16.41899bp 329.58621bp 529.72980bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Vertebral}
+% 中文：子图数据集为 Vertebral。
+\label{fig:parameters-vertebral}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=180.65000bp 16.42174bp 169.28621bp 529.72705bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Vowels}
+% 中文：子图数据集为 Vowels。
+\label{fig:parameters-vowels}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.325\linewidth}
+\centering
+\includegraphics[trim=340.95000bp 16.42467bp 7.73621bp 529.72412bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\caption{Waveform}
+% 中文：子图数据集为 Waveform。
+\label{fig:parameters-waveform}
+\end{subfigure}
 \caption{Sensitivity of DOCL to $\lambda$ and $c$.}
 % 中文：DOCL 对 $\lambda$ 和 $c$ 的敏感性。
 \label{fig:parameters}
