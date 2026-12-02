@@ -9,7 +9,7 @@
         753.75
       ],
       "original_pdf_sha256": "3a72df3b9770ae4d5be38ebead4941d95c2d01069f2071c589952259c8132482",
-      "svg_sha256": "fbe268862ba8694fc1b130b75c61dc721999f861848fae6f2495028789c78956"
+      "svg_sha256": "b36b1f7d524801a37fa205d66916e8408d472b413dc03b69af35886aec4bdeca"
     },
     {
       "name": "roc_curves",
@@ -23,11 +23,13 @@
     {
       "name": "critical_difference",
       "page_size_pt": [
-        538.5827026367188,
-        232.44094848632812
+        576.0,
+        248.39999389648438
       ],
-      "original_pdf_sha256": "43e3eb2107b823d4c710ea91fbab8f86c41c0f93cf64420213e99c1e482cfb39",
-      "svg_sha256": "7f83f5fe674bd5c1257ea7e21e89dc2d5e5427ab10fce1a505ebc25f43863514"
+      "svg_sha256": "b73aefaf210539e061c0145f6e077e276767146b78bfa349895a62d87a5cba3e",
+      "generator": "paper/tools/render_rank_comparison.py",
+      "data_sha256": "40a4b7a224be608d7c36cf93d47056e5b8185ce8db9631a45549f295df5f4ed3",
+      "historical_pdf_sha256": "43e3eb2107b823d4c710ea91fbab8f86c41c0f93cf64420213e99c1e482cfb39"
     },
     {
       "name": "parameter_sensitivity",

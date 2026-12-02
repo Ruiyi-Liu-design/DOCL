@@ -1,11 +1,12 @@
-\begin{table}[!p]
+\begin{table}[!htbp]
 \centering
 \captionsetup{font=footnotesize,labelsep=newline,justification=centering}
-\caption{AUC-ROC results (\%, mean$\pm$sample standard deviation across three training seeds after A/B averaging). Bold denotes the best and underline the second-best unrounded mean.}
+\caption{AUC-ROC (\%) comparison on 24 datasets.}
+% 中文：24 个数据集上的 AUC-ROC（%）比较。
 \label{tab:main-roc}
-{\fontfamily{ptm}\fontsize{7.3}{9.2}\selectfont
+{\fontfamily{ptm}\fontsize{7.3}{8.8}\selectfont
 \setlength{\tabcolsep}{1.0pt}
-\renewcommand{\arraystretch}{1.04}
+\renewcommand{\arraystretch}{1.0}
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
 Datasets & AE & VAE & DeepSVDD & DRL & DIF & DAE & DDPM & DDAE-C & DOCL \\
@@ -41,14 +42,17 @@ Wins & 0 & 2 & 0 & 4 & 1 & 1 & 0 & 0 & 16 \\
 Average std & 2.30 & 0.80 & 7.03 & 3.43 & 3.62 & 3.85 & 2.11 & 1.55 & 1.73 \\
 \bottomrule
 \end{tabular}}
-\par\vspace{8pt}
+\end{table}
+
+\begin{table}[!htbp]
 \centering
 \captionsetup{font=footnotesize,labelsep=newline,justification=centering}
-\caption{AUC-PR results (\%, mean$\pm$sample standard deviation across three training seeds after A/B averaging). Bold denotes the best and underline the second-best unrounded mean.}
+\caption{AUC-PR (\%) comparison on 24 datasets.}
+% 中文：24 个数据集上的 AUC-PR（%）比较。
 \label{tab:main-pr}
-{\fontfamily{ptm}\fontsize{7.3}{9.2}\selectfont
+{\fontfamily{ptm}\fontsize{7.3}{8.8}\selectfont
 \setlength{\tabcolsep}{1.0pt}
-\renewcommand{\arraystretch}{1.04}
+\renewcommand{\arraystretch}{1.0}
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
 Datasets & AE & VAE & DeepSVDD & DRL & DIF & DAE & DDPM & DDAE-C & DOCL \\
@@ -79,7 +83,7 @@ Vowels & 87.02\textpm{}4.37 & 12.27\textpm{}0.70 & 33.65\textpm{}12.82 & 91.11\t
 Waveform & \underline{20.52\textpm{}2.83} & 8.35\textpm{}0.12 & 14.59\textpm{}5.84 & \textbf{38.07\textpm{}11.46} & 12.97\textpm{}8.62 & 20.22\textpm{}0.63 & 6.20\textpm{}0.20 & 6.54\textpm{}0.32 & 18.84\textpm{}2.45 \\
 \midrule
 Average & 53.20 & 38.02 & 35.59 & 52.76 & 35.07 & \underline{53.57} & 30.99 & 38.57 & \textbf{58.47} \\
-Average rank & 3.458 & 6.000 & 6.708 & 3.750 & 6.417 & 3.542 & 7.792 & 5.667 & 1.667 \\
+Average rank & 3.458 & 6.021 & 6.708 & 3.750 & 6.417 & 3.542 & 7.792 & 5.646 & 1.667 \\
 Wins & 3 & 1 & 1 & 3 & 0 & 0 & 0 & 0 & 16 \\
 Average std & 4.57 & 1.04 & 5.54 & 7.22 & 4.44 & 5.57 & 2.11 & 2.55 & 3.26 \\
 \bottomrule

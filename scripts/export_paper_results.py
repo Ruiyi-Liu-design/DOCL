@@ -19,7 +19,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import numpy as np
-from scipy.stats import rankdata, friedmanchisquare, f, studentized_range
+from scripts.rank_comparisons import comparisons, displayed
 from utils.records import metrics_for
 
 METRICS = ('PR', 'ROC', 'AP')
@@ -209,7 +209,9 @@ def export(archive):
                         scores={x['method']:x[metric] for x in ds if x['dataset']==d}
                         others=[v for m,v in scores.items() if m!=r['method']]
                         value=scores[r['method']]
-                        ranks.append(1+sum(v>value for v in others)+sum(v==value for v in others)/2)
+                        rank_value=displayed(value) if metric in ('ROC','PR') else value
+                        rank_others=[displayed(v) for v in others] if metric in ('ROC','PR') else others
+                        ranks.append(1+sum(v>rank_value for v in rank_others)+sum(v==rank_value for v in rank_others)/2)
                         wins+=int(value>max(others))
                     r[metric+'_average_rank']=mean(ranks);r[metric+'_strict_wins']=wins
                 main_summary.append(dict(scope=scope,**r))
@@ -259,27 +261,13 @@ def export(archive):
         write(out/'provenance/roc_artwork.json',read(roc/'roc_render_qa.json'))
         write(out/'provenance/critical_difference_artwork.json',read(archive/'IJAR_Paper_Writing/11_按v02整合新24_20261108/work/k04_fig3_staging/fig3_statistics.json'))
 
-        stats={}
         selection=read(v3/'decisions/user_restored_previous24_20261112.json')
         assert set(selection['selected'])==selected
         write(out/'provenance/selected_dataset_binding.json',selection)
-        # The manuscript's original interval calculation used table display order.
-        statistical_order=sorted(selected,key=lambda d:names[d].lower())
-        samples=np.random.default_rng(20261112).integers(0,24,size=(50000,24))
-        for metric in ('ROC','PR'):
-            matrix=np.array([[next(r[metric] for r in selected_ds if r['dataset']==d and r['method']==m) for m in METHODS] for d in statistical_order])
-            ranks=np.array([rankdata(-row) for row in matrix]);n,k=matrix.shape
-            chi,p=friedmanchisquare(*matrix.T)
-            F=(n-1)*chi/(n*(k-1)-chi)
-            rival=int(matrix[:,:-1].mean(0).argmax())
-            delta=matrix[:,-1]-matrix[:,rival]
-            stats[metric]=dict(methods=list(METHODS),datasets=statistical_order,mean_ranks=ranks.mean(0).tolist(),
-                dataset_ranks=ranks.tolist(),friedman_chi2=float(chi),iman_davenport_F=float(F),
-                iman_davenport_p=float(f.sf(F,k-1,(k-1)*(n-1))),kendall_W=float(chi/(n*(k-1))),
-                nemenyi_CD=float(studentized_range.ppf(.95,k,np.inf)/np.sqrt(2)*np.sqrt(k*(k+1)/(6*n))),
-                paired_bootstrap=dict(comparator=METHODS[rival],mean_delta_pp=float(delta.mean()),
-                    random_seed=20261112,replicates=50000,percentile_95_pp=np.quantile(delta[samples].mean(1),[.025,.975]).tolist()))
-        write(out/'figures/critical_difference.json',stats)
+        order=sorted(selected,key=lambda d:names[d].lower())
+        write(out/'figures/critical_difference.json',comparisons(selected_ds,order,METHODS))
+        full_order=sorted({r['dataset'] for r in main_ds})
+        write(out/'figures/full52_rank_comparison.json',comparisons(main_ds,full_order,METHODS))
 
         write(out/'provenance/source_audits.json',audits)
     write(out/'raw_score_index.json',raw_records)

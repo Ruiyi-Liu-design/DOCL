@@ -14,7 +14,7 @@
 | 表 IV：消融 | `ablation/` | 同主表设置的完整 DOCL、重构对照、零间隔、固定间隔、独立噪声及课程采样 |
 | 图 1：方法示意 | `../../paper/figures/framework.svg` | 概念图；不是实验测量结果 |
 | 图 2：ROC 曲线 | `figures/roc_vertices.zip` | 24 集 × 9 方法；seed42、bank A；包含每个实际阈值处的坐标 |
-| 图 3：秩比较 | `figures/critical_difference.json` | 逐集秩、平均秩、Friedman、Iman–Davenport、Nemenyi 和配对区间 |
+| 图 3：秩比较 | `figures/critical_difference.json` | 逐集秩、Friedman 卡方、Nemenyi 的 36 对校正 p 值。全部 52 集的秩分析见同目录 full52_rank_comparison.json |
 | 图 4：参数热力图 | `figures/parameter_heatmap.csv`、`sensitivity/` | 24 集 × 8 个 λ × 7 个 c；每格由三种子和 A/B 平均 |
 
 `paper_map.json` 提供机器可读映射；`manifest.json` 绑定当前论文、图源、表格和本结果包的 SHA-256。
@@ -27,7 +27,7 @@
 主表单元格的标准差来自该集的三个种子均值。消融的 `*_macro_seed_sd_pp` 来自三个种子宏平均。
 `*_average_dataset_sd_pp` 是逐集种子标准差的平均，与宏种子标准差不同。
 
-排名使用未四舍五入的均值，并列取中间秩；严格第一要求大于其余全部方法。
+ROC 与 PR 的秩分析使用两位小数的百分比均值，并列取中间秩。每个指标的 Nemenyi 全成对比较水平为 0.10。严格胜场与百分点差使用未舍入均值。AP 为补充指标，汇总文件中的 AP 秩按未舍入值计算。
 具有确定性评分的方法可能只有一个原始评分向量；`raw_score_index.json` 的 `score_keys` 记录 A/B 实际使用的数组，不能把重复向量解释成两次独立随机评分。
 
 ```sh

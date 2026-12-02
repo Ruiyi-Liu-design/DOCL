@@ -6,6 +6,7 @@ Default: verify every checksum and independently recompute every metric.
 import argparse
 from collections import defaultdict
 from contextlib import ExitStack
+from itertools import combinations
 import csv
 import io
 import json
@@ -78,30 +79,44 @@ def verify(seal=False):
         for record in aggregates:
             for key,value in record.items():
                 if key!='method':near(value,summary[scope,record['method']][key],(scope,record['method'],key))
-    for metric,record in read(OUT/'figures/critical_difference.json').items():
-        a=np.array([[float(by_main[d,m][metric]) for m in record['methods']] for d in record['datasets']])
-        ranks=np.array([rankdata(-row) for row in a])
-        np.testing.assert_array_equal(ranks,record['dataset_ranks'])
-        np.testing.assert_allclose(ranks.mean(0),record['mean_ranks'],atol=1e-12,rtol=0)
-        chi=friedmanchisquare(*a.T).statistic;n,k=a.shape
-        F=(n-1)*chi/(n*(k-1)-chi)
-        near(F,record['iman_davenport_F']);near(f.sf(F,k-1,(k-1)*(n-1)),record['iman_davenport_p'])
-        near(chi/(n*(k-1)),record['kendall_W'])
-        near(studentized_range.ppf(.95,k,np.inf)*np.sqrt(k*(k+1)/(12*n)),record['nemenyi_CD'])
-        j=int(a[:,:-1].mean(0).argmax());boot=record['paired_bootstrap']
-        assert record['methods'][j]==boot['comparator']
-        samples=np.random.default_rng(boot['random_seed']).integers(0,n,size=(boot['replicates'],n))
-        delta=a[:,-1]-a[:,j]
-        np.testing.assert_allclose(np.quantile(delta[samples].mean(1),[.025,.975]),boot['percentile_95_pp'],atol=1e-10,rtol=0)
-        body=(ROOT/'paper/main.tex').read_text(encoding='utf-8')
-        assert f'{F:.3f}' in body and f"{record['kendall_W']:.3f}" in body and f"{record['nemenyi_CD']:.4f}" in body
-        interval=', '.join(f'{v:.2f}' for v in boot['percentile_95_pp'])
-        assert '['+interval+']' in body,('bootstrap interval in text',metric)
-        for j,m in enumerate(record['methods']):
-            near(ranks[:,j].mean(),summary['current24',m][metric+'_average_rank'])
-            wins=sum(float(by_main[d,m][metric])>max(float(by_main[d,o][metric]) for o in METHODS if o!=m) for d in selected_ids)
-            near(wins,summary['current24',m][metric+'_strict_wins'])
-        counters['rank_and_interval_analyses']+=1
+    body=(ROOT/'paper/main.tex').read_text(encoding='utf-8')
+    for scope,filename in [('current24','critical_difference.json'),('full52','full52_rank_comparison.json')]:
+        evidence=read(OUT/'figures'/filename)
+        expected_ids=selected_ids if scope=='current24' else {r['dataset'] for r in main}
+        for metric,record in evidence.items():
+            assert record['methods']==list(METHODS) and set(record['datasets'])==expected_ids
+            a=np.array([[float(by_main[d,m][metric]) for m in METHODS] for d in record['datasets']])
+            rounded=np.array([[float(f'{v:.2f}') for v in row] for row in a])
+            ranks=np.array([rankdata(-row) for row in rounded])
+            n,k=a.shape
+            np.testing.assert_array_equal(ranks,record['dataset_ranks'])
+            np.testing.assert_allclose(ranks.mean(0),record['mean_ranks'])
+            chi,p=friedmanchisquare(*rounded.T)
+            near(chi,record['friedman_chi2'])
+            np.testing.assert_allclose(p,record['friedman_p'],rtol=1e-10,atol=0)
+            assert record['alpha']==.1 and record['friedman_df']==k-1
+            se=np.sqrt(k*(k+1)/(6*n))
+            near(studentized_range.ppf(.9,k,np.inf)*se/np.sqrt(2), record['nemenyi_CD'])
+            pairs=record['all_pairs']
+            assert {(r['first'],r['second']) for r in pairs}==set(combinations(METHODS,2)) and len(pairs)==36
+            for pair in pairs:
+                i,j=METHODS.index(pair['first']),METHODS.index(pair['second'])
+                diff=(ranks[:,i]-ranks[:,j]).mean()
+                near(diff,pair['rank_difference'])
+                prob=studentized_range.sf(abs(diff)*np.sqrt(2)/se,k,np.inf)
+                np.testing.assert_allclose(prob,pair['p_adjusted'],rtol=1e-5,atol=1e-14)
+                assert (abs(diff)>record['nemenyi_CD'])==pair['significant']
+            for j,m in enumerate(METHODS):
+                near(ranks[:,j].mean(),summary[scope,m][metric+'_average_rank'])
+                wins=np.sum(a[:,j]>np.delete(a,j,axis=1).max(axis=1))
+                near(wins,summary[scope,m][metric+'_strict_wins'])
+            if scope=='current24':
+                assert p<1e-15 and 'p<10^{-15}' in body
+                assert f"{record['nemenyi_CD']:.4f}" in body
+            significant_rivals={r['first'] if r['second']=='DOCL' else r['second']
+                                for r in pairs if 'DOCL' in (r['first'],r['second']) and r['significant']}
+            assert significant_rivals=={'VAE','DeepSVDD','DIF','DDPM','DDAE-C'}
+            counters['dataset_rank_analyses']+=1
     main_tables=table_rows(ROOT/'paper/tables/main_results.tex')
     metric='ROC'
     for fields in main_tables:
@@ -133,14 +148,16 @@ def verify(seal=False):
         assert [numbers(c)[0] for c in fields[1:]]==expected,('dataset counts',label)
         counters['dataset_table_rows']+=1
     ablation={r['method']:r for r in csv_read(OUT/'ablation/summary.csv')}
-    arms={'Reconstruction only':'DDAE_matched','DOCL, zero margin':'zero_margin',
-          'DOCL, fixed margin':'fixed_margin','DOCL, independent noise':'independent_noise',
-          'DOCL, curriculum':'gapcurriculum','DOCL, uniform':'uniform'}
-    for fields in table_rows(ROOT/'paper/tables/ablation.tex'):
-        if fields[1].strip() not in arms:continue
-        r=ablation[arms[fields[1].strip()]]
-        for m,cell in zip(('ROC','PR'),fields[2:]):
-            assert numbers(cell)==[f'{float(r[m]):.2f}',f'{float(r[m+"_macro_seed_sd_pp"]):.2f}'],('ablation',r['method'],m)
+    arms={'Reconstruction only':'DDAE_matched','Full DOCL':'uniform'}
+    arm_rows=table_rows(ROOT/'paper/tables/ablation.tex')[1:]
+    assert [fields[0].strip() for fields in arm_rows]==list(arms)
+    for label,roc_cell,pr_cell in arm_rows:
+        method=arms[label.strip()]
+        r=ablation[method]
+        for m,cell in zip(('ROC','PR'),(roc_cell,pr_cell)):
+            assert numbers(cell)==[f'{float(r[m]):.2f}',f'{float(r[m+"_macro_seed_sd_pp"]):.2f}'],('ablation',method,m)
+            best=max(float(ablation[arm][m]) for arm in arms.values())
+            assert ('\\textbf' in cell)==(float(r[m])==best)
             counters['ablation_table_cells']+=1
     grid={(r['dataset'],r['method']):r for r in csv_read(OUT/'sensitivity/per_dataset.csv')}
     for cell in csv_read(OUT/'figures/parameter_heatmap.csv'):
@@ -152,8 +169,9 @@ def verify(seal=False):
     for name,record in artwork.items():
         assert sha(ROOT/'paper/figures'/f'{name}.svg')==record['svg_sha256']
     assert artwork['parameter_sensitivity']['original_pdf_sha256']==read(OUT/'provenance/heatmap_manifest.json')['outputs']['pdf']
-    assert artwork['critical_difference']['original_pdf_sha256']==read(OUT/'provenance/critical_difference_artwork.json')['files_sha256']['pdf']
+    assert artwork['critical_difference']['historical_pdf_sha256']==read(OUT/'provenance/critical_difference_artwork.json')['files_sha256']['pdf']
     assert artwork['roc_curves']['original_pdf_sha256'] in read(OUT/'provenance/roc_artwork.json')['artifacts_sha256'].values()
+    assert artwork['critical_difference']['data_sha256']==sha(OUT/'figures/critical_difference.json')
     counters['bound_figure_sources']=4
 
     with ExitStack() as stack:
@@ -199,7 +217,7 @@ def verify(seal=False):
             counters['raw_score_files']+=1
             if counters['raw_score_files']%1000==0:print('VERIFIED raw scores',counters['raw_score_files'],flush=True)
     assert counters['roc_curves']==216 and counters['main_table_cells']==432
-    assert counters['main_summary_cells']==72 and counters['dataset_table_rows']==24 and counters['ablation_table_cells']==12
+    assert counters['main_summary_cells']==72 and counters['dataset_table_rows']==24 and counters['ablation_table_cells']==4
     report=dict(status='PASS',
                 checks=dict(counters),independent_metrics='sklearn + grouped-threshold implementation',
                 tolerance_metric_percentage_points=1e-10,
@@ -209,6 +227,7 @@ def verify(seal=False):
         bound=[*sorted(OUT.rglob('*')),ROOT/'paper/main.tex',*sorted((ROOT/'paper/tables').glob('*.tex')),
                *sorted((ROOT/'paper/figures').glob('*.svg')),ROOT/'paper/figures/sources.json',
                ROOT/'scripts/verify_paper_results.py',ROOT/'scripts/export_paper_results.py',
+               ROOT/'scripts/rank_comparisons.py',ROOT/'paper/tools/render_rank_comparison.py',
                ROOT/'utils/records.py',ROOT/'docl_fixed_params.json']
         files={p.relative_to(ROOT).as_posix():sha(p) for p in bound if p.is_file() and p.name!='manifest.json'}
         write(OUT/'manifest.json',dict(status=report['status'],manuscript='paper/main.tex',files_sha256=files))
