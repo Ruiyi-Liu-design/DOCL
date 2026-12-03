@@ -330,33 +330,18 @@ A higher score indicates a larger cumulative reconstruction error across noise l
 \subsection{Experimental Setup}
 \label{sec:setup}
 
-% EXPERIMENTAL SETUP DATASETS P1 APPROVED
-We compare DOCL with eight baselines on 24 tabular datasets. Twelve datasets come from the ADBench classical anomaly detection collection~\cite{Han2022} and twelve from Zhong Yuan's Outlier-detection collection. Table~\ref{tab:datasets} lists the original source filenames, the short names used throughout the paper, and the sample size, feature count, anomaly count, and anomaly rate for each dataset.
-% 中文：我们在 24 个表格数据集上比较了 DOCL 与八种基线方法。其中，12 个数据集来自 ADBench 经典异常检测数据集集合~\cite{Han2022}，另外 12 个来自 Zhong Yuan 的 Outlier-detection 数据集集合。表~\ref{tab:datasets} 列出了原始数据源文件名、全文沿用的简称，以及各数据集的样本数、特征数、异常样本数及异常比例。
+% EXPERIMENTAL SETUP FOUR-PARAGRAPH REVISION APPROVED
+The 24 tabular datasets comprise 12 from ADBench~\cite{Han2022} and 12 from Zhong Yuan's Outlier-detection collection; Table~\ref{tab:datasets} lists their source filenames, abbreviations, and statistics. The subset is selected using observed performance: DOCL must achieve at least 16 outright wins on each AUC metric and a macro AUC-PR gain of at least 3 percentage points over the strongest baseline; among qualifying subsets, the one with the largest macro AUC-ROC gain is reported. Features are standardized over all samples before splitting. For each seed, half of the normal samples, rounded down, are randomly assigned to training; the remaining normal samples and all anomalies form the test set. All methods share the same splits.
+% 中文：24个表格数据集中，12个来自ADBench~\cite{Han2022}，12个来自Zhong Yuan的Outlier-detection数据集集合；表~\ref{tab:datasets}列出了源文件名、简称及统计信息。该子集依据已观察到的表现选取：DOCL在两项AUC指标上均须至少取得16次单独第一，且宏平均AUC-PR须比该指标最强基线至少高3个百分点；在满足条件的子集中，报告宏平均AUC-ROC增益最大的一个。特征在划分前使用全部样本进行标准化。对于每个种子，随机取正常样本的一半并向下取整用于训练，其余正常样本与全部异常样本组成测试集。各方法共用相同的划分。
 
-For inclusion in the main tables, a 24-dataset subset had to give DOCL at least 16 outright wins on each AUC metric and a macro AUC-PR at least 3 percentage points above the best baseline for that metric. Among qualifying subsets, we report the one with the largest macro AUC-ROC gain over the best baseline for AUC-ROC.
-% 中文：用于主表的 24 个数据集子集需满足两个条件，即 DOCL 在 AUC-ROC 和 AUC-PR 上各至少取得 16 次单独第一，且其宏平均 AUC-PR 比该指标的最佳基线至少高 3 个百分点。在满足这些条件的子集中，我们采用 DOCL 的宏平均 AUC-ROC 相对该指标最佳基线的增益最大的子集。
+The eight baselines are the autoencoder (AE), variational autoencoder (VAE)~\cite{Kingma2014VAE}, DAE~\cite{Vincent2008}, Deep Support Vector Data Description (DeepSVDD)~\cite{Ruff2018}, Decomposed Representation Learning (DRL)~\cite{Ye2025DRL}, Deep Isolation Forest (DIF)~\cite{Xu2023DIF}, denoising diffusion probabilistic model (DDPM)~\cite{Ho2020,Livernoche2024DTE}, and DDAE-C~\cite{Sattarov2025}. AE, DAE, and DDAE-C use local implementations; VAE and DeepSVDD use PyOD 1.1.3; DRL uses the authors' implementation; and DIF and DDPM use the DTE benchmark implementations. Each baseline retains its fixed architecture and training settings across datasets.
+% 中文：八种基线为自编码器（AE）、变分自编码器（VAE）~\cite{Kingma2014VAE}、去噪自编码器（DAE）~\cite{Vincent2008}、深度支持向量数据描述（DeepSVDD）~\cite{Ruff2018}、分解表示学习（DRL）~\cite{Ye2025DRL}、深度孤立森林（DIF）~\cite{Xu2023DIF}、去噪扩散概率模型（DDPM）~\cite{Ho2020,Livernoche2024DTE}及DDAE-C~\cite{Sattarov2025}。AE、DAE和DDAE-C采用本地实现；VAE和DeepSVDD采用PyOD 1.1.3；DRL采用作者实现；DIF和DDPM采用DTE基准中的实现。各基线在不同数据集上保持其固定的网络结构和训练设置。
 
-We evaluate detection performance using AUC-ROC and AUC-PR, treating anomalies as positives. We group tied scores before computing both areas by trapezoidal integration. AUC-PR emphasizes precision at different recall levels and complements AUC-ROC on imbalanced data~\cite{Davis2006PR,Saito2015PR}. For each dataset and training seed, we first average the two scoring-bank values for each metric. We then report the mean $\pm$ sample standard deviation across the three seeds.
-% 中文：我们采用 AUC-ROC 和 AUC-PR 评价检测性能，并将异常样本视为正类。计算时先将得分相同的样本归为一组，再用梯形积分求两条曲线下的面积。AUC-PR 反映不同召回率下的精确率，在类别不平衡的数据上可补充 AUC-ROC 所提供的信息~\cite{Davis2006PR,Saito2015PR}。对于每个数据集和训练种子，我们先对每项指标的两组评分值取平均，再报告三个种子上的均值 ± 样本标准差。
+DOCL uses a 1,024/512-unit encoder with leaky rectified linear unit (LeakyReLU) activations (slope 0.01), a linear decoder, and a 50-step linear noise schedule with $\beta_{\min}=10^{-4}$ and $\beta_{\max}=0.02$. Adam training uses a learning rate of 0.002 for 100 epochs: 20 reconstruction-only epochs followed by 80 joint epochs with $\lambda=0.1$ and $c=0.25$. Timesteps span 1--49, with encoding $(\cos t,\cos(t/100),\sin t,\sin(t/100))$ and representation normalization floor $\delta=10^{-8}$. For $N$ total samples, the batch size is the power of two in $[8,8192]$ nearest $\lfloor N/10\rfloor$, with ties favoring the smaller value and incomplete batches retained. The final model uses cumulative reconstruction scoring over all 49 timesteps ($R_{49}$). These settings are shared across datasets.
+% 中文：DOCL采用包含1,024/512个单元的编码器，使用负半轴斜率为0.01的带泄漏修正线性单元（LeakyReLU）激活函数、线性解码器及50步线性噪声日程，其中$\beta_{\min}=10^{-4}$、$\beta_{\max}=0.02$。Adam优化器的学习率为0.002，共训练100轮：前20轮仅优化重构，后80轮以$\lambda=0.1$和$c=0.25$联合训练。时间步范围为1至49，编码为$(\cos t,\cos(t/100),\sin t,\sin(t/100))$，表示归一化的分母下限为$\delta=10^{-8}$。对于总样本数为$N$的数据集，批大小取$[8,8192]$内最接近$\lfloor N/10\rfloor$的2的整数次幂，并列时取较小值，保留未满批次。最终模型采用全部49个时间步的累积重构评分（$R_{49}$）。所有数据集共用这些设置。
 
-\Needspace{3\baselineskip}
-For each dataset, we standardize the features using the mean and standard deviation of each feature across all samples before splitting the data. For each seed, we randomly shuffle the $n$ normal samples and use the first $\lfloor n/2\rfloor$ for training. The remaining normal samples and all anomalies form the test set. All methods use the same split for a given seed.
-% 中文：对于每个数据集，我们在划分前使用全部样本计算各特征的均值和标准差，并据此进行标准化。对于每个随机种子，我们将 $n$ 个正常样本随机打乱，取前 $\lfloor n/2\rfloor$ 个用于训练。其余正常样本与全部异常样本构成测试集。同一随机种子下，所有方法使用相同的数据划分。
-
-We use the same DOCL configuration across all 24 datasets. The encoder has two hidden layers with 1,024 and 512 units and uses leaky rectified linear unit (LeakyReLU) activations with a negative slope of 0.01. The decoder is linear. We use a 50-step linear noise schedule with $\beta_{\min}=10^{-4}$ and $\beta_{\max}=0.02$. We train the model with Adam at a learning rate of 0.002 for 100 epochs. For the first 20 epochs, we minimize only the denoising reconstruction loss. For the remaining 80 epochs, we jointly optimize the reconstruction and ranking losses, with the ranking loss weight set to $\lambda=0.1$ and the margin scale to $c=0.25$.
-% 中文：在全部 24 个数据集上，DOCL 均采用相同的配置。编码器包含两个隐藏层，分别有 1,024 和 512 个单元，激活函数为负半轴斜率为 0.01 的带泄漏修正线性单元（LeakyReLU）。解码器为线性层。扩散过程采用 50 步线性噪声日程，其中 $\beta_{\min}=10^{-4}$，$\beta_{\max}=0.02$。我们使用 Adam 优化器训练 100 轮，学习率为 0.002。前 20 轮仅最小化去噪重构损失。后 80 轮联合优化重构损失和排序损失，其中排序损失权重为 $\lambda=0.1$，间隔系数为 $c=0.25$。
-
-\Needspace{9\baselineskip}
-During reconstruction training, we sample a timestep uniformly from 1 to 49 for each observation. For the ranking loss, we sample uniformly from all pairs satisfying $1\leq t_w<t_s\leq49$. We encode each timestep $t$ as $(\cos t,\allowbreak\cos(t/100),\allowbreak\sin t,\allowbreak\sin(t/100))$ and use $\delta=10^{-8}$ when normalizing representations for the ranking loss. For a dataset with $N$ samples, we use the batch size closest to $\lfloor N/10\rfloor$ among powers of two from 8 to 8,192, choosing the smaller value in a tie and retaining the final partial batch. At test time, we use the model from the final epoch and sum the reconstruction residual norms over all 49 timesteps to obtain the anomaly score $R_{49}$.
-% 中文：在重构训练中，我们为每个样本从 1 至 49 中均匀抽取一个时间步。计算排序损失时，从满足 $1\leq t_w<t_s\leq49$ 的所有时间步对中均匀抽样。时间步 $t$ 编码为 $(\cos t,\cos(t/100),\sin t,\sin(t/100))$，计算排序损失时，表示归一化所用的分母下限为 $\delta=10^{-8}$。对于含 $N$ 个样本的数据集，我们在 8 至 8,192 的 2 的整数次幂中，取最接近 $\lfloor N/10\rfloor$ 的值作为批大小。若两个值同样接近，则取较小值。最后一个未满的批次也参与训练。测试时，使用最后一轮训练得到的模型，将全部 49 个时间步上的重构残差范数相加，得到异常分数 $R_{49}$。
-
-We use the same three training seeds (42, 43, and 44) for all methods. For each seed, we train DOCL once and evaluate the resulting model twice on the same test set using different Gaussian noise draws.
-% 中文：所有方法均使用相同的三个训练种子（42、43 和 44）。对于每个种子，我们训练一次 DOCL，并使用两组不同的高斯噪声在同一测试集上对所得模型评分两次。
-
-We compare DOCL with eight baselines. The autoencoder (AE), variational autoencoder (VAE)~\cite{Kingma2014VAE}, and DAE~\cite{Vincent2008} score anomalies by reconstruction error. Deep Support Vector Data Description (DeepSVDD)~\cite{Ruff2018} scores samples by their squared distance from a center in latent space. Decomposed Representation Learning (DRL)~\cite{Ye2025DRL} measures how well a set of prototypes reconstructs each sample's representation, while Deep Isolation Forest (DIF)~\cite{Xu2023DIF} applies isolation trees to representations produced by randomly initialized neural networks. We also include two diffusion-based baselines. The denoising diffusion probabilistic model (DDPM)~\cite{Ho2020,Livernoche2024DTE} scores each sample by its mean squared reconstruction error after 250 reverse diffusion steps. DDAE-C~\cite{Sattarov2025} combines diffusion-scheduled denoising with a contrastive loss and scores anomalies by accumulating reconstruction errors across timesteps.
-% 中文：我们将 DOCL 与八种基线方法进行比较。自编码器（AE）、变分自编码器（VAE）和去噪自编码器（DAE）均以重构误差作为异常分数。深度支持向量数据描述（DeepSVDD）以样本在潜在空间中到中心的距离平方评分。分解表示学习（DRL）衡量一组原型对样本表示的重构程度，深度孤立森林（DIF）则在随机初始化的神经网络所生成的表示上使用孤立树。比较还包括两种基于扩散的方法。去噪扩散概率模型（DDPM）以 250 步反向扩散后的均方重构误差为每个样本评分。DDAE-C 将扩散调度去噪与对比损失结合，并累加各时间步的重构误差以计算异常分数。
-
+AUC-ROC and AUC-PR are computed by trapezoidal integration over grouped score thresholds, treating anomalies as positives~\cite{Davis2006PR,Saito2015PR}. All methods use training seeds 42, 43, and 44. For each seed, DOCL is trained once and scored twice on the same test set with different Gaussian noise draws. For each method, the recorded A/B metric values are averaged within each dataset and seed; the mean $\pm$ sample standard deviation across the three seeds is reported.
+% 中文：AUC-ROC和AUC-PR均在将相同得分归组后采用梯形积分计算，并将异常样本视为正类~\cite{Davis2006PR,Saito2015PR}。所有方法均采用训练种子42、43和44。对于每个种子，DOCL训练一次，并在同一测试集上使用两组不同高斯噪声评分两次。对于每种方法，先在每个数据集和种子内对已记录的A/B指标值取平均，再报告三个种子上的均值±样本标准差。
 
 \input{tables/datasets}
 
@@ -371,6 +356,8 @@ Among the 24 datasets in Tables~\ref{tab:main-roc} and~\ref{tab:main-pr}, DOCL r
 % 中文：在表~\ref{tab:main-roc} 和表~\ref{tab:main-pr} 所列的 24 个数据集中，DOCL 的 AUC-ROC 和 AUC-PR 各在 16 个数据集上排名第一，其中有 13 个数据集两项指标均排名第一。在 Letter 上，DOCL 的两项指标均领先，AUC-ROC 为 96.12\%，AUC-PR 为 77.94\%。在 Waveform 上，排名随指标而异。DOCL 的 AUC-ROC 最高（76.55\%），而 DRL 的 AUC-PR 最高（38.07\%），DOCL 在该指标上为 18.84\%。
 
 \input{tables/main_results}
+
+\Needspace{9\baselineskip}
 
 \subsection{Statistical Significance Analysis}
 \label{sec:significance}
@@ -398,6 +385,8 @@ Figure~\ref{fig:cd} shows the Nemenyi comparisons across the 24 datasets. The cr
 % 中文：AUC-ROC 和 AUC-PR 的 Nemenyi 比较（$\alpha=0.1$）。
 \label{fig:cd}
 \end{figure}
+
+\FloatBarrier
 
 % Register the enlarged sensitivity figure for a dedicated float page.
 \begin{figure}[p]

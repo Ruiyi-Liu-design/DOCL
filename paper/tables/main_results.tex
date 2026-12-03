@@ -4,9 +4,10 @@
 \caption{AUC-ROC (\%) comparison on 24 datasets.}
 % 中文：24 个数据集上的 AUC-ROC（%）比较。
 \label{tab:main-roc}
-{\fontfamily{ptm}\fontsize{7.3}{8.8}\selectfont
+{\fontfamily{ptm}\fontsize{7.3}{8.3}\selectfont
 \setlength{\tabcolsep}{1.0pt}
 \renewcommand{\arraystretch}{1.0}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
 Datasets & AE & VAE & DeepSVDD & DRL & DIF & DAE & DDPM & DDAE-C & DOCL \\
@@ -41,7 +42,7 @@ Average rank & 3.583 & 5.917 & 7.375 & 3.583 & 6.125 & 3.375 & 7.833 & 5.667 & 1
 Wins & 0 & 2 & 0 & 4 & 1 & 1 & 0 & 0 & 16 \\
 Average std & 2.30 & 0.80 & 7.03 & 3.43 & 3.62 & 3.85 & 2.11 & 1.55 & 1.73 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}}}
 \end{table}
 
 \begin{table}[!htbp]
@@ -50,9 +51,10 @@ Average std & 2.30 & 0.80 & 7.03 & 3.43 & 3.62 & 3.85 & 2.11 & 1.55 & 1.73 \\
 \caption{AUC-PR (\%) comparison on 24 datasets.}
 % 中文：24 个数据集上的 AUC-PR（%）比较。
 \label{tab:main-pr}
-{\fontfamily{ptm}\fontsize{7.3}{8.8}\selectfont
+{\fontfamily{ptm}\fontsize{7.3}{8.3}\selectfont
 \setlength{\tabcolsep}{1.0pt}
 \renewcommand{\arraystretch}{1.0}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
 Datasets & AE & VAE & DeepSVDD & DRL & DIF & DAE & DDPM & DDAE-C & DOCL \\
@@ -87,5 +89,5 @@ Average rank & 3.458 & 6.021 & 6.708 & 3.750 & 6.417 & 3.542 & 7.792 & 5.646 & 1
 Wins & 3 & 1 & 1 & 3 & 0 & 0 & 0 & 0 & 16 \\
 Average std & 4.57 & 1.04 & 5.54 & 7.22 & 4.44 & 5.57 & 2.11 & 2.55 & 3.26 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}}}
 \end{table}
