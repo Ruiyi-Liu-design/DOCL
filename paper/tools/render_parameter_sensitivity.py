@@ -110,6 +110,8 @@ def render():
     assert len(annotations) == 1344 and sum(a[-1] for a in annotations) == 24
     source = ROOT / 'paper/figures/parameter_sensitivity.svg'
     fig.savefig(source, metadata={'Date': None})
+    # Keep byte-bound SVG sources identical across Windows and Git checkouts.
+    source.write_bytes(source.read_bytes().replace(b'\r\n', b'\n'))
     plt.close(fig)
     with pymupdf.open(source) as vector:
         pdf = vector.convert_to_pdf()

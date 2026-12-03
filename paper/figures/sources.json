@@ -9,7 +9,7 @@
         753.75
       ],
       "original_pdf_sha256": "3a72df3b9770ae4d5be38ebead4941d95c2d01069f2071c589952259c8132482",
-      "svg_sha256": "a681de17a38a564ae6469e9eaf19bcd351f88bd17849ac6cbfa4dba06ec73d2a",
+      "svg_sha256": "9192613d8ecc82cbdb255c42ee4f64cc95161015ed3c0c27e8d00d4b22c3a091",
       "previous_svg_sha256": "b36b1f7d524801a37fa205d66916e8408d472b413dc03b69af35886aec4bdeca",
       "text_rendering": "Eight English labels use single-fill upright Arial Bold vector outlines; main branch titles 22 source units, other labels 20; layout and mathematical symbols preserved."
     },
@@ -28,7 +28,7 @@
         576.0,
         248.39999389648438
       ],
-      "svg_sha256": "b73aefaf210539e061c0145f6e077e276767146b78bfa349895a62d87a5cba3e",
+      "svg_sha256": "2454ba71b1cc3c8bac5f025f5c6438704ca18dcf2489a41df6a08819ce941056",
       "generator": "paper/tools/render_rank_comparison.py",
       "data_sha256": "40a4b7a224be608d7c36cf93d47056e5b8185ce8db9631a45549f295df5f4ed3",
       "historical_pdf_sha256": "43e3eb2107b823d4c710ea91fbab8f86c41c0f93cf64420213e99c1e482cfb39"
@@ -40,7 +40,7 @@
         624.0
       ],
       "original_pdf_sha256": "f839926b3baff0d22fa08a9fed550d2dab24e98a3ace833317196f3838094f11",
-      "svg_sha256": "e7632c78bdb0bfed458785f650cfef87c6e12589148dd323a37f156a57d49784",
+      "svg_sha256": "3753c2bd820e7e8c05162db6be05287ccb55b3d5d467c98f9601c150bc59544c",
       "layout": "24 panels for native LaTeX subfigures; enlarged numbers and ticks; compact colorbars.",
       "previous_svg_sha256": "aac856e4b9e7148c34b0120a6166c50680b2b078641088d7c498453d35519808",
       "generator": "paper/tools/render_parameter_sensitivity.py",
