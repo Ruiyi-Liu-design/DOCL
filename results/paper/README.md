@@ -10,12 +10,12 @@
 | 表 I：数据集信息 | `datasets/current24.csv` | 当前主表 24 集的样本数、维数、标签计数及来源 |
 | 表 II、III：ROC、PR 主表 | `main/per_dataset.csv`、`main/summary.csv` | 9 方法；`selected24=1` 是主表范围；`current24` 是对应宏平均 |
 | 主表的种子与评分噪声 | `main/seed_bank.csv` | 每集、每方法、42/43/44、A/B 的 PR、ROC、AP |
-| 正文的完整 52 集比较 | `datasets/full52.csv`、`main/` | 同一配置的完整已评估数据池；`full52` 宏平均单列 |
-| 表 IV：消融 | `ablation/` | 同主表设置的完整 DOCL、重构对照、零间隔、固定间隔、独立噪声及课程采样 |
+| 归档的完整评估结果 | `datasets/full52.csv`、`main/` | 同一配置的完整已评估数据池；`full52` 宏平均单列 |
+| 表 IV：消融 | `ablation/` | 正文报告同主表设置的完整 DOCL 与重构对照；其他已完成的变体结果仍保留在本目录 |
 | 图 1：方法示意 | `../../paper/figures/framework.svg` | 概念图；不是实验测量结果 |
-| 图 2：ROC 曲线 | `figures/roc_vertices.zip` | 24 集 × 9 方法；seed42、bank A；包含每个实际阈值处的坐标 |
-| 图 3：秩比较 | `figures/critical_difference.json` | 逐集秩、Friedman 卡方、Nemenyi 的 36 对校正 p 值。全部 52 集的秩分析见同目录 full52_rank_comparison.json |
-| 图 4：参数热力图 | `figures/parameter_heatmap.csv`、`sensitivity/` | 24 集 × 8 个 λ × 7 个 c；每格由三种子和 A/B 平均 |
+| 历史 ROC 曲线（当前正文未采用） | `figures/roc_vertices.zip` | 24 集 × 9 方法；seed42、bank A；包含每个实际阈值处的坐标 |
+| 图 2：秩比较 | `figures/critical_difference.json` | 逐集秩、Friedman 卡方、Nemenyi 的 36 对校正 p 值。全部 52 集的秩分析见同目录 full52_rank_comparison.json |
+| 图 3：参数热力图 | `figures/parameter_heatmap.csv`、`sensitivity/` | 24 集 × 8 个 λ × 7 个 c；每格由三种子和 A/B 平均 |
 
 `paper_map.json` 提供机器可读映射；`manifest.json` 绑定当前论文、图源、表格和本结果包的 SHA-256。
 `verification.json` 记录此次校验数量。若后续正文或结果改变，须重新核对并封存。
@@ -36,7 +36,7 @@ python scripts/verify_paper_results.py
 ```
 
 该命令检查文件哈希、覆盖、原始评分与行 ID，使用 sklearn 和独立的分组阈值实现复算 PR、ROC、AP，
-并核对当前 LaTeX 表格的数值与主表标记、216 条 ROC 曲线和 1,344 个热力图格子。
+并核对当前 LaTeX 表格的数值与主表标记、216 条归档 ROC 曲线和 1,344 个热力图格子。
 需要仓库 `requirements.txt` 中的 NumPy、SciPy 和 scikit-learn。
 
 ## 原始文件与复用

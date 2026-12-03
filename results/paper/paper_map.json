@@ -28,20 +28,21 @@
     },
     {
       "paper_location": "Figure 2",
-      "latex_label": "fig:roc-curves",
-      "source": "figures/roc_vertices.zip"
-    },
-    {
-      "paper_location": "Figure 3",
       "latex_label": "fig:cd",
       "source": "figures/critical_difference.json"
     },
     {
-      "paper_location": "Figure 4",
+      "paper_location": "Figure 3",
       "latex_label": "fig:parameters",
       "source": "figures/parameter_heatmap.csv"
     }
   ],
   "full_pool_source": "main/summary.csv:scope=full52",
-  "units": "percent; differences and SD in percentage points"
+  "units": "percent; differences and SD in percentage points",
+  "archived_artifacts": [
+    {
+      "description": "Historical ROC curves; not included in the current manuscript",
+      "source": "figures/roc_vertices.zip"
+    }
+  ]
 }

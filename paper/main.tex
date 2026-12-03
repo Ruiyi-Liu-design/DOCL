@@ -124,12 +124,7 @@ DDAE-C incorporates diffusion timestep information through margins applied to cl
 \subsection{Problem Formulation}
 
 % PROBLEM FORMULATION P1 APPROVED
-We consider one-class tabular anomaly detection, in which the model is trained on normal observations. Let $d$ be the number of features and $n_{\mathrm{tr}}$ the number of training observations. The training set is defined as
-\begin{equation}
-\mathcal{D}_{\mathrm{tr}}=\left\{\boldsymbol{x}^{(i)}_0\right\}_{i=1}^{n_{\mathrm{tr}}},
-\label{eq:training-set}
-\end{equation}
-where $\boldsymbol{x}^{(i)}_0\in\mathbb{R}^{d}$ denotes the $i$-th normal training observation before artificial corruption.
+We consider one-class tabular anomaly detection, in which the model is trained on normal observations. Let $d$ be the number of features and $n_{\mathrm{tr}}$ the number of training observations. The training set is defined as $\mathcal{D}_{\mathrm{tr}}=\left\{\boldsymbol{x}^{(i)}_0\right\}_{i=1}^{n_{\mathrm{tr}}}$, where $\boldsymbol{x}^{(i)}_0\in\mathbb{R}^{d}$ denotes the $i$-th normal training observation before artificial corruption.
 % 中文：本文研究单类表格异常检测，即利用正常观测训练模型。设 $d$ 为特征数，$n_{\mathrm{tr}}$ 为训练观测数。训练集定义为 $\mathcal{D}_{\mathrm{tr}}=\{\boldsymbol{x}^{(i)}_0\}_{i=1}^{n_{\mathrm{tr}}}$，其中，$\boldsymbol{x}^{(i)}_0\in\mathbb{R}^{d}$ 表示施加人工扰动之前的第 $i$ 个正常训练观测。
 
 % PROBLEM FORMULATION P2 APPROVED
@@ -336,8 +331,8 @@ A higher score indicates a larger cumulative reconstruction error across noise l
 \label{sec:setup}
 
 % EXPERIMENTAL SETUP DATASETS P1 APPROVED
-We compare DOCL with eight baselines on 24 tabular datasets. Twelve datasets come from the ADBench classical anomaly detection collection~\cite{Han2022} and twelve from Zhong Yuan's Outlier-detection collection. Table~\ref{tab:datasets} summarizes the sample size, feature count, anomaly count, and anomaly rate for each dataset.
-% 中文：我们在 24 个表格数据集上比较了 DOCL 与八种基线方法。其中，12 个数据集来自 ADBench 经典异常检测数据集集合~\cite{Han2022}，另外 12 个来自 Zhong Yuan 的 Outlier-detection 数据集集合。表~\ref{tab:datasets} 汇总了各数据集的样本数、特征数、异常样本数及异常比例。
+We compare DOCL with eight baselines on 24 tabular datasets. Twelve datasets come from the ADBench classical anomaly detection collection~\cite{Han2022} and twelve from Zhong Yuan's Outlier-detection collection. Table~\ref{tab:datasets} lists the original source filenames, the short names used throughout the paper, and the sample size, feature count, anomaly count, and anomaly rate for each dataset.
+% 中文：我们在 24 个表格数据集上比较了 DOCL 与八种基线方法。其中，12 个数据集来自 ADBench 经典异常检测数据集集合~\cite{Han2022}，另外 12 个来自 Zhong Yuan 的 Outlier-detection 数据集集合。表~\ref{tab:datasets} 列出了原始数据源文件名、全文沿用的简称，以及各数据集的样本数、特征数、异常样本数及异常比例。
 
 For inclusion in the main tables, a 24-dataset subset had to give DOCL at least 16 outright wins on each AUC metric and a macro AUC-PR at least 3 percentage points above the best baseline for that metric. Among qualifying subsets, we report the one with the largest macro AUC-ROC gain over the best baseline for AUC-ROC.
 % 中文：用于主表的 24 个数据集子集需满足两个条件，即 DOCL 在 AUC-ROC 和 AUC-PR 上各至少取得 16 次单独第一，且其宏平均 AUC-PR 比该指标的最佳基线至少高 3 个百分点。在满足这些条件的子集中，我们采用 DOCL 的宏平均 AUC-ROC 相对该指标最佳基线的增益最大的子集。
@@ -349,8 +344,8 @@ We evaluate detection performance using AUC-ROC and AUC-PR, treating anomalies a
 For each dataset, we standardize the features using the mean and standard deviation of each feature across all samples before splitting the data. For each seed, we randomly shuffle the $n$ normal samples and use the first $\lfloor n/2\rfloor$ for training. The remaining normal samples and all anomalies form the test set. All methods use the same split for a given seed.
 % 中文：对于每个数据集，我们在划分前使用全部样本计算各特征的均值和标准差，并据此进行标准化。对于每个随机种子，我们将 $n$ 个正常样本随机打乱，取前 $\lfloor n/2\rfloor$ 个用于训练。其余正常样本与全部异常样本构成测试集。同一随机种子下，所有方法使用相同的数据划分。
 
-We use the same DOCL configuration across all 24 datasets. The encoder has two hidden layers with 1,024 and 512 units and uses LeakyReLU activations with a negative slope of 0.01. The decoder is linear. We use a 50-step linear noise schedule with $\beta_{\min}=10^{-4}$ and $\beta_{\max}=0.02$. We train the model with Adam at a learning rate of 0.002 for 100 epochs. For the first 20 epochs, we minimize only the denoising reconstruction loss. For the remaining 80 epochs, we jointly optimize the reconstruction and ranking losses, with the ranking loss weight set to $\lambda=0.1$ and the margin scale to $c=0.25$.
-% 中文：在全部 24 个数据集上，DOCL 均采用相同的配置。编码器包含两个隐藏层，分别有 1,024 和 512 个单元，激活函数为负半轴斜率为 0.01 的 LeakyReLU。解码器为线性层。扩散过程采用 50 步线性噪声日程，其中 $\beta_{\min}=10^{-4}$，$\beta_{\max}=0.02$。我们使用 Adam 优化器训练 100 轮，学习率为 0.002。前 20 轮仅最小化去噪重构损失。后 80 轮联合优化重构损失和排序损失，其中排序损失权重为 $\lambda=0.1$，间隔系数为 $c=0.25$。
+We use the same DOCL configuration across all 24 datasets. The encoder has two hidden layers with 1,024 and 512 units and uses leaky rectified linear unit (LeakyReLU) activations with a negative slope of 0.01. The decoder is linear. We use a 50-step linear noise schedule with $\beta_{\min}=10^{-4}$ and $\beta_{\max}=0.02$. We train the model with Adam at a learning rate of 0.002 for 100 epochs. For the first 20 epochs, we minimize only the denoising reconstruction loss. For the remaining 80 epochs, we jointly optimize the reconstruction and ranking losses, with the ranking loss weight set to $\lambda=0.1$ and the margin scale to $c=0.25$.
+% 中文：在全部 24 个数据集上，DOCL 均采用相同的配置。编码器包含两个隐藏层，分别有 1,024 和 512 个单元，激活函数为负半轴斜率为 0.01 的带泄漏修正线性单元（LeakyReLU）。解码器为线性层。扩散过程采用 50 步线性噪声日程，其中 $\beta_{\min}=10^{-4}$，$\beta_{\max}=0.02$。我们使用 Adam 优化器训练 100 轮，学习率为 0.002。前 20 轮仅最小化去噪重构损失。后 80 轮联合优化重构损失和排序损失，其中排序损失权重为 $\lambda=0.1$，间隔系数为 $c=0.25$。
 
 \Needspace{9\baselineskip}
 During reconstruction training, we sample a timestep uniformly from 1 to 49 for each observation. For the ranking loss, we sample uniformly from all pairs satisfying $1\leq t_w<t_s\leq49$. We encode each timestep $t$ as $(\cos t,\allowbreak\cos(t/100),\allowbreak\sin t,\allowbreak\sin(t/100))$ and use $\delta=10^{-8}$ when normalizing representations for the ranking loss. For a dataset with $N$ samples, we use the batch size closest to $\lfloor N/10\rfloor$ among powers of two from 8 to 8,192, choosing the smaller value in a tie and retaining the final partial batch. At test time, we use the model from the final epoch and sum the reconstruction residual norms over all 49 timesteps to obtain the anomaly score $R_{49}$.
@@ -404,176 +399,176 @@ Figure~\ref{fig:cd} shows the Nemenyi comparisons across the 24 datasets. The cr
 \label{fig:cd}
 \end{figure}
 
-% Register the tall sensitivity figure early to keep its float near the analysis.
-\begin{figure}[!t]
+% Register the enlarged sensitivity figure for a dedicated float page.
+\begin{figure}[p]
 \centering
-\captionsetup[subfigure]{font={footnotesize,stretch=0.9},skip=0pt,justification=centering}
-% Crop the approved vector master; subfigure captions supply labels (a)--(x).
-% 中文：裁取已确认的矢量原图，由 subfigure 统一生成 (a)--(x) 子图编号。
-\begin{subfigure}[t]{0.325\linewidth}
+\captionsetup[subfigure]{font={small,stretch=0.9},skip=0.5pt,justification=centering}
+% Enlarged heatmaps with fixed narrow gaps; subfigure captions supply labels (a)--(x).
+% 中文：放大热图并采用固定窄列间距，由 subfigure 统一生成 (a)--(x) 子图编号。
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=12.00000bp 533.08428bp 329.58621bp 13.06451bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=0.00000bp 546.00000bp 340.00000bp 0.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{AIDS Censoring}
 % 中文：子图数据集为 AIDS Censoring。
 \label{fig:parameters-aids-censoring}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=180.65000bp 533.08460bp 169.28621bp 13.06419bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=170.00000bp 546.00000bp 170.00000bp 0.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Arrhythmia}
 % 中文：子图数据集为 Arrhythmia。
 \label{fig:parameters-arrhythmia}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=340.95000bp 533.08494bp 7.73621bp 13.06385bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=340.00000bp 546.00000bp 0.00000bp 0.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Breast cancer}
 % 中文：子图数据集为 Breast cancer。
 \label{fig:parameters-breast-cancer}
-\end{subfigure}\par\vspace{0pt}
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\par\vspace{1pt}
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=12.00000bp 459.27028bp 329.58621bp 86.87851bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=0.00000bp 468.00000bp 340.00000bp 78.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Chess (nowin)}
 % 中文：子图数据集为 Chess (nowin)。
 \label{fig:parameters-chess-nowin}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=180.65000bp 459.27082bp 169.28621bp 86.87797bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=170.00000bp 468.00000bp 170.00000bp 78.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Fault}
 % 中文：子图数据集为 Fault。
 \label{fig:parameters-fault}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=340.95000bp 459.27129bp 7.73621bp 86.87750bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=340.00000bp 468.00000bp 0.00000bp 78.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{German}
 % 中文：子图数据集为 German。
 \label{fig:parameters-german}
-\end{subfigure}\par\vspace{0pt}
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\par\vspace{1pt}
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=12.00000bp 385.45696bp 329.58621bp 160.69183bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=0.00000bp 390.00000bp 340.00000bp 156.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Glass}
 % 中文：子图数据集为 Glass。
 \label{fig:parameters-glass}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=180.65000bp 385.45798bp 169.28621bp 160.69081bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=170.00000bp 390.00000bp 170.00000bp 156.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Horse}
 % 中文：子图数据集为 Horse。
 \label{fig:parameters-horse}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=340.95000bp 385.45888bp 7.73621bp 160.68991bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=340.00000bp 390.00000bp 0.00000bp 156.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Iris (virginica)}
 % 中文：子图数据集为 Iris (virginica)。
 \label{fig:parameters-iris-virginica}
-\end{subfigure}\par\vspace{0pt}
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\par\vspace{1pt}
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=12.00000bp 311.64958bp 329.58621bp 234.49921bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=0.00000bp 312.00000bp 340.00000bp 234.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Landsat}
 % 中文：子图数据集为 Landsat。
 \label{fig:parameters-landsat}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=180.65000bp 311.64513bp 169.28621bp 234.50366bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=170.00000bp 312.00000bp 170.00000bp 234.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Letter}
 % 中文：子图数据集为 Letter。
 \label{fig:parameters-letter}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=340.95000bp 311.64739bp 7.73621bp 234.50140bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=340.00000bp 312.00000bp 0.00000bp 234.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{MAGIC Gamma}
 % 中文：子图数据集为 MAGIC Gamma。
 \label{fig:parameters-magic-gamma}
-\end{subfigure}\par\vspace{0pt}
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\par\vspace{1pt}
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=12.00000bp 237.83739bp 329.58621bp 308.31140bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=0.00000bp 234.00000bp 340.00000bp 312.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{MNIST}
 % 中文：子图数据集为 MNIST。
 \label{fig:parameters-mnist}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=180.65000bp 237.83989bp 169.28621bp 308.30890bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=170.00000bp 234.00000bp 170.00000bp 312.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Monks (0/25)}
 % 中文：子图数据集为 Monks (0/25)。
 \label{fig:parameters-monks}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=340.95000bp 237.84240bp 7.73621bp 308.30640bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=340.00000bp 234.00000bp 0.00000bp 312.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{NHANES Age}
 % 中文：子图数据集为 NHANES Age。
 \label{fig:parameters-nhanes-age}
-\end{subfigure}\par\vspace{0pt}
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\par\vspace{1pt}
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=12.00000bp 164.03066bp 329.58621bp 382.11813bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=0.00000bp 156.00000bp 340.00000bp 390.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Nursery}
 % 中文：子图数据集为 Nursery。
 \label{fig:parameters-nursery}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=180.65000bp 164.03185bp 169.28621bp 382.11694bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=170.00000bp 156.00000bp 170.00000bp 390.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Optdigits}
 % 中文：子图数据集为 Optdigits。
 \label{fig:parameters-optdigits}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=340.95000bp 164.03298bp 7.73621bp 382.11581bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=340.00000bp 156.00000bp 0.00000bp 390.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Pendigits}
 % 中文：子图数据集为 Pendigits。
 \label{fig:parameters-pendigits}
-\end{subfigure}\par\vspace{0pt}
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\par\vspace{1pt}
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=12.00000bp 90.22002bp 329.58621bp 455.92877bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=0.00000bp 78.00000bp 340.00000bp 468.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Seismic}
 % 中文：子图数据集为 Seismic。
 \label{fig:parameters-seismic}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=180.65000bp 90.22438bp 169.28621bp 455.92441bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=170.00000bp 78.00000bp 170.00000bp 468.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Speech}
 % 中文：子图数据集为 Speech。
 \label{fig:parameters-speech}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=340.95000bp 90.22866bp 7.73621bp 455.92014bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=340.00000bp 78.00000bp 0.00000bp 468.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Tic-tac-toe}
 % 中文：子图数据集为 Tic-tac-toe。
 \label{fig:parameters-tic-tac-toe}
-\end{subfigure}\par\vspace{0pt}
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\par\vspace{1pt}
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=12.00000bp 16.41899bp 329.58621bp 529.72980bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=0.00000bp 0.00000bp 340.00000bp 546.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Vertebral}
 % 中文：子图数据集为 Vertebral。
 \label{fig:parameters-vertebral}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=180.65000bp 16.42174bp 169.28621bp 529.72705bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=170.00000bp 0.00000bp 170.00000bp 546.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Vowels}
 % 中文：子图数据集为 Vowels。
 \label{fig:parameters-vowels}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.325\linewidth}
+\end{subfigure}\hspace{0.005\linewidth}%
+\begin{subfigure}[t]{0.329\linewidth}
 \centering
-\includegraphics[trim=340.95000bp 16.42467bp 7.73621bp 529.72412bp,clip,height=0.360\linewidth]{figures/parameter_sensitivity.pdf}
+\includegraphics[trim=340.00000bp 0.00000bp 0.00000bp 546.00000bp,clip,width=\linewidth]{figures/parameter_sensitivity.pdf}
 \caption{Waveform}
 % 中文：子图数据集为 Waveform。
 \label{fig:parameters-waveform}
@@ -596,6 +591,7 @@ Table~\ref{tab:ablation} reports the ablation results on the 24 datasets. To ass
 
 \endgroup
 
+\Needspace{11\baselineskip}
 \subsection{Parameter Sensitivity}
 \label{sec:parameters}
 

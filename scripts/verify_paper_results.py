@@ -141,11 +141,13 @@ def verify(seal=False):
             if label=='Average std':metric='PR'
     reg={r['dataset_id']:r for r in selected}
     for fields in table_rows(ROOT/'paper/tables/datasets.tex'):
-        label=fields[0].strip()
+        label=fields[1].strip()
         if label not in names:continue
         r=reg[names[label]]
+        filename=r['upstream_object'].rsplit('/',1)[-1]
+        assert fields[0].strip()==r'\nolinkurl{'+filename+'}',('dataset source filename',label)
         expected=[str(r[k]) for k in ('rows','features','anomaly_rows')]+[f"{100*int(r['anomaly_rows'])/int(r['rows']):.2f}"]
-        assert [numbers(c)[0] for c in fields[1:]]==expected,('dataset counts',label)
+        assert [numbers(c)[0] for c in fields[2:]]==expected,('dataset counts',label)
         counters['dataset_table_rows']+=1
     ablation={r['method']:r for r in csv_read(OUT/'ablation/summary.csv')}
     arms={'Reconstruction only':'DDAE_matched','Full DOCL':'uniform'}
@@ -169,6 +171,8 @@ def verify(seal=False):
     for name,record in artwork.items():
         assert sha(ROOT/'paper/figures'/f'{name}.svg')==record['svg_sha256']
     assert artwork['parameter_sensitivity']['original_pdf_sha256']==read(OUT/'provenance/heatmap_manifest.json')['outputs']['pdf']
+    if 'data_sha256' in artwork['parameter_sensitivity']:
+        assert artwork['parameter_sensitivity']['data_sha256']==sha(OUT/'figures/parameter_heatmap.csv')
     assert artwork['critical_difference']['historical_pdf_sha256']==read(OUT/'provenance/critical_difference_artwork.json')['files_sha256']['pdf']
     assert artwork['roc_curves']['original_pdf_sha256'] in read(OUT/'provenance/roc_artwork.json')['artifacts_sha256'].values()
     assert artwork['critical_difference']['data_sha256']==sha(OUT/'figures/critical_difference.json')
@@ -228,6 +232,7 @@ def verify(seal=False):
                *sorted((ROOT/'paper/figures').glob('*.svg')),ROOT/'paper/figures/sources.json',
                ROOT/'scripts/verify_paper_results.py',ROOT/'scripts/export_paper_results.py',
                ROOT/'scripts/rank_comparisons.py',ROOT/'paper/tools/render_rank_comparison.py',
+               ROOT/'paper/tools/render_parameter_sensitivity.py',
                ROOT/'utils/records.py',ROOT/'docl_fixed_params.json']
         files={p.relative_to(ROOT).as_posix():sha(p) for p in bound if p.is_file() and p.name!='manifest.json'}
         write(OUT/'manifest.json',dict(status=report['status'],manuscript='paper/main.tex',files_sha256=files))
